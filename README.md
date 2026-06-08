@@ -6,20 +6,20 @@ This project is a scalable enterprise-grade Angular application built using mode
 The application leverages Angular's powerful component architecture, RxJS reactive programming, HTTP interceptors, route guards, lazy loading, and modular design to deliver a highly performant and maintainable solution.
 
 ## ✨ Features
-⚡ Angular 19+
-🎯 TypeScript Strict Mode
-🔄 RxJS Reactive Programming
-📦 Modular Architecture
-🛡 Authentication & Authorization
-🔐 JWT Token Management
-🌐 REST API Integration
-🚀 Lazy Loading
-📱 Responsive Design
-🎨 Angular Material UI
-🧩 Standalone Components
-📊 Reusable Components
-🔍 ESLint Code Standards
-🧪 Unit Testing Support
+⚡ Angular 19+  
+🎯 TypeScript Strict Mode  
+🔄 RxJS Reactive Programming  
+📦 Modular Architecture  
+🛡 Authentication & Authorization  
+🔐 JWT Token Management  
+🌐 REST API Integration  
+🚀 Lazy Loading  
+📱 Responsive Design  
+🎨 Angular Material UI  
+🧩 Standalone Components  
+📊 Reusable Components  
+🔍 ESLint Code Standards  
+🧪 Unit Testing Support  
 📈 Performance Optimizations
 
 ## 🏗 Project Architecture
@@ -69,14 +69,17 @@ src
 - Git	Version Control
 
 ## 🚀 Getting Started
-Clone Repository
-``` git clone https://github.com/your-username/rcm-frontend.git ```
-Navigate to Project
-``` cd rcm-frontend ```
-Install Dependencies
-``` npm install ```
-Run Development Server
+Clone Repository  
+``` git clone https://github.com/ammad990/rcm-frontend.git ```  
+
+Navigate to Project  
+``` cd rcm-frontend ```  
+
+Install Dependencies  
+``` npm install ```  
+
+Run Development Server  
 ``` ng serve ```
 
 Application will be available at:
-``` http://localhost:4200 ```
+``` http://localhost:4200 ```  
