@@ -1,0 +1,23 @@
+
+.dot-before {
+  position: relative;
+  padding: 0 10px;
+
+  &::before {
+    content: '•';
+    position: absolute;
+    font-size: 1.5rem;
+    left: -3px;
+    top: -1.5px;
+  }
+}
+
+.noteMessage {
+  a {
+    color: #3366ff;
+  }
+
+  .overflow-wrap {
+    overflow-wrap: break-word;
+  }
+}

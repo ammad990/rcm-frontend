@@ -1,0 +1,199 @@
+.userHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+.companyPositionModal {
+  width: 100vw;
+  height: 100vh;
+}
+.spinnerList.nb-spinner-container {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:host ::ng-deep {
+  .nb-theme-corporate nb-spinner.status-basic {
+    background-color: transparent;
+  }
+  nb-spinner.status-primary {
+    background-color: transparent;
+  }
+  angular2-st-tbody-edit-delete {
+    display: flex !important;
+    height: 50px !important;
+  }
+  .roleColumn {
+    angular2-smart-table-title {
+      span {
+        cursor: pointer;
+      }
+    }
+  }
+  angular2-st-tbody-custom a.angular2-smart-action.angular2-smart-action-custom-custom {
+    display: inline-block;
+    width: 50px;
+    //height: 50px;
+    text-align: center;
+    //padding-top: 8px;
+  }
+
+  td.angular2-smart-actions.ng-star-inserted {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    justify-content: center;
+  }
+  angular2-st-tbody-custom a.angular2-smart-action.angular2-smart-action-custom-custom:hover {
+    color: #5dcfe3;
+  }
+  .userList-table {
+    table {
+      tbody {
+        tr {
+          td {
+            border: 1px solid #edf1f7;
+          }
+          a.angular2-smart-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+
+            &:hover {
+              text-decoration: none;
+            }
+          }
+          .nb-trash {
+            font-size: 2rem !important;
+            color: #222b45;
+
+            &:hover {
+              color: #ff3d71;
+            }
+          }
+          &.deactivated {
+            .angular2-smart-actions {
+              position: relative;
+              angular2-st-tbody-edit-delete {
+                a {
+                  display: none!important;
+                }
+              }
+              &::before {
+                content: 'Deactivated';
+                display: block;
+                position: absolute;
+                left: 50%;
+                transform: translate(-50%);
+                font-size: 13px;
+                color: red;
+              }
+            }
+          }
+          cursor: pointer;
+        }
+      }
+      th.roleColumn {
+        display: flex;
+        justify-content: center;
+        .roleInfo {
+          cursor: pointer;
+          margin-left: 10px;
+          color: #000;
+          font-size: 15px;
+          display: flex;
+
+          img {
+            width: 18px;
+          }
+        }
+      }
+      .angular2-smart-filters .angular2-smart-th {
+        border: 1px solid #edf1f7;
+      }
+      .angular2-smart-sort-link {
+        color: #000;
+        text-decoration: none;
+      }
+      th a.sort.asc::after {
+        border-bottom-color: #222b45;
+        border-width: 0.375rem;
+        position: absolute;
+        margin: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0.75rem;
+        content: '';
+        display: inline-block;
+        height: 0;
+        width: 0;
+        color: #1e6bb8;
+      }
+      th a.sort.desc::after {
+        border-bottom-color: #222b45;
+        border-width: 0.375rem;
+        position: absolute;
+        margin: 0;
+        top: 50%;
+        right: 0.75rem;
+        content: '';
+        display: inline-block;
+        height: 0;
+        width: 0;
+        color: #1e6bb8;
+      }
+    }
+    angular2-st-column-title {
+      .angular2-smart-title {
+        text-align: center;
+        a {
+          font-weight: bold!important;
+        }
+      }
+    }
+    tr td angular2-smart-table-cell {
+      table-cell-view-mode {
+        div.ng-star-inserted {
+          font-size: 15px!important;
+        }
+      }
+    }
+  }
+  .detail-pagination {
+    display: block;
+    width: 540px;
+    position: sticky;
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    background-color: #ffffff;
+  }
+  .detail-pagination .ngx-pagination {
+    padding-left: 0;
+  }
+  .detail-pagination .ngx-pagination li {
+    font-size: 10px !important;
+  }
+  .detail-pagination .ml-5, .mx-5 {
+    margin-top: 3px;
+    margin-left: 1rem !important;
+  }
+  .detail-pagination .ml-5, .mx-5, .mr-2 {
+    font-size: 0.8rem !important;
+  }
+}
+
+.onDeleteLoading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  height: 100%;
+  width: 100%;
+}

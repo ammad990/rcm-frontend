@@ -1,0 +1,75 @@
+.save-popup {
+	width:900px;
+}
+.cancel-btn {
+	background: #ffffff !important;
+	border: #ffffff !important;
+	color: #000000 !important;
+}
+.task_heading {
+  font-size: 30px;
+  line-height: 40px;
+}
+.task_description {
+  font-size: 15px;
+  line-height: 24px;
+}
+.border tr td, th {
+	border: 1px solid #d5dae0;
+}
+.table-container {
+  width: 100%;
+  padding: 5px;
+}
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table-container table thead th {
+  background-color: #edf0f7;
+  color: #000000;
+  text-align: left;
+  padding: 10px;
+}
+.table-container table tbody tr {
+  background-color: #ffffff;
+}
+.table-container table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+.working {
+	background: rgb(255, 170, 0) !important;
+	border: rgb(255, 170, 0) !important;
+}
+.done {
+	background: rgb(0, 185, 6) !important;
+	border: rgb(0, 185, 6) !important;
+}
+.not-needed {
+	background: rgb(69, 226, 140) !important;
+	border: rgb(69, 226, 140) !important;
+}
+.stuck {
+	background: rgb(255, 61, 113) !important;
+	border: rgb(255, 61, 113) !important;
+}
+.no-border {
+	border:none !important;
+}
+.pb-0 {
+	padding-bottom:0;
+}
+.mt-10 {
+	margin-top:10px;
+}
+.ft-setting {
+	margin-bottom:20px;
+	text-align: center;
+}
+.status_padding {
+	padding: 7px 15px !important;
+}
+.ml-30 {
+	margin-left: 30px;
+}

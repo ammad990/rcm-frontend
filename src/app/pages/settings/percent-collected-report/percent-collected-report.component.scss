@@ -1,0 +1,25 @@
+.info-icon {
+  flex-shrink: 0 !important;
+  font-size: 2rem !important;
+}
+::ng-deep {
+  .tag-color {
+    color: #0057c2 !important;
+    background-color: rgba(51, 102, 255, 0.08) !important;
+    border-color: rgba(51, 102, 255, 0.08) !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+  }
+}
+.save-btn {
+  width: 120px !important;
+}
+.gl-list {
+  padding-left: 30px !important;
+}
+.cursor-default {
+  cursor: default !important;
+}
+.gl-placeholder p {
+  color: #8f9bb3 !important;
+}

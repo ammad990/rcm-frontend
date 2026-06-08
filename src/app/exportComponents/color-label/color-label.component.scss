@@ -1,0 +1,196 @@
+.color-label {
+  border: 1px solid #b4b2b26b;
+  padding: 3px;
+  display: flex;
+  justify-content: left;
+  justify-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+  min-width: 152px;
+
+  .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+  }
+
+  label {
+    margin-top: 2px;
+    margin-bottom: 0;
+    padding: 0 5px;
+    cursor: inherit !important;
+    //max-width: 100px;
+    //overflow:hidden;
+    //white-space:nowrap;
+    //text-overflow: ellipsis;
+  }
+}
+.mr-1 {
+  margin-right:1rem !important;
+}
+.status-picker-content {
+  max-width: 512px;
+  overflow-x: scroll !important;
+  transition: all 0.5s;
+}
+
+.status-picker-colors-view {
+  display: grid;
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+  grid-column-gap: 8px;
+  grid-template-rows: repeat(6, auto);
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  transition: height 0.15s ease;
+
+  &.draggable {
+    grid-auto-flow: row;
+    overflow-y: auto;
+    max-height: 320px;
+    overflow-x: hidden;
+
+    .status-new-color-button {
+      margin-left: 16px;
+    }
+  }
+
+
+  .status-picker-color-option {
+    width: 152px;
+    position: relative;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-weight: 400;
+    transition: transform 0.1s ease-in-out, opacity 0.1s ease-in-out;
+
+    .content {
+      &--dark {
+        color: #000000;
+      }
+    }
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    .status-color-background {
+      width: 100%;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 4px;
+      padding: 0 4px;
+      color: #ffffff;
+
+      &.gray-border {
+        border: 1px solid black;
+      }
+    }
+  }
+
+
+}
+
+.status-picker-colors-editing {
+
+}
+
+.status-new-color-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  height: 32px;
+  width: 134px;
+  border-color: #e6e9ef;
+  background-color: transparent !important;
+  text-transform: capitalize !important;
+  margin-left: 0;
+
+  &:hover {
+    background-color: #9a9b9d;
+  }
+}
+
+.cdk-drag-preview {
+  z-index: 99999999 !important;
+
+  .status-picker-color-option-editing {
+    transform: rotate(40deg) !important;
+  }
+}
+
+
+.select-mode {
+  .status-picker-color-option {
+
+    .content {
+      &.checked {
+        &::before {
+          content: '';
+          position: absolute;
+          top: 20%;
+          left: 0%;
+          background-image: url('/assets/images/checkmark.svg');
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      &--dark {
+        &.checked {
+          &::before {
+            background-image: url('/assets/images/checkmark-dark.svg');
+          }
+        }
+      }
+    }
+  }
+
+  .no-fill {
+    &.checked {
+      border: 1px solid #0056b3;
+    }
+  }
+}
+
+.close-popover {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.5s;
+  color: rgba(0, 0, 0, 0.49);
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.94);
+  }
+}
+.width-30 {
+  width:30px;
+}
+
+::ng-deep {
+
+  .cdk-drop-list.status-picker-colors-view {
+    padding: 0 1rem;
+
+    .status-picker-color-option-editing {
+      width: inherit !important;
+    }
+  }
+  .shadow nb-card-header {
+    padding-bottom: 0 !important;
+    line-height: 0 !important;
+  }
+}
+
+::ng-deep {
+  label {
+    line-height: 1.5em;
+  }
+}

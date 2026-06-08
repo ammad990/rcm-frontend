@@ -1,0 +1,12 @@
+<div class="task-item d-flex justify-content-between pt-4" [nbTooltip]="tooltipTextMy"
+  (click)="filterTaskItems('progress',false)">
+  <div class="d-flex">
+    <span>My Tasks In Progress</span>
+  </div>
+</div>
+<div class="task-item d-flex justify-content-between border-bottom" [nbTooltip]="tooltipTextAll"
+  (click)="filterTaskItems('progress',true)">
+  <div class="d-flex">
+    <span>Everyone's Tasks in Progress</span>
+  </div>
+</div>

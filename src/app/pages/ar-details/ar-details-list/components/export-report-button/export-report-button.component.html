@@ -1,0 +1,224 @@
+<button cdkOverlayOrigin (click)="togglePopoverOpen()" #trigger="cdkOverlayOrigin" [nbSpinner]="downloadLoading"
+  nbButton status="primary" [disabled]="disableDownloadBtn">DOWNLOAD</button>
+
+<ng-template cdkConnectedOverlay cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true" [cdkConnectedOverlayOrigin]="trigger" [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayPositions]="positions" (detach)="isOpen = false" (backdropClick)="onBackDropClick()">
+  <nb-card class="export-popover shadow-custom" [ngClass]="{'show': isOpen}" [nbSpinner]="downloadLoading"
+    style="width: 758px">
+    <div class="header">
+      <div class="d-flex">
+        <h4 class="title align-self-center">{{title}}</h4>
+        <button class="ml-2 align-self-center" nbButton status="primary" size="small" (click)="btnOnDownload('xlsx')">
+          Excel
+        </button>
+        <button class="ml-2 align-self-center" nbButton status="primary" size="small" (click)="btnOnDownload('csv')">
+          CSV
+        </button>
+      </div>
+      <p class="mt-1">First, filter and sort using the column headers <span *ngIf="placedOnPage != 'workflows'">(or
+          "Filter button")</span> to get the results you want.
+        <br *ngIf="placedOnPage != 'workflows'"> Then, select the Notes you want below. Then, click Excel or CSV above.
+      </p>
+    </div>
+
+    <div class="bar"></div>
+    <div class="row form-item">
+      <div class="col-md-6 d-flex align-items-center">
+        <p>Which <b>Note Types</b> do you want in the report?</p>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <ngx-select style="width: 100%" [choiceElements]="noteTypesList" [selectedChoiceElement]="noteTypes"
+            maxDropdownHeight="150" placeholder="All Note Types" (onChecked)="onChecked($event)">
+          </ngx-select>
+          <div class="empty-space"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="row form-item d-flex align-items-center">
+      <div class="col-md-6">
+        <p>Which <b>User's Notes</b> should be in the report?</p>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <ngx-select style="width: 100%" [choiceElements]="userList" [selectedChoiceElement]="noteUsers"
+            maxDropdownHeight="150" placeholder="All Users" (onChecked)="onCheckedUser($event)"></ngx-select>
+          <div class="empty-space"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="row form-item d-flex align-items-center">
+      <div class="col-md-6">
+        <p>Which <b>Company Position's Notes</b> should be in the report?</p>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <ngx-select style="width: 100%" [choiceElements]="positionList" [selectedChoiceElement]="notePositions"
+            maxDropdownHeight="150" placeholder="All Company Positions" (onChecked)="onCheckedPositions($event)">
+          </ngx-select>
+          <div class="empty-space"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="row form-item d-flex align-items-center">
+      <div class="col-md-6">
+        <p>How <b>many Notes from each User</b> (per {{subtitle}})? </p>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <nb-select fullWidth="true" placeholder="Multiple Select" [(selected)]="maximumUserNoteDownload"
+            (selectedChange)="onUserMaxUserNoteChange($event)">
+            <nb-option [value]="-1">Unlimited</nb-option>
+            <nb-option [value]="1">1</nb-option>
+            <nb-option [value]="2">2</nb-option>
+            <nb-option [value]="3">3</nb-option>
+            <nb-option [value]="4">4</nb-option>
+            <nb-option [value]="5">5</nb-option>
+            <nb-option [value]="6">6</nb-option>
+            <nb-option [value]="7">7</nb-option>
+            <nb-option [value]="8">8</nb-option>
+            <nb-option [value]="9">9</nb-option>
+            <nb-option [value]="10">10</nb-option>
+          </nb-select>
+
+          <div class="icon-group">
+            <nb-icon icon="question-mark-circle-outline" class="icon-btn"></nb-icon>
+            <div class="float-content" #floatContent>
+              <div class="card" style="width: 354px">
+                <p class="title">How <b>many Notes from each User</b> (per {{subtitle}})</p>
+
+                <ul>
+                  <li>select "1" if you only want to show the <b>most recent Note from each User</b></li>
+                  <li><b>For example:</b> you will see the most recent Note from Adam, Bob and Carol.</li>
+                </ul>
+
+                <ul class="mb-0">
+                  <li>select "unlimited" to show <b>all Notes from each User</b>, starting with the most recent, and
+                    limited by the "Notes
+                    in total" parameter (which is the next field to select).
+                  </li>
+                  <li><b>For example:</b> you will see all the Notes from Adam, Bob and Carol, sorted by date (from
+                    newest
+                    to oldest), but limited by the "Notes in total" parameter. So, if Bob
+                    has a lot of recent Notes, you may not see Adam's or Carol's notes.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="row form-item d-flex align-items-center">
+      <div class="col-md-6">
+        <p>How many <b>Notes in total per {{subtitle}}</b> (for all Users, for all Note Types)?</p>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <nb-select fullWidth="true" placeholder="Multiple Select" [(selected)]="maximumNoteDownload"
+            (selectedChange)="onUserMaxNoteChange($event)">
+            <nb-option [value]="-1">Unlimited</nb-option>
+            <nb-option [value]="1">1</nb-option>
+            <nb-option [value]="2">2</nb-option>
+            <nb-option [value]="3">3</nb-option>
+            <nb-option [value]="4">4</nb-option>
+            <nb-option [value]="5">5</nb-option>
+            <nb-option [value]="6">6</nb-option>
+            <nb-option [value]="7">7</nb-option>
+            <nb-option [value]="8">8</nb-option>
+            <nb-option [value]="9">9</nb-option>
+            <nb-option [value]="10">10</nb-option>
+          </nb-select>
+          <div class="empty-space"></div>
+        </div>
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="row form-item d-flex align-items-center" *ngIf="showDateFilter">
+      <div class="col-md-6 mb-auto">
+        <p>
+          Select the <b>date range</b> for the Notes you want to see
+        </p>
+      </div>
+      <div class="col-md-6">
+        <nb-select placeholder="Anytime" style="width: 100%;margin-bottom: 10px;" [(selected)]="selectedDateFilter.type"
+          (selectedChange)="selectFilter($event)">
+          <nb-option [value]="null">Anytime</nb-option>
+          <nb-option *ngFor="let amount of filterOptions" [value]="amount.type">
+            {{amount.title}}
+          </nb-option>
+        </nb-select>
+        <ng-container *ngIf="selectedDateFilter.type">
+          <div *ngIf="selectedDateFilter.type === 'between'" class="between">
+            <form [formGroup]="form">
+              <div class="datepicker-row">
+                <div class="datepicker-item">
+                  <nb-form-field class="w-[140px]">
+                      <input
+                        nbInput
+                        type="text"
+                        [nbDatepicker]="dueDatePickerFrom"
+                        [format]="format"
+                        [readonly]="true"                  
+                        autocomplete="off"
+                        status="basic"
+                        [placeholder]="placeholderFormat"
+                      />
+                      <ng-container nbSuffix> 
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.2467 16H1.74981C1.73245 15.9896 1.71397 15.9812 1.69472 15.975C0.663928 15.7806 0 14.9883 0 13.9459C0 10.6487 0.000626052 7.35235 0.00187815 4.05681C0.000420747 3.89039 0.017322 3.72432 0.0522753 3.56161C0.150996 3.11809 0.398234 2.72158 0.753054 2.43775C1.10787 2.15392 1.54899 1.99978 2.00336 2.00086C2.21998 1.9993 2.43691 2.00086 2.66385 2.00086V1.80992C2.66385 1.45056 2.66385 1.08996 2.66385 0.731854C2.66667 0.274211 2.93837 0.00219118 3.39226 0C3.58008 0 3.76789 0 3.95571 0C4.38518 0.00219118 4.65908 0.271393 4.66314 0.700552C4.66659 1.07618 4.66314 1.45181 4.66314 1.82525V1.99053H11.3334V1.81555C11.3334 1.44587 11.3312 1.07618 11.3334 0.706499C11.3375 0.273585 11.6095 0.00344328 12.0377 0C12.2305 0 12.4229 0 12.6149 0C13.05 0.00250421 13.3268 0.27515 13.3315 0.712134C13.3352 1.05646 13.3315 1.40079 13.3315 1.74324V2.00023C13.574 2.00023 13.7969 1.99804 14.0201 2.00023C14.4556 2.00675 14.8771 2.15466 15.2211 2.42168C15.5651 2.68869 15.813 3.06033 15.9274 3.48053C15.9512 3.56975 15.9728 3.6599 15.9953 3.74942V14.2502C15.9835 14.2781 15.9737 14.3067 15.9659 14.336C15.7997 15.1498 15.3167 15.676 14.5294 15.9274C14.4377 15.9571 14.3413 15.9759 14.2467 16ZM14.6606 6.70313H1.34601C1.34225 6.74915 1.33725 6.78483 1.33725 6.82052C1.33725 9.20578 1.33725 11.591 1.33725 13.9763C1.33725 14.3957 1.61271 14.6649 2.03905 14.6649C6.01197 14.6664 9.9849 14.6655 13.9578 14.6621C14.087 14.6614 14.2141 14.6303 14.3291 14.5714C14.5848 14.4342 14.6634 14.1973 14.6631 13.914C14.6593 11.5651 14.6586 9.21621 14.6609 6.86747L14.6606 6.70313Z" fill="#2E3A59"/>
+                        </svg>
+                      </ng-container>
+                  </nb-form-field>
+
+                  <nb-datepicker
+                    #dueDatePickerFrom
+                    [min]="today"
+                    [format]="format"
+                    (dateChange)="setFromDate($event)"
+                  ></nb-datepicker>
+                </div>
+                <span class="to-text">to</span>
+
+                <div class="datepicker-item">
+                  <nb-form-field class="w-[140px]">
+                      <input
+                        nbInput
+                        type="text"
+                        [nbDatepicker]="dueDatePickerTo"
+                        [format]="format"
+                        [readonly]="true"                  
+                        autocomplete="off"
+                        status="basic"
+                        [placeholder]="placeholderFormat"
+                      />
+                      <ng-container nbSuffix> 
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.2467 16H1.74981C1.73245 15.9896 1.71397 15.9812 1.69472 15.975C0.663928 15.7806 0 14.9883 0 13.9459C0 10.6487 0.000626052 7.35235 0.00187815 4.05681C0.000420747 3.89039 0.017322 3.72432 0.0522753 3.56161C0.150996 3.11809 0.398234 2.72158 0.753054 2.43775C1.10787 2.15392 1.54899 1.99978 2.00336 2.00086C2.21998 1.9993 2.43691 2.00086 2.66385 2.00086V1.80992C2.66385 1.45056 2.66385 1.08996 2.66385 0.731854C2.66667 0.274211 2.93837 0.00219118 3.39226 0C3.58008 0 3.76789 0 3.95571 0C4.38518 0.00219118 4.65908 0.271393 4.66314 0.700552C4.66659 1.07618 4.66314 1.45181 4.66314 1.82525V1.99053H11.3334V1.81555C11.3334 1.44587 11.3312 1.07618 11.3334 0.706499C11.3375 0.273585 11.6095 0.00344328 12.0377 0C12.2305 0 12.4229 0 12.6149 0C13.05 0.00250421 13.3268 0.27515 13.3315 0.712134C13.3352 1.05646 13.3315 1.40079 13.3315 1.74324V2.00023C13.574 2.00023 13.7969 1.99804 14.0201 2.00023C14.4556 2.00675 14.8771 2.15466 15.2211 2.42168C15.5651 2.68869 15.813 3.06033 15.9274 3.48053C15.9512 3.56975 15.9728 3.6599 15.9953 3.74942V14.2502C15.9835 14.2781 15.9737 14.3067 15.9659 14.336C15.7997 15.1498 15.3167 15.676 14.5294 15.9274C14.4377 15.9571 14.3413 15.9759 14.2467 16ZM14.6606 6.70313H1.34601C1.34225 6.74915 1.33725 6.78483 1.33725 6.82052C1.33725 9.20578 1.33725 11.591 1.33725 13.9763C1.33725 14.3957 1.61271 14.6649 2.03905 14.6649C6.01197 14.6664 9.9849 14.6655 13.9578 14.6621C14.087 14.6614 14.2141 14.6303 14.3291 14.5714C14.5848 14.4342 14.6634 14.1973 14.6631 13.914C14.6593 11.5651 14.6586 9.21621 14.6609 6.86747L14.6606 6.70313Z" fill="#2E3A59"/>
+                        </svg>
+                      </ng-container>
+                  </nb-form-field>
+                  <nb-datepicker
+                    #dueDatePickerTo
+                    [min]="today"
+                    [format]="format"
+                    (dateChange)="setToDate($event)"
+                  ></nb-datepicker>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div *ngIf="dateError" class="text-danger small">{{dateError}}</div>
+        </ng-container>
+      </div>
+    </div>
+  </nb-card>
+</ng-template>

@@ -1,0 +1,78 @@
+.settingTable {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  .tableHead {
+    .tableRow {
+      background-color: #edf1f7;
+      border: 1px solid #dadee4;
+      font-weight: bold;
+    }
+  }
+  .tableRow {
+    display: flex;
+    flex-direction: row;
+    font-weight: bold;
+    .tableCol {
+      border: 1px solid #dadee4;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      &.colId {
+        width: 90px;
+        justify-content: center;
+      }
+      &.colFacility, &.colComment, &.colNPI, &.colTax {
+        width: 240px;
+        justify-content: center;
+      }
+      &.colName, &.colAddress {
+        width: 400px;
+        justify-content: center;
+      }
+      &.colAlignLeft {
+        justify-content: left;
+      }
+      ::ng-deep {
+        nb-toggle {
+          label {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+
+  }
+}
+.input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  input {
+    flex-grow: 1;
+  }
+
+  .hover-icon {
+    position: relative;
+    margin-left: 5px;
+    cursor: pointer;
+    display: none;
+
+    &:first-of-type {
+      margin-left: 10px;
+    }
+  }
+
+  &:hover {
+    .hover-icon {
+      display: inline-flex;
+    }
+  }
+}
+.editing-icons {
+  display: inline-flex;
+  margin-left: 5px;
+  cursor: pointer;
+}

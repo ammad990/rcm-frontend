@@ -1,0 +1,28 @@
+.save-popup {
+	width: 650px;
+}
+.task_heading {
+	font-size:18px;
+	font-weight:bold;
+}
+.task_description {
+	font-size: 15px;
+}
+.no-bg {
+	background: transparent !important;
+    border: none !important;
+}
+.position-right {
+   float:right;
+}
+.red-bg {
+	color: #ff3d71 !important;
+}
+.no-border {
+	border-top:0;
+}
+.custom-alignment {
+	top: 10px;
+	right: 10px;
+	z-index: 100;
+}

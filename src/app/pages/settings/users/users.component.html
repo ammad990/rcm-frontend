@@ -1,0 +1,76 @@
+<div class="container-fluid mt-2">
+    <div class="row">
+      <div class="col-12">
+        <h2>Users</h2>
+      </div>
+    <div class="mb-5">
+    <div class="col-12">
+        <h3>Company Positions</h3>
+    </div>
+    <div class="col-12">
+        <ul>
+            <li>Company Positions determine what Tasks users are assigned in the Task Owner Rules in the <a [routerLink]="['/pages/workflows-templates']" target="_blank">Workflow Templates.</a> </li>
+            <li><b>Add</b> or <b>remove</b>  Company Positions below.   Company Positions are the <b>real-world positions (or roles)</b> that Users have in your Company. </li>            <li>Think of Company positions like teams. You can add multiple users to a Company Position.  And a user can have more than one Company Position. </li>
+            <li>On the <a [routerLink]="['/pages/users']" target="_blank">Users</a> page you can assign a User to a Company Position.  </li>
+        </ul>
+    </div>
+
+    <div class="col-12">
+        <div *ngFor="let position of positions">
+           <ngx-single-position [position]="position" 
+           (onTriggerDelete)="onCompanyPositionDeleteDialogOpen($event)"
+           (onTriggerEdit)="onCompanyPositionEditDialogOpen($event)"
+           ></ngx-single-position>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="mt-3">
+            <button class="mx-auto" nbButton status='primary' (click)="onCompanyPositionCreateDialogOpen()">
+              Add Company Position <nb-icon icon="plus-outline"></nb-icon> 
+            </button>
+            <span class="mx-4">
+              <nb-icon
+              pack="eva"
+              icon="info-outline"
+              [nbPopover]="addCompanyPosition"
+              nbPopoverTrigger="hover"
+              nbPopoverPlacement="right"
+              ></nb-icon>
+            </span>
+        </div>
+  </div>
+
+  <ng-template #deletePositionDialog let-data let-ref="dialogRef">
+      <ngx-delete-position-dialog
+        [companyPositionData]="companyPositionData"
+        (onCancel)="ref.close(); redirectUser()"
+        (onDelete)="onDeleteCompanyPosition($event); ref.close()"
+      ></ngx-delete-position-dialog>
+    </ng-template>
+
+    <ng-template #createPositionDialog let-data let-ref="dialogRef">
+      <ngx-create-position-dialog
+        [companyPositionData]="companyPositionData"
+        (onCancel)="ref.close()"
+        [existingPositions] = 'existingPositions'
+        (onSave)="onAddOrUpdateCompanyPosition($event); ref.close()"
+      ></ngx-create-position-dialog>
+    </ng-template>
+
+    <ng-template #addCompanyPosition>
+      <nb-card class="mb-0 p-1 card-info" >
+        <nb-card-body class="mb-0 p-3">
+            <h5>Add a Company Position </h5>
+            <ul class="mt-2">
+                <li>If you <b>don't see a Company Position</b> in listed, you can add it here.</li>
+                <li>Add a Company Position <b>when you want Tasks to be assigned to a real-world position in your company.</b>   Or to simply track who does what. </li>
+                <li>When you create a <a [routerLink]="['/pages/workflows-templates']" target="_blank">Workflow Template</a>, you'll be able to configure an Owner Rule to assign Tasks automatically to this new Company Position. </li>
+
+              <li class="mt-2">Only Admin's can add Company Positions. </li>
+          </ul>
+
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+</div>

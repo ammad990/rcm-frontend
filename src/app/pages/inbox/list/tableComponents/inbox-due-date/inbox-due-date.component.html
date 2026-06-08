@@ -1,0 +1,46 @@
+<div class="due_date-table-cell" [nbSpinner]="loading" nbSpinnerStatus="primary">
+  <p
+    (click)="openDueDatePicker()"
+    [ngClass]="{'link': allowEditDueDate && selectedDate}"
+    [nbTooltip]="tooltipText"
+    status="basic"
+    class="mb-0 p-0 d-flex justify-content-center"
+    *ngIf="value !== '-'; else emptyDueDate"
+  >
+    <nb-icon
+      *ngIf="isOverdue"
+      status="danger"
+      style="font-size: 16px"
+      icon="clock-outline"
+      class="mr-1"
+    ></nb-icon>
+    <nb-icon
+      *ngIf="!isOverdue && daysLength <= 2"
+      status="warning"
+      icon="clock-outline"
+      class="icon"
+    ></nb-icon>
+    {{ value | date : "MMM d" }}
+  </p>
+  <div *ngIf="allowEditDueDate && selectedDate">
+    <input
+      #hiddenInput
+      nbInput
+      [(ngModel)]="selectedDate"
+      [nbDatepicker]="editTaskDueDate"
+      (dateChange)="setDueDate($event)"
+      style="position: absolute; opacity: 0; height: 0; width: 0; border: none; padding: 0;" />
+    <nb-datepicker #editTaskDueDate [min]="today" [format]="config.dateFormat" (dateChange)="setDueDate($event)"></nb-datepicker>
+  </div>
+</div>
+<ng-template #emptyDueDate>
+  <p class="mb-0 text-right">
+    <nb-icon
+      *ngIf="!isOverdue && (daysLength > -1 && daysLength <= 2)"
+      status="warning"
+      icon="clock-outline"
+      class="icon"
+    ></nb-icon>
+    {{ value }}
+  </p>
+</ng-template>

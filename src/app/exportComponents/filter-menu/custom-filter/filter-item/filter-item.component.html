@@ -1,0 +1,161 @@
+<section *ngIf="item.type === 'group'">
+  <div class="filter-menu d-flex m-2">
+    <div class="switch" nbTooltip="Choose if the conditions are related with “AND” or “OR” logic.">
+      <button (click)="item.condition = 'and'"
+              class="btn w-50 rounded-0"
+              [ngClass]="{'active' : item.condition == 'and'}"
+      >AND
+      </button>
+      <button (click)="item.condition = 'or'"
+              class="btn w-50 rounded-0"
+              [ngClass]="{'active' : item.condition == 'or'}"
+      >OR
+      </button>
+    </div>
+    <button class="btn btn-outline-secondary"
+            nbTooltip="Add a column and filter condition. When you add multiple conditions, you can relate the conditions with “AND” or “OR” logic."
+            (click)="addItem()">
+      <nb-icon class="align-items-center" icon="plus-outline"></nb-icon>
+      Add filter
+    </button>
+    <button class="btn btn-outline-secondary"
+            nbTooltip="Add a group of columns and filter conditions. All the filter conditions inside the group are related with “AND” or “OR” logic,
+            depending on your selection."
+            (click)="addGroup()">
+      <nb-icon class="align-items-center" icon="plus-outline"></nb-icon>
+      Add group
+    </button>
+    <button class="btn btn-delete"
+            nbTooltip="Remove this group of filter conditions,
+              and all its child group/conditions."
+            (click)="deleteItem(item)"
+            *ngIf="!(item.id === 0 && item.items.length === 0)">
+      <nb-icon icon="trash-2-outline"></nb-icon>
+    </button>
+  </div>
+  <ul>
+    <li *ngFor="let filter of item.items">
+      <ngx-filter-item [item]="filter" [colorList]="colorList" [workflows]="workflows"></ngx-filter-item>
+
+    </li>
+  </ul>
+  <div class="text-error pl-2">{{item.errors}}</div>
+</section>
+
+<section *ngIf="item.type === 'filter'">
+  <div class="filter-item d-flex gap-10">
+
+    <div style="min-width: 200px">
+      <nb-select fullWidth
+                 placeholder="Select Column"
+                 [(selected)]="item.column"
+                 [status]="hasError('column') ? 'danger': 'basic'"
+                 (selectedChange)="onColumnSelectChange($event)">
+        <nb-option *ngFor="let opt of columns" [value]="opt.id">{{opt.title}}</nb-option>
+      </nb-select>
+      <div class="text-error" *ngIf="hasError('column')">{{hasError('column').column}}</div>
+    </div>
+
+
+    <!--    <div *ngIf="item.column === 'facilities.name' || item.column === 'residents.first_name'" class="d-flex gap-10">-->
+    <!--      <nb-select [(selected)]="item.condition">-->
+    <!--        <nb-option value="contains" (selectionChange)="item.condition = 'contains'">Contains</nb-option>-->
+    <!--      </nb-select>-->
+    <!--      <div>-->
+    <!--        <input type="text" nbInput [(ngModel)]="item.value"-->
+    <!--               [status]="hasError('value') ? 'danger': 'basic'"-->
+    <!--               [placeholder]="item.column === 'facilities.name' ? 'Select Facility' : 'Select Resident'">-->
+    <!--        <div class="text-danger" *ngIf="hasError('value')">It's an error</div>-->
+    <!--      </div>-->
+    <!--    </div>-->
+
+    <ngx-search-contains *ngIf="item.column === 'facilities.name'"
+                         [item]="item"
+                         label="Facility"
+    ></ngx-search-contains>
+    <ngx-search-contains *ngIf="item.column === 'residents.first_name'"
+                         [item]="item"
+                         label="Patient"
+    ></ngx-search-contains>
+
+    <ngx-search-contains *ngIf="item.column === 'payer_id'"
+                         [item]="item"
+                         label="Payer Name"
+    ></ngx-search-contains>
+
+    <!--    <div *ngIf="item.column === 'residents.first_name'" class="d-flex gap-10">-->
+    <!--      <nb-select [(selected)]="item.condition">-->
+    <!--        <nb-option value="contains" (selectionChange)="item.condition = 'contains'">Contains</nb-option>-->
+    <!--      </nb-select>-->
+    <!--      <input type="text" nbInput [(ngModel)]="item.value" placeholder="Search Resident">-->
+    <!--    </div>-->
+
+    <div *ngIf="item.column === 'payer_types.id'">
+      <ngx-choice-select [label]="choiceLabel ? choiceLabel : 'Select Payer Type'"
+                         [choiceElements]="payerTypes | filterChoice: 'name'"
+                         [selectedChoices]="item.value"
+                         (onChoice)="onSelectChoice($event)"
+                         [item]="item"
+      ></ngx-choice-select>
+    </div>
+
+    <div *ngIf="item.condition === 'is_one_of'">
+      <ngx-choice-select [label]="choiceLabel ? choiceLabel : 'Select Payers'"
+                         [choiceElements]="payerNames | filterChoice: 'name': ' (': 'code' : ')'"
+                         [selectedChoices]="item.value"
+                         (onChoice)="onSelectChoice($event)"
+                         [item]="item"
+      ></ngx-choice-select>
+    </div>
+
+    <div *ngIf="item.column === 'insurance_company_id'">
+      <ngx-choice-select [label]="choiceLabel ? choiceLabel : 'Select Insurance'"
+                         [choiceElements]="insuranceCompanies"
+                         [selectedChoices]="item.value"
+                         (onChoice)="onSelectChoice($event)"
+                         [item]="item"
+      ></ngx-choice-select>
+    </div>
+
+    <div *ngIf="isAmountColumn()" class="d-flex gap-10">
+      <ngx-filter-item-amount-select [item]="item" [colorList]="colorList" [workflows]="workflows"></ngx-filter-item-amount-select>
+    </div>
+    <div *ngIf="item.column === 'residents.admit'">
+     <ngx-custom-date-filter
+          [item]="item"
+        ></ngx-custom-date-filter>
+    </div>
+    <div *ngIf="item.column === 'residents.discharged_date'">
+     <ngx-custom-date-filter
+          [item]="item"
+        ></ngx-custom-date-filter>
+    </div>
+    <div>
+      <nb-icon  *ngIf="item.column === 'payer_id' && item.condition === 'contains'" icon="question-mark-circle-outline"
+      [nbPopover]="payerPopover" nbPopoverClass="payer-popover" nbPopoverTrigger="hover"
+                 class="filter-info"></nb-icon>
+      <button class="btn btn-delete"
+              nbTooltip="Remove this filter condition."
+              (click)="deleteItem(item)">
+        <nb-icon icon="trash-2-outline"></nb-icon>
+      </button>
+    </div>
+  </div>
+
+  <ng-template #payerPopover>
+    <nb-card class="mb-0">
+      <nb-card-body class="p-3 mb-0">
+        <span class="text-white">The "contains" filter is case-sensitive.</span>
+        <span class="d-block mt-3 text-white">
+          So if you enter "Medicaid" (for example), it will only show
+          results that contain the text "Medicaid" (with a capital M),
+          and not show results containing "medicaid" (with a lower case m).
+        </span>
+        <span class="d-block mt-3 text-white">To show results that contains both "Medicaid" and
+        "medicaid" add another filter with the "OR" button above.</span>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</section>
+
+

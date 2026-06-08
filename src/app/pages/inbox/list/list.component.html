@@ -1,0 +1,17 @@
+<nb-card class="mb-0  no-overflow">
+  <nb-card-body class="pb-0 pr-0 pt-0 task-inbox-page fullHeight">
+    <ngx-inbox-table [per_page]="25" (onTaskAmountUpdate)="onTaskAmountUpdate($event)" [editTask]="taskEdit" [focusNoteId]="highlightedNoteId" [highlightMention]="highlightMention" [patientBalanceId]="balanceId" [patientBucketId]="bucketId" [patientBucketName]="bucketName">
+      <div class="d-flex mr-3 pt-3 pb-3">
+        <h1 class="m-0 mr-3">Task Inbox</h1>
+        <div class="status-grid f-13 inbox-summary-statuses align-items-center" *ngIf="inboxTotal">
+          <span class="mb-0 f-13 pl-1 pr-1" [nbTooltipClass]="'task-amount-tooltip'" [nbTooltip]="getStatusTooltip(status.name)" nbTooltipStatus="dark" *ngFor="let status of inboxTotal['statuses']">
+            {{status.name}}: <span class="status-count" [ngStyle]="{'color': status.color}">{{status['count']}}</span>
+          </span>
+          <span class="mb-0 f-13 pl-1 pr-1">
+            Total: <span class="status-count">{{inboxTotal['formattedTotal']}}</span>
+          </span>
+        </div>
+      </div>
+    </ngx-inbox-table>
+  </nb-card-body>
+</nb-card>

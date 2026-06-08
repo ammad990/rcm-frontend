@@ -1,0 +1,56 @@
+::ng-deep {
+  .prevArrow:not(.disabled) {
+    span {
+      padding: 0.1875rem 0.625rem 0.1875rem 0.525rem;
+      &:hover {
+        background: #e6e6e6;
+      }
+    }
+    a {
+      &::before {
+        content: '';
+        display: none;
+        margin: 0;
+      }
+    }
+    &::before {
+      content: '«';
+      display: inline-block;
+      margin-right: 0!important;
+    }
+  }
+  .prevArrow {
+    span {
+      padding: 0.1875rem 0.625rem 0.1875rem 0.525rem;
+    }
+    &::before {
+      margin-right: 0!important;
+    }
+  }
+  .pagination-next.nextArrow {
+    a {
+      display: inline-block!important;
+      color: #000000;
+      &::after {
+        content: '' !important;
+        display: none!important;
+        margin: 0;
+      }
+    }
+  }
+  .nextArrow {
+    &::after {
+      content: '»';
+      display: inline-block;
+    }
+  }
+}
+.perPageButton {
+  cursor: pointer;
+  position: relative;
+}
+.not-clickable {
+  cursor: default;
+  pointer-events: none;
+  color: gray;
+}

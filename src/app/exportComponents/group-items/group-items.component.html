@@ -1,0 +1,133 @@
+<section *ngIf="item.type === 'group'">
+  <div class="filter-menu d-flex m-2">
+    <div class="switch" nbTooltip="Choose if the conditions are related with “AND” or “OR” logic.">
+      <button (click)="item.condition = 'and'"
+              class="btn w-50 rounded-0"
+              [ngClass]="{'active' : item.condition == 'and'}"
+      >AND
+      </button>
+      <button (click)="item.condition = 'or'"
+              class="btn w-50 rounded-0"
+              [ngClass]="{'active' : item.condition == 'or'}"
+      >OR
+      </button>
+    </div>
+    <button class="btn btn-outline-secondary"
+            nbTooltip="Add a column and filter condition. When you add multiple conditions, you can relate the conditions with “AND” or “OR” logic."
+            (click)="addItem()">
+      <nb-icon class="align-items-center" icon="plus-outline"></nb-icon>
+      Add a Condition
+    </button>
+    <button class="btn btn-outline-secondary"
+            nbTooltip="Add a group of columns and filter conditions. All the filter conditions inside the group are related with “AND” or “OR” logic,
+            depending on your selection."
+            (click)="addGroup()">
+      <nb-icon class="align-items-center" icon="plus-outline"></nb-icon>
+      Add group of conditions
+    </button>
+    <button class="btn btn-delete"
+            nbTooltip="Remove this group of filter conditions,
+              and all its child group/conditions."
+            (click)="deleteItem(item)"
+            *ngIf="!(item.id === 0 && item.items.length === 0)">
+      <nb-icon icon="trash-2-outline"></nb-icon>
+    </button>
+  </div>
+  <ul>
+    <li *ngFor="let filter of item.items">
+      <ngx-group-items [item]="filter"></ngx-group-items>
+
+    </li>
+  </ul>
+  <div class="text-error pl-2">{{item.errors}}</div>
+</section>
+<section *ngIf="item.type === 'filter'">
+  <div class="filter-item d-flex gap-10 filter-list" id="rule_code_{{item.rule_code}}">
+
+    <div style="min-width: 200px">
+      <nb-select fullWidth
+                 placeholder="Select Column"
+                 [(selected)]="item.column"
+                 [status]="hasError('column') ? 'danger': 'basic'"
+                 (selectedChange)="onColumnSelectChange($event)"
+                 class="column-select"
+                 >
+        <nb-option *ngFor="let opt of columns" [value]="opt.id">{{opt.title}}</nb-option>
+      </nb-select>
+      <div class="text-error" *ngIf="hasError('column')">{{hasError('column').column}}</div>
+    </div>
+        <div *ngIf="item.column" class="d-flex gap-10">
+          <nb-select [(selected)]="item.condition"
+          [status]="!item.condition ? 'danger': 'basic'"
+          (selectedChange)="onConditionSelectChange($event)"
+          class="condition-select"
+          >
+          <nb-option value="contains" *ngIf="item.mapping=='text'" (selectionChange)="item.condition = 'contains'">Contains</nb-option>
+          <nb-option value="no_contains" *ngIf="item.mapping=='text'" (selectionChange)="item.condition = 'no_contains'">Not Contains</nb-option>
+          <nb-option value="equals" (selectionChange)="item.condition = 'equals'">Is equal to</nb-option>
+          <nb-option value="not_equal" (selectionChange)="item.condition = 'not_equal'">Is not equal to</nb-option>
+          <nb-option value="less_than" *ngIf="item.mapping=='number' || item.mapping=='date'" (selectionChange)="item.condition = 'less_than'">Is less than</nb-option>
+          <nb-option value="less_than_equal_to" *ngIf="item.mapping=='number' || item.mapping=='date'" (selectionChange)="item.condition = 'less_than_equal_to'">Is less than or equal to</nb-option>
+          <nb-option value="greater_than" *ngIf="item.mapping=='number' || item.mapping=='date'" (selectionChange)="item.condition = 'greater_than'">Is greater than</nb-option>
+          <nb-option value="greater_than_equal_to" *ngIf="item.mapping=='number' || item.mapping=='date'" (selectionChange)="item.condition = 'greater_than_equal_to'">Is greater than or equal to</nb-option>
+          <nb-option value="between" *ngIf="item.mapping=='number'" (selectionChange)="item.condition = 'between'">Between</nb-option>
+          </nb-select>
+          <ng-container *ngIf="item.condition !== 'between'">
+              <ng-container [ngTemplateOutlet]="singleTemplate" [ngTemplateOutletContext]="{ type: item.mapping, value: item.value }"></ng-container>
+            </ng-container>
+            <!-- Multi Value Input -->
+            <ng-container *ngIf="item.condition === 'between'">
+              <ng-container [ngTemplateOutlet]="multiAmountTemplate" [ngTemplateOutletContext]="{ value: item.value }"></ng-container>
+            </ng-container>
+            </div>
+            <ng-template #singleTemplate let-type="type" let-value="value">
+              <input *ngIf="type !== 'date'"
+              type="{{ type }}"
+              nbInput
+              [(ngModel)]="item.value"
+              placeholder="Enter Value"
+              (blur)="checkValidations(item)"
+              [status]="hasError('value') ? 'danger' : 'basic'">
+
+              <input *ngIf="type === 'date'"
+              nbInput
+              type="text"
+              autocomplete="off"
+              [nbDatepicker]="dueDatePicker"
+              [(ngModel)]="item.value"
+              placeholder="Enter Date"
+              (blur)="checkValidations(item)"
+              [status]="hasError('value') ? 'danger' : 'basic'">
+            </ng-template>
+            <ng-template #multiAmountTemplate let-value="value">
+              <input
+              type="number"
+              nbInput
+              class="group-input mr-6"
+              [(ngModel)]="value[0]"
+              placeholder="Value"
+              (blur)="checkValidations(item)"
+              min="0"
+              [status]="hasError('value') ? 'danger' : 'basic'">
+
+              <input
+              type="number"
+              nbInput class="group-input"
+              [(ngModel)]="value[1]"
+              placeholder="Value"
+              (blur)="checkValidations(item)"
+              min="0"
+              [status]="hasError('value') ? 'danger' : 'basic'">
+            </ng-template>
+        <div>
+      <button class="btn btn-delete"
+              nbTooltip="Remove this filter condition."
+              (click)="deleteItem(item)">
+        <nb-icon icon="trash-2-outline"></nb-icon>
+      </button>
+      <nb-datepicker #dueDatePicker [format]="config.dateFormat"></nb-datepicker>
+    </div>
+  </div>
+</section>
+
+

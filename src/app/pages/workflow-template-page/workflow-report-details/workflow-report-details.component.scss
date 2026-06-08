@@ -1,0 +1,88 @@
+.heading {
+	color: #8f9bb3;
+	font-size: 16px;
+	font-weight: bold;
+}
+.description {
+	font-size: 15px;
+}
+.description ul li {
+	margin:10px;
+}
+.trash-icon {
+  cursor: pointer;
+  font-size: 1.2rem;
+  &:hover {
+    color: #ff3d71;
+  }
+}
+.select-options {
+	width: 28rem !important;
+	margin-right:20px;
+	margin-bottom:10px;
+	background: #fff !important;
+	max-width:28rem !important;
+}
+::ng-deep {
+	.select-options .select-button {
+		background: #fff !important;
+	}
+}
+.options-area {
+	background: #f2f6ff;
+    padding: 10px;
+    border:1px solid #d9e4ff;
+    border-radius: 5px;
+}
+.field-label {
+	color: #002885;
+	font-size:15px;
+	width:29.5rem;
+}
+.detail-label {
+	color: #002885;
+	font-size:15px;
+	width:20rem;
+}
+.preview-area {
+	background: #fff;
+    padding: 10px;
+    border:1px solid #d9e4ff;
+    border-radius: 5px;
+}
+.margin-10 {
+	margin-left: 10px;
+}
+.input-error {
+  border: 1px solid red !important;
+}
+.scroll {
+	overflow-y: scroll;
+	max-height:200px;
+}
+.details-help {
+  width: 455px;
+  margin: 5px;
+}
+.details-help p {
+  font-size:15px;
+  margin:10px;
+}
+.details-help ul li {
+  font-size:13px;
+}
+.details-help a {
+  color: #4176dd;
+  font-weight:bold;
+  cursor: pointer;
+  text-decoration:none;
+}
+.help-icon {
+	color: grey;
+	margin-left:10px;
+	cursor:pointer;
+}
+.mt-10 {
+	margin-top:10px;
+}
+

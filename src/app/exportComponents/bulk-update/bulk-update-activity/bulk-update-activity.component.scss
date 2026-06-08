@@ -1,0 +1,87 @@
+.text-subtitle {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+.selection {
+  color:#c5cee0 !important;
+}
+
+.btn-bulk-update-disabled {
+  background: #e4e9f2 !important;
+  border: 1px solid #e4e9f2 !important;
+  color: #8f9bb3 !important;
+  padding: 11px !important;
+  cursor: not-allowed;
+}
+.btn-bulk-update {
+  background: #3366ff !important;
+  border: 1px solid #3366ff !important;
+  color: #ffffff !important;
+  padding: 11px !important;
+}
+
+.lbl-bulk-update {
+  font-weight: 600 !important;
+}
+
+.selectedColorLabel {
+  height: 32px;
+  line-height: 32px;
+}
+.cancel-selection {
+  line-height: 30px;
+  nb-icon {
+    width: 23px;
+    height: 23px;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+}
+
+.lh-unset {
+  line-height: unset !important;
+}
+::ng-deep {
+  .note-text {
+    font-size: 13px;
+    word-break: break-all;
+    max-height: 180px;
+    overflow: auto;
+    &::-webkit-scrollbar {
+      height: 9px;
+      width: 9px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #eeeeee;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #9a9da1;
+      border-radius: 20px;
+      border: 2px solid #9a9da1;
+      margin: 2px;
+      transition: 0.3s ease-in-out;
+      cursor: pointer;
+      &:hover {
+        transition: 0.3s ease-in-out;
+        background-color: #9a9da1;
+      }
+    }
+    .mentionSpan {
+      background-color: transparent !important;
+    }
+  }
+  .container-image {
+    & img {
+      max-width: 220px;
+    }
+  }
+}
+
+.worfklow-text {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #222b45;
+  span {
+    color: #8f9bb3 !important;
+  }
+}

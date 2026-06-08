@@ -1,0 +1,17 @@
+<div class="d-flex gap-10">
+  <div>
+    <nb-select [(selected)]="item.condition" (selectedChange)="onSelectChange($event)" class="w-100">
+      <nb-option value="contains">Contains</nb-option>
+      <nb-option *ngIf="item.column == 'payer_id'" value="is_one_of">is one of</nb-option>
+    </nb-select>
+    <div class="text-error" *ngIf="hasError('condition')">{{hasError('condition').condition}}</div>
+  </div>
+
+  <div *ngIf="item.condition == 'contains'">
+    <input type="text" nbInput [(ngModel)]="item.value"
+           (input)="onInput()"
+           [status]="hasError('value') ? 'danger': 'basic'"
+           [placeholder]="'Select '+ label">
+    <div class="text-error" *ngIf="hasError('value')">{{hasError('value').value}}</div>
+  </div>
+</div>

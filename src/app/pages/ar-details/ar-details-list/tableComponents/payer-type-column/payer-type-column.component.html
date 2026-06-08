@@ -1,0 +1,9 @@
+<p 
+  class="mb-0 payerTypeColWidth"
+  (click)="selectedPayerType.emit(rowData)"
+  #payerTypeText
+  [nbTooltip]="rowData?.payer.type"
+  [nbTooltipTrigger]="tooltipTrigger"
+>
+{{rowData?.payer.type}}
+</p>

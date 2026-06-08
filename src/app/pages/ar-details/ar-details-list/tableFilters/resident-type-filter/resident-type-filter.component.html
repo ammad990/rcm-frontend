@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-between">
+  <div class="text-center px-3 filter-summery">
+    <span *ngIf="checkedTypes?.length == 0"></span>
+    <span *ngIf="checkedTypes?.length == 1">{{getElementById(checkedTypes[0])?.name}}</span>
+    <span *ngIf="checkedTypes?.length > 1 && checkedTypes?.length !== payers?.length">{{checkedTypes?.length}}
+      Payer Types</span>
+    <span *ngIf="checkedTypes?.length > 1 && checkedTypes?.length === payers?.length">All Types</span>
+  </div>
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [selectedSortingItem]="sorted"
+    [sortingElements]="sortingElements"
+    (onSorting)="onSortSet($event.type)"
+    [choiceElements]="payers | filterChoice: 'name'"
+    [selectedChoiceElement]="checkedTypes"
+    (onChoiceChecked)="onSelectionChange($event)"
+    (onChoiceItemDropped)="onDragEnd($event)"
+    [reorderableChoice]="true"
+  ></ngx-column-filter>
+</div>

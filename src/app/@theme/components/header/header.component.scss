@@ -1,0 +1,272 @@
+@import 'bootstrap/scss/mixins/breakpoints';
+@import '@nebular/theme/styles/global/breakpoints';
+@import '../../styles/themes';
+
+@include nb-install-component() {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    width: 10rem;
+  }
+
+  .menu-container {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    margin: 0 1rem;
+
+    .custom-menu {
+      width: 100%;
+      padding: 1.5rem 0 1.5rem 0.3rem;
+      .menu-list {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+
+        .menu-item {
+          color: #fff;
+          margin-right: 0.2rem;
+          position: relative;
+          padding: 1rem 0.3125rem;
+
+          &.has-submenu {
+            .menu-link {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding-right: 0.15rem;
+
+              .menu-icon {
+                margin-left: 0.1rem;
+                font-size: 1.5rem;
+                opacity: 1;
+                font-weight: bold;
+              }
+            }
+          }
+
+          .menu-link {
+            color: #bccffe;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+
+            &:hover {
+              background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            &:hover, &.active {
+              color: #fff;
+            }
+
+            .menu-title {
+              flex: 1;
+            }
+          }
+
+          // Submenu styling
+          .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #2f4482;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            min-width: 280px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px);
+            transition: all 0.05s ease;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: auto !important;
+
+            .submenu-item {
+              margin: 0;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+              padding: 0.5rem;
+
+              &:last-child {
+                border-bottom: none;
+              }
+
+              .submenu-link {
+                padding: 0.75rem 1rem;
+                border-radius: 0;
+                color: #bccffe;
+                background: transparent;
+                text-decoration: none;
+                display: block;
+                width: 100%;
+                cursor: pointer;
+                position: relative;
+                z-index: 1001;
+                font-weight: 700;
+                font-size: 14px;
+
+                &:hover {
+                  background-color: rgba(255, 255, 255, 0.1);
+                }
+
+                &:hover, &.active {
+                  color: #fff;
+                }
+              }
+            }
+          }
+
+          &:hover {
+            .submenu {
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(1px);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .actions-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .supportIcon {
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 100;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  ::ng-deep nb-action {
+    height: auto;
+    display: flex;
+    align-content: center;
+    button.logout-btn.appearance-filled {
+      background-color: #38abfb;
+      color: #fff;
+      border: none;
+      &:hover {
+        background-color: rgba(56, 176, 255, 0.71);
+      }
+      nb-icon {
+        color: #fff;
+      }
+    }
+  }
+
+  ::ng-deep {
+    nb-user {
+      cursor: pointer;
+      color: #fff;
+
+      .initials {
+        color: #ffffff !important;
+      }
+
+      .user-picture {
+        color: #fff;
+        border: 3px solid #fff;
+      }
+      .user-title {
+        color: #fff;
+        font-size: 15px;
+      }
+    }
+  }
+
+  ::ng-deep nb-search button {
+    padding: 0!important;
+  }
+
+  .logo {
+    display: block;
+    padding: 0;
+    font-size: 1.75rem;
+    white-space: nowrap;
+    text-decoration: none;
+    & img {
+      width: 100%;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .control-item {
+      display: none;
+    }
+    .user-action {
+      border: none;
+      padding: 0;
+    }
+  }
+
+  @include media-breakpoint-down(is) {
+    nb-select {
+      display: none;
+    }
+  }
+}
+
+::ng-deep {
+  nb-user {
+    cursor: auto;
+    .initials {
+      color: #ffffff !important;
+    }
+  }
+}
+
+.old-nav-placeholder {
+  position: fixed;
+  top: 92px;
+  left: 15px;
+  width: 18rem;
+  height: calc(100% - 112px);
+  z-index: -1000;
+  visibility: hidden;
+  &.shepherd-enabled.shepherd-target {
+    z-index: 1000;
+    visibility: visible;
+    box-shadow: none;
+    background-color: transparent;
+    border-radius: 2px;
+    border: 2px solid #3366ff;
+  }
+}
+
+.new-navigation {
+  &.shepherd-enabled.shepherd-target {
+    height: 80%;
+    border: 2px solid #b3c6ff;
+    border-radius: 2px;
+  }
+}

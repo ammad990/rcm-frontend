@@ -1,0 +1,575 @@
+<div *ngIf="(!cantEdit && templateId ==0); else cantEditRef">
+  <div class="d-flex align-items-center workflowTemplateRow pr-2" *ngIf="workflowItem">
+    <td>
+    <div class="c-workflowName wt-name workflow-border wname-custom no-right-border">
+      <div class="d-flex pointer"
+           aria-expanded="false">
+        <span class="mr-3" *ngIf="!showEditNameInput; else showNameInput" nbTooltip="{{workflowItem.name}}">
+          <a class="no-decoration name" (click)="taskPage(workflowItem.id)">{{workflowItem.name}}</a>
+
+        </span>
+      </div>
+      <ng-template #showNameInput>
+        <div class="d-flex align-items-center" style="width: 464px;margin-top:-10px;">
+          <input
+            type="text"
+            class="name mr-2"
+            style="max-width: 100%;" nbInput
+            [status]="workflowNameStatus"
+            #editNameInputField [formControl]="workflowName">
+          <div class="d-flex align-items-center">
+            <nb-icon pack="eva" icon="checkmark-outline"
+                     [status]="workflowNameStatus"
+                     (click)="onEditNameSuccess(editNameInputField.value)"
+            > </nb-icon>
+            <nb-icon pack="eva" icon="close-outline" (click)="showEditNameInput = false"> </nb-icon>
+          </div>
+        </div>
+      </ng-template>
+      <div style="min-width: 70px;" class="d-flex" *ngIf="!showEditNameInput">
+        <nb-icon
+          *ngIf="!showEditNameInput"
+          pack="eva"
+          icon="edit"
+          class="mr-2 text-gray_new mouse-hover"
+          (click)="onEditName();"
+          nbTooltip="Edit workflow"
+        ></nb-icon>
+        <nb-icon
+          *ngIf="!showEditNameInput"
+          pack="eva"
+          icon="close-circle"
+          class="mr-2 text-gray_new mouse-hover"
+          (click)="onWorkflowDelete.emit(workflowItem)"
+          nbTooltip="Delete workflow"
+        ></nb-icon>
+      </div>
+
+      <div style="min-width: 30px;" class="text-center">
+        <nb-icon
+          pack="eva"
+          icon="award-outline"
+          [status]="workflowItem.state === 0 ? 'default' : 'success'"
+          [nbTooltip]="workflowItem.state === 0
+          ? 'Template not activated for automatic triggering'
+          : 'Template activated for automatic triggering'"
+        >
+        </nb-icon>
+      </div>
+      <div style="min-width: 30px;" class="text-center">
+        <nb-icon
+          *ngIf="commonFunctions.checkAwaitingSign(workflowItem)"
+          pack="eva"
+          icon = "alert-triangle-outline"
+          status="warning"
+          nbTooltip="{{workflowItem.workflow_type > 1 ? 'PENDING RULES DEFINITION' : 'AWAITING IMPLEMENTATION'}}"
+          nbTooltipStatus="warning"
+          style="cursor: pointer;"
+        ></nb-icon>
+      </div>
+    </div>
+  </td>
+  <td style="min-width:168px">
+    <div class="selectBlock wt-attached workflow-border wattached-custom no-right-border">
+       <div *ngIf="selectsData">
+        <nb-select
+          placeholder="Select Showcase"
+          class="mr-1"
+          size="small"
+          [status]="!workflowItem.attached_to ? 'danger' : 'basic'"
+          style="width: 120px;"
+          *ngIf="!workflowItem.id; else elseItem"
+          [disabled]="!!workflowItem.id"
+          [(selected)]="workflowItem.attached_to"
+          (selectedChange)="onSelectedChange($event, 'attached_to')">
+          <nb-option value="Balance">Balance</nb-option>
+          <nb-option value="Resident">Patient</nb-option>
+          <nb-option value="Bucket">Bucket</nb-option>
+          <nb-option value="Facility">Facility</nb-option>
+          <nb-option value="Payer">Payer</nb-option>
+          <nb-option value="PayerType">Payer Type</nb-option>
+          <nb-option value="Employee">Employee</nb-option>
+          <nb-option value="Company">Company</nb-option>
+        </nb-select>
+        <ng-template #elseItem>
+          <p class="mb-0">{{commonFunctions.getAttachedTo(workflowItem.attached_to)}}</p>
+        </ng-template>
+      </div>
+    </div>
+  </td>
+  <td style="min-width:275px;">
+   <div class="selectBlock wt-trigger workflow-border wtrigger-custom no-right-border">
+  <ngx-custom-select
+        size="small" fullWidth="true" class="mr-2 triggerRulesSelect"
+        [(selected)]="selectsData.trigger"
+        (selectedChange)="onSelectedChange($event, 'trigger', selectsData)"
+        [ngClass]="commonFunctions.checkAwaitingSign(workflowItem) ? 'warning' : 'basic'"
+         >
+       <nb-option value="0"><span>Manual</span></nb-option>
+                <nb-option value="1">
+                  Automatic (Custom)
+                  <nb-icon
+                    *ngIf="commonFunctions.checkAwaitingSign(workflowItem)"
+                    (click)="$event.stopPropagation()"
+                    pack="eva"
+                    icon = "alert-triangle-outline"
+                    status="warning"
+                    nbTooltip="AWAITING IMPLEMENTATION"
+                    nbTooltipStatus="warning"
+                    class="ml-3"
+                    style="cursor: pointer;"
+                  ></nb-icon>
+                </nb-option>
+                <!-- <nb-option value="2" ><span>Automatic</span></nb-option>
+                <nb-option value="3"><span>Scheduled</span></nb-option>
+                <nb-option value="4" class="setup-trigger" *ngIf="selectsData.workflowType >'1' && isRulesSet()">Set up the trigger </nb-option> -->
+      </ngx-custom-select>
+</div>
+  </td>
+  <td class="wt-creator-width">
+    <div class="selectBlock wt-creator workflow-border wcreator-custom">
+    <ngx-custom-select
+        placeholder="Select Creator"
+        size="small" fullWidth="true" class="mr-2 block"
+        fullWidth="true"
+        [dataModel]="usersShortList"
+        *ngIf="selectsData" [(selected)]="selectsData.creatorId" (selectedChange)="onSelectedChange($event, 'creator')">
+        <nb-option *ngFor="let user of usersShortList" value="{{user.id}}">{{getUserName(user)}}<span *ngIf="user.roles.length > 0">({{user.roles[0].name}})</span></nb-option>
+      </ngx-custom-select>
+    </div>
+  </td>
+  <td class="wt-action-width"
+    cdkOverlayOrigin
+    (click)="togglePopoverOpen()"
+    #trigger="cdkOverlayOrigin"
+    >
+    <div class="selectBlock wt-action workflow-border waction-custom no-right-border">
+      <p><img src="./assets/images/elipsis.svg" class="mg-3">
+    </p>
+    <ng-template
+      cdkConnectedOverlay
+      cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+      [cdkConnectedOverlayHasBackdrop]="true"
+      [cdkConnectedOverlayOrigin]="trigger"
+      [cdkConnectedOverlayOpen]="isOpen"
+      [cdkConnectedOverlayPositions]="positions"
+      (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+   >
+  <div>
+  <nb-card class="mg-0 shadow-custom">
+  <nb-card-body class="pad-10">
+    <div class="workflowActions m-10 center">
+    <p>
+      <nb-checkbox
+        [checked]="cloneTasks"
+        [nbTooltip]="cloneWithTasksContent"
+        nbTooltipPlacement="bottom"
+        (checkedChange)="onCloneOptionChange(true)"
+      >
+        Clone workflow template with all Tasks
+      </nb-checkbox>
+    </p>
+    <p>
+      <nb-checkbox
+        [checked]="!cloneTasks"
+        [nbTooltip]="cloneWithOutTasksContent"
+        nbTooltipPlacement="bottom"
+        (checkedChange)="onCloneOptionChange(false)"
+      >
+        Clone workflow template with no Tasks
+      </nb-checkbox>
+    </p>
+    <a
+      nbButton size="small" status="primary"
+      [nbTooltip]="cloneToolTipContent"
+       nbTooltipPlacement="bottom"
+      (click)="cloneWorkflow(workflowItem.id)">Clone
+    </a>
+</div>
+  </nb-card-body>
+</nb-card>
+</div>
+</ng-template>
+    </div>
+  </td>
+  </div>
+</div>
+<ng-template #cantEditRef>
+  <div class="d-flex align-items-center workflowTemplateRow pr-2" *ngIf="workflowItem && !templateId">
+    <td>
+    <div class="c-workflowName wt-name workflow-border wname-custom no-right-border">
+      <div class="d-flex pointer">
+        <span class="mr-3 name" style="min-width: 479px;" nbTooltip="{{workflowItem.name}}">{{workflowItem.name}}</span>
+      </div>
+      <div style="min-width: 30px;">
+        <nb-icon
+          *ngIf="commonFunctions.checkAwaitingSign(workflowItem)"
+          pack="eva"
+          icon = "alert-triangle-outline"
+          status="warning"
+          nbTooltip="{{workflowItem.workflow_type > 1 ? 'PENDING RULES DEFINITION' : 'AWAITING IMPLEMENTATION'}}"
+          nbTooltipStatus="warning"
+          style="cursor: pointer;"
+        ></nb-icon>
+      </div>
+    </div>
+  </td>
+  <td style="min-width:168px">
+    <div class="selectBlock wt-attached workflow-border wattached-custom no-right-border">
+      <span class=" font-weight-bold text-center">{{commonFunctions.getAttachedTo(workflowItem.attached_to)}}</span>
+    </div>
+  </td>
+  <td class="wf-trigger-td">
+    <div *ngIf="selectsData && selectsData.trigger" class="text-right d-flex align-items-center justify-content-center wt-trigger" style="width: 249px;">
+          <span *ngIf="selectsData.trigger === '0' else automaticTrigger;">
+          Manual - on the <a [routerLink]="['/pages/ar-aging']">AR Aging page</a>
+          </span>
+      <ng-template #automaticTrigger>
+            <span class="d-flex align-items-center ">
+              <span class="text-info" style="cursor: pointer;" (click)="onSelectedChange('automatic', 'trigger')">{{getSelectedType(selectsData.trigger)}}</span>
+              <div style="min-width: 35px;">
+                 <nb-icon
+                   *ngIf="workflowItem.awaiting_implementation"
+                   pack="eva"
+                   icon = "alert-triangle-outline"
+                   status="warning"
+                   nbTooltip="AWAITING IMPLEMENTATION"
+                   nbTooltipStatus="warning"
+                   class="ml-2"
+                   style="cursor: pointer;"
+                 ></nb-icon>
+              </div>
+            </span>
+      </ng-template>
+    </div>
+    </td>
+    <td style="width:295px;">
+    <div class="selectBlock wt-trigger workflow-border wtrigger-custom no-right-border" *ngIf="userList">
+      <p class="mb-0"
+        *ngIf="selectsData"> <b>
+        {{commonFunctions.getUserName(selectsData?.creatorData?.first_name, selectsData?.creatorData?.last_name)}}
+        <span *ngIf="selectsData?.creatorData?.roles">({{selectsData?.creatorData?.roles[0].name}})</span></b></p>
+    </div>
+  </td>
+  <td style="min-width:81px;">
+  </td>
+  </div>
+
+</ng-template>
+<ng-template #taskExistingWorkflows let-data let-ref="dialogRef">
+  <nb-card class="taskConfirmation" style=" max-width: 775px">
+  <nb-card-header>
+    <div class="d-flex justify-content-end" style="top: 10px; right: 10px; z-index: 100;">
+    <button
+          nbTooltip="Close"
+          nbButton size="tiny" status="basic" (click) = "ref.close()"><nb-icon pack="eva" icon="close"></nb-icon></button>
+    </div>
+    <p class="task_heading"><b>How do you want to add this Task<br/>to existing Workflows?</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p>
+      <label>
+      <input type="radio" name="existingTaskSelect" [(ngModel)]="existingTaskOption" [value]='2'> <span class="working-bg">Working</span><b>status.</b> Add the Task to existing Workflows in ‘Working’ status.
+      </label>
+    </p>
+    <p>
+    <label>
+    <input type="radio" name="existingTaskSelect" [(ngModel)]="existingTaskOption" [value]='4'> <span class="need-bg">Not needed</span><b>status.</b> Add the Task to existing Workflows in ‘Not needed’ status.
+    </label>
+    </p>
+    <p class="task_description">The new Task(s) you created will be added to the <b>{{workflowItem.workflowCounts}} existing instances</b> of this workflow. It will also be added to <b>new</b> workflows that will trigger in the future. </p>
+    <p class="task_description">For <b>existing</b> workflows. select above what the Task status should be.</p>
+    <ul>
+    <li>
+    <p class="mb-3">Select <b>Working</b> if you require teammates to <b>work on this</b> Tasks in existing Workflows.</p>
+  </li>
+  <li>
+    <p class="mb-3">Select <b>Not needed</b> if teammates should <b>ignore this Task</b> on existing workflows.  A Task log will be added explaining this to teammates. (Teammates will not receive an email notification of this new task).</p>
+  </li>
+  <li>
+    <p class="mb-3">If you’re not sure what to select, we recommend selecting <b>Not needed.</b></p>
+  </li>
+    </ul>
+    <p >For <b>new</b> workflows, the Task will be added with the regular status of <b>Working.</b></p>
+  </nb-card-body>
+  <nb-card-footer class="mb-10">
+    <button nbButton (click)='ref.close()' status='danger' class='mr-3'>Go Back</button>
+    <button nbButton
+    (click)='checkTasksForExistingWorkflows()'
+    nbButton status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    [disabled]="existingTaskOption === null">Save Workflow</button>
+  </nb-card-footer>
+</nb-card>
+</ng-template>
+<ng-template #taskTriggerUpdate let-data let-ref="dialogRef">
+  <nb-card class="taskConfirmation max-width-775">
+  <nb-card-header class="pad-bottom-0 width-785">
+    <div class="d-flex justify-content-end" style="top: 10px; right: 10px; z-index: 100;">
+    <button
+          nbTooltip="Close"
+          nbButton size="tiny" status="basic" class="close-bg" (click) = "ref.close()"><nb-icon pack="eva" icon="close" class="close-color"></nb-icon></button>
+    </div>
+    <p class="task_heading"><b>Heads up!</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="task_description">
+      You're <b>updating the Task Trigger</b> on some of the Tasks.
+    </p>
+    <p class="task_description">The new Task Trigger will <b>only affect new Tasks,</b> going forward.</p>
+    <p class="task_description">The new Task Trigger will <b>not</b> affect <b>existing Tasks</b> that were triggered in the past, and assigned to teammates.</p>
+
+  </nb-card-body>
+  <nb-card-footer class="mb-10">
+    <button nbButton (click)='ref.close()' status='danger' class='mr-3'>Go Back</button>
+    <button nbButton
+    nbButton status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    (click)='proceedUpdateWorkflow()'
+    >Save Workflow</button>
+  </nb-card-footer>
+</nb-card>
+</ng-template>
+<div *ngIf="templateId">
+  <div style="min-height: 75px;" class="border-top-0 border-gray" >
+    <ngx-tasks-workflow-template
+      *ngIf="canAddTask"
+      [workflowTasks]="workflowItem.tasks_template"
+      [ownerRulesList]="ownerRulesList"
+      [users] = "userList"
+      [positions]="positionList"
+      [cantEdit]="cantEdit"
+      (onAddRule)="onAddRule.emit(true)"
+      (onEditTasks)="onTasksEdit($event)"
+      [addTaskClick] = addTaskEmmiter
+    >
+<!--       <button
+        nbButton status="primary" class="saveButton"
+        [disabled]="saveBtnDisabled.getValue()"
+        (click)="onWorkflowSave()"
+        [nbSpinner]="saveBtnLoading"
+      >
+        Save Workflow for tassssk
+      </button> -->
+    </ngx-tasks-workflow-template>
+  </div>
+</div>
+<ng-template #workflowSettingsPopup let-data let-ref="dialogRef">
+  <nb-card class="taskConfirmation settingPopup">
+  <nb-card-header class="header" style="">
+    <div class="d-flex justify-content-end content">
+    <button
+      class="close"
+      nbTooltip="Close"
+      nbButton size="large" status="basic" (click) = "ref.close()">
+      <nb-icon pack="eva" class="close-icon" icon="close"></nb-icon></button>
+    </div>
+    <p class="task_heading float-left custom-head"><b>Scheduled Trigger</b></p>
+    <p class="change-btn">
+      <a (click)="changeTriggerType()"
+      ><img src="./assets/images/swap.svg" class="mg-3">
+      Change Trigger Type</a>
+      <nb-icon
+      [nbPopover]="changeTriggerHelp"
+      nbPopoverTrigger="hover"
+      nbPopoverPlacement="bottom"
+      pack="eva"
+      icon="question-mark-circle-outline"
+      class="help-icon"
+      >
+      </nb-icon>
+    </p>
+  </nb-card-header>
+  <nb-card-body class="body">
+    <div class="schedule-content">
+      <ngx-form-scheduled-trigger (onChangeSettings)="getScheduledSettings($event)" [workflow_builder] = 0></ngx-form-scheduled-trigger>
+    </div>
+  </nb-card-body>
+  <nb-card-footer class="mb-10">
+    <button nbButton id="close-schedule" (click)='ref.close()'  class='mr-3 grey-bg'>Cancel</button>
+    <button nbButton
+    (click)='saveScheduleSettings()'
+    nbButton status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    [disabled]="!isScheduleSeetings">Apply Rule</button>
+  </nb-card-footer>
+</nb-card>
+</ng-template>
+<ng-template #changeTriggerPopup let-data let-ref="dialogRef">
+  <nb-card class="change-trigger-popup">
+  <nb-card-header class="header">
+    <div class="d-flex justify-content-end content">
+    <button
+          class="close"
+          nbTooltip="Close"
+          nbButton size="large" status="basic" (click) = "ref.close()">
+          <nb-icon pack="eva" icon="close" class="close-icon">
+          </nb-icon></button>
+    </div>
+    <p class="task_heading float-left color-white"><b>Change Trigger Type?</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="task_description grey-settings">
+      You've already begun setting up your workflow Trigger.
+      If you change your trigger type you will be lose your current trigger  settings.
+    </p>
+      </nb-card-body>
+  <nb-card-footer class="mb-10 border-footer">
+    <button nbButton (click)='ref.close()' class='mr-3 grey-bg'>Cancel</button>
+    <button nbButton
+    (click)='newWorkflowBuilder()'
+    nbButton status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    >Confirm</button>
+  </nb-card-footer>
+</nb-card>
+</ng-template>
+<ng-template #setupWorkflowRules let-data let-ref="dialogRef">
+  <nb-card class="setupRulesPopup" class="retrigger-dialog">
+  <nb-card-header class="header pad-0">
+    <div class="d-flex justify-content-end content">
+    <button
+      class="transparent-close"
+      nbTooltip="Close"
+      nbButton size="large" status="basic" (click)="closeSetupTrigger(ref)">
+      <nb-icon pack="eva" class="close-icon" icon="close"></nb-icon></button>
+    </div>
+    <p class="task_heading float-left custom-retrigger-head blue-color">
+      <b>{{workflowItem.workflowSettings?.workflow_type_text}}</b>
+      <b >{{getWorkflowTypeDescription(workflowItem.workflowSettings)}}</b>
+     </p>
+        <p class="change-btn">
+      <a (click)="changeTriggerType()"
+      ><img src="./assets/images/swap.svg" class="mg-3">
+      Change Trigger Type</a>
+      <nb-icon
+      [nbPopover]="changeTriggerHelp"
+      nbPopoverTrigger="hover"
+      nbPopoverPlacement="bottom"
+      pack="eva"
+      icon="question-mark-circle-outline"
+      class="help-icon"
+      >
+      </nb-icon>
+    </p>
+  </nb-card-header>
+  <nb-card-body class="rules-scroll">
+    <div>
+      <nb-tabset fullWidth (changeTab)="changeTab($event)">
+        <nb-tab *ngFor="let tab of tabs" [tabId]="tab.tabId" [tabTitle]="tab.title" [active]="tab.tabId === activeTabId" [disabled]="tab.tabId != activeTabId">
+        <div *ngIf="tab.tabId ==1 && activeTabId ==1">
+          <ngx-workflow-builder-rules
+        [type]="workflow"
+        [workflowData]="workflowItem"
+        (onRulesSelect)="onRetriggerSelect($event)"
+        [triggerType] = "workflowItem.workflowSettings?.trigger_type"
+          ></ngx-workflow-builder-rules>
+        </div>
+        <div *ngIf="tab.tabId ==2 && activeTabId ==2">
+          <ngx-workflow-builder-retrigger
+        [cantEdit]="cantEdit"
+        [workflowData]="workflowItem"
+        [developerRules] = "templateService.developmentRules"
+        (onClose)="ref.close()"
+        (onRetriggerSelect)="onRetriggerSelect($event)"
+      ></ngx-workflow-builder-retrigger>
+        </div>
+        <div *ngIf="tab.tabId ==3 && activeTabId ==3">
+          <ngx-workflow-report-details
+        [cantEdit]="cantEdit"
+        [workflowData]="workflowItem"
+        (onClose)="ref.close()"
+        (onDetailSelect)="onRetriggerSelect($event)"
+        [triggerType] = "workflowItem.workflowSettings?.trigger_type"
+      ></ngx-workflow-report-details>
+        </div>
+      </nb-tab>
+    </nb-tabset>
+    </div>
+  </nb-card-body>
+  <nb-card-footer class="mb-10">
+    <button nbButton id="close-schedule" (click)="closeSetupTrigger(ref)"  class='mr-3 custom-cancel'>Cancel</button>
+    <button nbButton status="primary"
+    *ngIf="activeTabId < 3"
+    (click)="onNextRules()"
+    [disabled]="!isAllowRules"
+    class="saveButton position-right mr-3 mtop-0 right"
+    >Next</button>
+    <button nbButton  class='mr-3 custom-test right' *ngIf="activeTabId == 3" (click)="checkWorkflowReport()">TEST TRIGGER</button>
+    <button nbButton status="primary"
+    (click)="onSaveRules()"
+    [disabled]="!isAllowRules"
+    class="saveButton position-right mr-3 mtop-0 right"
+    >Save Trigger</button>
+  </nb-card-footer>
+</nb-card>
+</ng-template>
+<ng-template #changeTriggerHelp>
+  <ngx-change-trigger-popup></ngx-change-trigger-popup>
+</ng-template>
+<ng-template #switchTrigger let-data let-ref="dialogRef">
+  <nb-card class="taskConfirmation max-width-775">
+  <nb-card-header class="pad-bottom-0 width-785">
+    <div class="d-flex justify-content-end switch-popup">
+    <button
+          nbTooltip="Close"
+          nbButton size="tiny" status="basic" class="close-bg" (click) = "revertTriggerSelection(selectsData.current_selection);ref.close()"><nb-icon pack="eva" icon="close" class="close-color"></nb-icon></button>
+    </div>
+    <p class="switch_heading">
+      <b>Would you like to switch this Trigger to
+       <span *ngIf="switchTriggerState ==0">Manual</span>
+       <span *ngIf="switchTriggerState ==1">Automatic</span>
+        ?</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <div *ngIf="switchTriggerState ==0">
+    <p class="task_description">
+      You're switching this worklflow to be triggered manually.
+    </p>
+    <p class="task_description">That means that the system will not trigger it automatically.</p>
+    <p class="task_description">(Your automatic trigger will still be saved in our system. So later, you can switch it back to Automatic Trigger if you like.)</p>
+    </div>
+    <div *ngIf="switchTriggerState ==1">
+      <p class="task_description">
+      You're switching this worklflow to be triggered Automatically.
+    </p>
+    <p class="task_description">That means that the system will trigger it automatically.
+    (Of course you can also trigger it manually.)</p>
+    </div>
+  </nb-card-body>
+  <nb-card-footer class="mb-10 flex">
+    <button nbButton (click)='cancelSwitching();ref.close()' status='danger' class='mr-3'>No, GO BACK</button>
+    <button nbButton
+    nbButton status="primary"
+    class="saveButton  mr-3 mtop-0"
+    (click)='confirmSwitching()'
+    >YES, GO AHEAD</button>
+    <button
+    *ngIf="switchTriggerState ==1"
+    nbButton
+    status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    (click)='editWorkflowRules()'
+    >JUST EDIT THE TRIGGER RULES</button>
+  </nb-card-footer>
+</nb-card>
+</ng-template>
+<ng-template #workflowReport>
+  <ngx-workflow-upload-popup
+   [workflowItem] = workflowItem
+   (onClose)="onWorkflowReportClose()"
+   (onTestTrigger)="testTriggerClick($event)"
+   ></ngx-workflow-upload-popup>
+</ng-template>
+<ng-template #saveWorkflowPopup>
+  <ngx-save-workflow-popup
+  (onSave)="onSaveWorkflowRules()"
+  (onCancel)="onCancelWorkflowRules('saveWorkflowPopup')"
+  ></ngx-save-workflow-popup>
+</ng-template>
+<ng-template #discardWorkflowPopup>
+  <ngx-discard-workflow-popup
+  (onDiscard)="onCancelWorkflowRules('discardWorkflowPopup');closeDialog();resetWorkflowTab()"
+  (onCancel)="onCancelWorkflowRules('discardWorkflowPopup')"
+  ></ngx-discard-workflow-popup>
+</ng-template>

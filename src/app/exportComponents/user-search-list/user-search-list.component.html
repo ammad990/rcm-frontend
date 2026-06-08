@@ -1,0 +1,47 @@
+<div
+*ngIf="!disabled; else readOnly"
+class="d-flex pr-2 rounded border-1 justify-content-between select-button" 
+            nbPopoverPlacement="{{displayList}}"
+            nbPopoverTrigger="click" 
+            nbPopoverAdjustment="counterclockwise"
+            (click)="beforeOpenPopOver()" 
+            nbPopoverClass="popover" 
+            [nbPopover]="popoverResident" 
+            nbButton status="basic" 
+            size="medium"
+>
+<span [ngClass]="classStyle" *ngIf="selectedItem">{{getLabel()}}</span>
+<span [ngClass]="classStyle" class="greyTitle" *ngIf="!selectedItem">{{message}} </span>
+<nb-icon icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+</div>
+
+<ng-template #popoverResident (click)="$event.stopPropagation()">
+  <nb-card class="mb-0 width-250"  [nbSpinner]="!data" nbSpinnerStatus="primary">
+    <nb-card-body *ngIf="data" class="mb-0 p-1">
+      <nb-form-field class="mb-2">
+        <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+        <input #textSearch nbInput fullWidth [formControl]="searchControl" placeholder="Search Users" class="form-control border checkboxSearch" type="text" (click)="$event.stopPropagation()">
+      </nb-form-field>
+      <div class="leftScrollDark content-selection">
+        <div *ngFor="let item of filterList(data)" class="max-height-200">
+          <p (click)="$event.stopPropagation();onSelectList(item)" [innerHTML]="highlightSearch(item, item.first_name, item.last_name, searchControl?.value)" class="mb-0 checkboxLabel" [class.selected]="selectedItem?.id === item?.id">
+          </p>
+        </div>
+        <div *ngIf="data.length == 0" class="max-height-200">
+          <p class="my-2 text-center">
+            <strong>No User Exist</strong>
+          </p>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #readOnly (click)="$event.stopPropagation()">
+  <div
+    class="d-flex pr-2 rounded border-1 justify-content-between select-button" 
+    >
+    <span [ngClass]="classStyle" *ngIf="selectedItem">{{getLabel()}}</span>
+    <span [ngClass]="classStyle" class="greyTitle" *ngIf="!selectedItem">{{message}} </span>
+    <nb-icon icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+    </div>
+</ng-template>

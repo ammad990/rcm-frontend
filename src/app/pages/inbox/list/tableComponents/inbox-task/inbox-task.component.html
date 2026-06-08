@@ -1,0 +1,11 @@
+<div class="task-table-cell">
+  <p
+    [id]="'task-' + rowData.id"
+    status="basic"
+    [nbTooltip]="filterTooltip"
+    class="mb-0 in-table-task"
+    (click)="onClick()"
+    style="width:337px;"
+  >{{renderValue}}
+  </p>
+</div>

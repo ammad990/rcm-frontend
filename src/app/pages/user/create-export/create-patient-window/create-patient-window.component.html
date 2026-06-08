@@ -1,0 +1,22 @@
+<h3>We found that user</h3>
+<p class="mb-3">We found <b>{{user.email}}</b> in our system. They`re associated with these companies: </p>
+<div class="user-modal-table bottomScrollDark">
+<angular2-smart-table class="w-100"
+  [settings]='tableSettings'
+  [source] = 'source'
+></angular2-smart-table>
+</div>
+<ul class="mb-3 mt-3">
+  <li>
+    Clicking <b>Save User</b> below will add an additional company {{ companyTexts }} to {{user.email}}.
+    They will get an email to let them know they can log in.
+  </li>
+  <li>
+    Then, when {{user.email}} logs in next, they will see a company picker.
+    They can pick which company to log in to.
+  </li>
+</ul>
+<div class="d-flex justify-content-end">
+  <button nbButton status="danger" class="mr-3" (click)="onBack.emit(true)">Go Back</button>
+  <button nbButton status="success" (click)="onSave.emit(true)"  nbTooltip="This will also send an email to the user.">Save User</button>
+</div>

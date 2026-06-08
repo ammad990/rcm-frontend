@@ -1,0 +1,157 @@
+@import '../../../../../exportComponents/mention-note/mention-note-span';
+
+.ar-total-col p {
+  font-size: 13px!important;
+  border-radius: 3px;
+  padding: 5px 10px 5px 5px !important;
+}
+
+.cell-padding {
+  padding: 5px;
+}
+
+.badge-div {
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+::-webkit-scrollbar {
+  width: 20px;
+}
+
+::-webkit-scrollbar-track {
+  margin: 0 40px;
+  border: 1px solid black;
+  box-shadow: inset 7px 10px 12px #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  width: 10px;
+  box-shadow: inset 0 0 10px 10px grey;
+  border: solid 3px transparent;
+}
+
+::-webkit-scrollbar-button {
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  height: 16px;
+  width: 1em;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill='rgb(73, 73, 73)'><polygon points='50,00 0,50 100,50'/></svg>");
+  border: 1px solid black;
+  -webkit-box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+nb-card {
+  width: 450px;
+  padding: 2px;
+
+  .badge-card-body {
+    border: 1px solid #e8e8e8;
+    top: 10px;
+
+    .noteText {
+      width: 250px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .noteDate {
+      width: 100px;
+      padding: 0 10px;
+      font-size: 10px;
+      color: grey;
+    }
+
+    .noteOwner {
+      width: 100px;
+      font-size: 10px;
+      color: #3a3a3a;
+    }
+  }
+}
+.top-0 {
+  top: 0 !important;
+}
+.cell-mgn {
+  width: 109px;
+  margin-bottom:2px;
+}
+
+.cursor-bucket {
+  cursor: url('/assets/images/paint-cursor.svg') 25 10, auto;
+}
+::ng-deep {
+  .resident-balance-table ngx-total-column {
+    & .ar-total-col {
+      position: relative;
+      width: 100%;
+    }
+  }
+  .resident-balance-table ngx-buket-column {
+    & .ar-bucket-col {
+      position: relative;
+      width: 100%;
+    }
+  }
+  .resident-balance-table nb-badge {
+      &.status-danger {
+        color: #fff;
+        background-color: #ff3d71!important;
+      }
+      &[status='basic'] {
+        color: #000;
+        background-color: #edf1f7;
+      }
+      &[position='top right'] {
+        top: -5px !important;
+        right: -10px !important;
+      }
+      top:-5px !important;
+      height: 20px;
+      width: 20px;
+      line-height: 18px;
+      padding: 0;
+      font-size: 0.625rem;
+      border-radius: 50%;
+      border: 1px solid #8b8b8b;
+    }
+  .custom-popover-strike-out {
+    nb-card {
+      width: 320px !important;
+      background-color: #000 !important;
+      p {
+        color: #fff !important;
+      }
+    }
+    nb-popover {
+      border: var(--popover-border-width) solid #000 !important;
+      
+      .arrow {
+        border-bottom: var(--popover-arrow-size) solid black !important;
+      }
+      
+      .arrow::after {
+        border-bottom: var(--popover-arrow-size) solid #000 !important;
+      }
+    }
+  }
+}
+.lineThrough {
+  color: #8f9bb3 !important;
+  text-decoration: line-through !important;
+}
+.cursor-pointer {
+  cursor:pointer !important;
+}
+.strikeOutPopover-text {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+.strikeOutPopover-link {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}

@@ -1,0 +1,43 @@
+<div *ngIf="showWorkflowFilter" class="item d-flex justify-content-between"
+     [nbPopover]="workflows" nbPopoverPlacement="right">
+  <div class="checkmark">
+    <nb-icon *ngIf="selectedWorkflowItem"
+             pack="eva"
+             icon="checkmark-outline"
+    ></nb-icon>
+  </div>
+  <span>By Workflow</span>
+  <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+
+  
+</div>
+
+        <ng-template #workflows>
+          <nb-card class="chooseBlock mb-0 p-1" [nbSpinner]="!workflowList" nbSpinnerStatus="primary">
+            <nb-card-body *ngIf="workflowList" class="mb-0 p-1 no-scroll">
+              <nb-form-field class="mb-2">
+                <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+                <input
+                  #textSearch
+                  nbInput
+                  fullWidth
+                  [formControl]="searchControl"
+                  placeholder="Search workflow"
+                  class="form-control border checkboxSearch"
+                  type="text">
+              </nb-form-field>
+              <div class="content-selection leftScrollDark">
+                <div *ngFor="let item of filterWorkflows(workflowList)" class="mh-200" >
+                  <p (click)="onSelectWorkflow(item)" class="mb-0 checkboxLabel" [class.selected]="selectedWorkflowItem === item.id">
+                    <span [innerHTML]="highlightSearch(item?.name, searchControl?.value)"></span>
+                    <span class="associated-text" [class.selected]="selectedWorkflowItem === item.id"
+                    *ngIf="item?.attached_to"> ({{item.attached_to}} Associated)</span>
+                  </p>
+                </div>
+                <div *ngIf="workflowList.length == 0" class="mh-200" >
+                  <p class="my-2 text-center"><strong>No Workflows</strong></p>
+                </div>
+              </div>
+            </nb-card-body>
+          </nb-card>
+        </ng-template>

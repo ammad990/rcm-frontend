@@ -1,0 +1,117 @@
+<nb-card style="width: 100%; max-width: 1900px; height: 90vh;" [ngClass]="{'modalIsActive' : workflowData.showModal}" class="mb-0" hasScroll="true" *ngIf="workflowData">
+  <nb-card-header>
+    <h3>Edit Automatic Trigger Rule for: {{workflowData.name}}</h3>
+    <p class="mb-0 mt-2" *ngIf="showAwaiting">
+      <span class="awaitingImplBadge bg-warning px-2 py-1">NEW TRIGGER IS AWAITING IMPLEMENTATION</span>
+    </p>
+  </nb-card-header>
+  <nb-card-body>
+    <form action="" [formGroup]="triggerForm" (ngSubmit)="onRuleSubmit()">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-6">
+            <h4 class="mb-1">Current Trigger</h4>
+            <p class="mb-2">
+              This is the current, live Trigger rule.  Whenever the conditions below are met,
+              then the {{ workflowData.name }} workflow is triggered.
+            </p>
+          </div>
+          <div class="col-6">
+            <h4 class="mb-1">New Trigger</h4>
+            <p class="mb-2">To create a new Trigger, enter it below.  To update the Current Trigger
+              (or to turn it from Manual to active), copy the Current Trigger and paste it below.</p>
+            <p class="mb-1">Then Save it.</p>
+            <ul>
+              <li>The ARP team will read your New Trigger rule below and convert it to computer code. </li>
+              <li>Give a couple days for your Trigger to be implemented by the AR Proactive team.</li>
+              <li>When the "Awaiting Implementation" label disappears the Trigger rule is live.</li>
+              <li>The New Trigger will <b>only affect new Workflows</b>.  It will <b>not update existing Workflows</b>. </li>
+            </ul>
+          </div>
+          <div class="col-6">
+            <div>
+              <textarea class="w-100 border-gray p-3" rows="15" [value]="currentTrigger" disabled></textarea>
+            </div>
+            <div class="py-2">
+              <p class="mb-1">Only trigger this rule if:</p>
+              <nb-select fullWidth [selected]="currentTriggerRule? currentTriggerRule.id : null"  disabled placeholder="Choose rule for trigger">
+                <nb-option [value]="0"> -- no trigger is needed for this rule --</nb-option>
+                <nb-option *ngFor="let rule of developerRules" [value]="rule.id"> {{rule.name}}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-6">
+            <div *ngIf="!cantEdit; else cantEditText">
+              <textarea class="w-100 border-gray p-3" rows="15" formControlName="new_trigger"></textarea>
+            </div>
+            <ng-template #cantEditText>
+              <div>
+                <textarea class="w-100 border-gray p-3" rows="15" formControlName="new_trigger" disabled></textarea>
+              </div>
+            </ng-template>
+            <div class="py-2">
+              <p class="mb-1">Only trigger this rule if:
+                <img src="assets/images/question-mark-circle-outline.svg" alt="" width="20" [nbPopover]="developerRulesPopover" nbPopoverTrigger="hover">
+              </p>
+              <nb-select fullWidth formControlName="development_rule_ids"
+                         placeholder="Choose Developer Rule" [disabled]="cantEdit" (selectedChange)="onRuleChange($event)">
+                <nb-option [value]="0"> -- select -- </nb-option>
+                <nb-option *ngFor="let rule of developerRules" [value]="rule.id"> {{rule.name}}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-12 py-3">
+            <div class="d-flex align-items-center p-2 border-top border-bottom border-gray">
+              <p class="mb-0">For this rule to work, it requires this report to be Imported</p>
+              <nb-select class="ml-3" style="width: 400px; min-width: 400px;" formControlName="report_id" [disabled]="cantEdit" (selectedChange)="onRuleChange($event)">
+                <nb-option *ngFor="let report of reportList" [value]="report.id">{{report['label']}}</nb-option>
+              </nb-select>
+              <img src="./assets/images/question-mark-circle-outline.svg" width="20" [nbPopover]="reportsPopover" nbPopoverTrigger="hover">
+            </div>
+          </div>
+          <div class="col-6">
+            <h3>Tips for writing Trigger rules</h3>
+            <ul>
+              <li>Try to describe the rule as logically as you can.</li>
+              <li>Use the "if-then" format, for example: " <b>if</b> x, y and x happen, <b>then</b> trigger this rule"</li>
+              <li>To get ideas of how to write Trigger rules, look at the some existing Trigger rules on other Workflows</li>
+              <li> Use consistent spacing and indents to help make the rule more readble</li>FOwner Rules
+              <li> Make sure parentheses are properly placed and paired.</li>
+            </ul>
+          </div>
+          <div class="col-6">
+<!--            <div class="d-flex align-items-center justify-content-end ">-->
+
+          </div>
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+  <nb-card-footer>
+    <div class="d-flex align-items-center justify-content-between">
+      <button nbButton status="danger" (click)="onClose.emit(true)">Cancel</button>
+      <div class="d-flex  align-items-center justify-content-end ">
+        <p class="mb-0 mr-3 " *ngIf="showAwaiting">
+          <span class="bg-warning awaitingImplBadge small font-weight-bold px-2 py-1">NEW TRIGGER IS AWAITING IMPLEMENTATION</span>
+        </p>
+        <button [disabled]="!enableSaveBtn" nbButton status="primary" type="submit" (click)="onRuleSubmit()" *ngIf="!cantEdit">Save New Trigger</button>
+      </div>
+    </div>
+  </nb-card-footer>
+</nb-card>
+<div class="myModal" *ngIf="workflowData.showModal">
+  <div class="modal-content" id="modal-body">
+   <span> Heads up!  Your Trigger uses the {{ workflowData?.report?.name }} which is associated with Balances.  While your Workflow Tasks are associated with a Patient.
+ Do you want to go ahead? </span>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-primary confirmBtn" type="button" (click)="confirm()"> Yes, go ahead.</button>
+    <button class="btn btn-warning cancelBtn" type="button" (click)="cancel()"> No, go back</button>
+  </div>
+</div>
+<ng-template #developerRulesPopover>
+  <ngx-developer-rules-popover></ngx-developer-rules-popover>
+</ng-template>
+<ng-template #reportsPopover>
+  <ngx-required-report-popover></ngx-required-report-popover>
+</ng-template>

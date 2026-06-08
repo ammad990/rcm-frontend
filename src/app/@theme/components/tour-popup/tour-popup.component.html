@@ -1,0 +1,22 @@
+<div class="tour-popup-overlay" (click)="closePopup()">
+  <div class="tour-popup-content" (click)="$event.stopPropagation()">
+    <div class="d-flex">
+      <div class="col-md-6 p-0"><div class="tour-popup-image"></div></div>
+      <div class="col-md-6 tour-popup-header">
+        <div class="tour-popup-body">
+          <div class="tour-popup-logo">
+            <img src="./assets/images/logo_red.png" alt="Logo" class="img-fluid" />
+          </div>
+          <h2 class="tour-popup-title">Introducing a new browsing experience</h2>
+          <p>
+            We've made some exciting updates to improve your workflow! Our latest enhancements bring a more <strong>Intuitive navigation</strong>, a streamlined interface, and easier access to key features.
+          </p>
+          <div class="tour-popup-actions">
+            <button class="btn btn-secondary" (click)="closePopup()">Skip</button>
+            <button class="btn btn-primary" (click)="startTour()">Take A Tour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

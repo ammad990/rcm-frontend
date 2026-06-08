@@ -1,0 +1,104 @@
+<nb-card [nbSpinner]="loading" nbSpinnerStatus="info" class="spinnerBgTransparent">
+  <nb-card-header>
+    <div class="d-flex justify-content-between align-items-center">
+      <p class="mb-0 w-50 d-flex align-items-center">
+        <b>AR($) in Incomplete Tasks, per Staff</b>
+      </p>
+      <p class="mb-0 w-50 pl-5 d-flex align-items-center">
+        <b>Count of Incomplete Tasks, per Staff</b>
+      </p>
+      <ngx-download-btn (onDownloadReport)="downloadReport()"></ngx-download-btn>
+    </div>
+  </nb-card-header>
+  <nb-card-body class="px-0 minH-500" >
+      <div class="d-flex flex-row justify-content-around">
+        <div class="w-50 d-flex align-items-center justify-content-center minH-500">
+          <ngx-charts-bar-vertical-stacked
+            *ngIf="multi && !isEmptyFirstChart && !loading; else emptyMulti"
+            [scheme]="colorScheme"
+            [results]="multi"
+            [gradient]="gradient"
+            [xAxis]="showXAxis"
+            [yAxis]="showYAxis"
+            [legend]="showLegend"
+            [showXAxisLabel]="showXAxisLabel"
+            [showYAxisLabel]="showYAxisLabel"
+            [xAxisLabel]="xAxisLabel"
+            [yAxisLabel]="yAxisLabel"
+            [legendTitle]="legendTitle"
+            [showDataLabel] = 'true'
+            [dataLabelFormatting] = "dashboardService.formatCurrency"
+          >
+          </ngx-charts-bar-vertical-stacked>
+          <ng-template #emptyMulti>
+            <div *ngIf="defaultMassage1 && !loading" [innerHTML]="defaultMassage1" class="px-2"></div>
+          </ng-template>
+        </div>
+        <div class="w-50 d-flex align-items-center justify-content-center minH-500">
+          <ngx-charts-bar-vertical-stacked
+            *ngIf="multi1 && !isEmptySecondChart && !loading; else emptyMulti1"
+            [scheme]="colorScheme2"
+            [results]="multi1"
+            [gradient]="gradient"
+            [xAxis]="showXAxis"
+            [yAxis]="showYAxis"
+            [legend]="showLegend"
+            [showXAxisLabel]="showXAxisLabel"
+            [showYAxisLabel]="showYAxisLabel"
+            [xAxisLabel]="xAxisLabel"
+            [yAxisLabel]="yAxisLabel"
+            [legendTitle]="legendTitle"
+            [showDataLabel] = 'true'
+            [dataLabelFormatting] = "dashboardService.clearCurrency"
+          >
+          </ngx-charts-bar-vertical-stacked>
+          <ng-template #emptyMulti1>
+            <div *ngIf="!loading">
+              <div *ngIf="defaultMassage2; else default1" [innerHTML]="defaultMassage2" class="px-2"></div>
+              <ng-template #default1>
+                <div *ngIf="defaultMassage1" [innerHTML]="defaultMassage1" class="px-2"></div>
+              </ng-template>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+      <a class="d-none" #downloadZipLink></a>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #chartPopoverAR>
+  <nb-card style="width: 500px;" class="p-1 px-3 mb-0">
+    <nb-card-body class="p-0 mb-0">
+      <p><b>How to read this chart</b></p>
+      <ul>
+        <li>
+          This is the amount of AR dollars assigned to Workflows that <b>are in progress</b> (i.e. incomplete).
+        </li>
+        <li>
+          It includes Workflows that are both <b>ontime</b> (i.e. it's before all the Task's Due Dates) <b>and overdue</b>
+          (i.e. it's after one or more Task's Due Dates).   As well as AR dollars for which there is no Workflow assigned
+          (indicated by the bar labelled '-- Needs Workflow --').
+        </li>
+      </ul>
+      <p><b>How to use this chart</b></p>
+      <ul>
+        <li>
+          Use this chart to see the relative <b>dollar-imporatance of different Workflows</b>, so you know how to focus your operations and staff.
+        </li>
+        <li>
+          You can also see <b>where your AR is bottlenecked</b>, if some of the bars are much longer than others.
+        </li>
+        <li>
+          Hover over a Workflow to see the exact dollar amount.
+        </li>
+        <li>
+          Download the chart data to see the relative percentages (%) of each Workflow.
+        </li>
+      </ul>
+      <p class="text-primary pointer" (click)="onFeedback.emit('AR($) in Incomplete Tasks, per Staff')">
+        <nb-icon pack="eva" icon="heart-outline" status="primary" ></nb-icon>
+        Send us feedback and suggestions
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

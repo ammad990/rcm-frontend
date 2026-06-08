@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between border-bottom"
+     cdkOverlayOrigin
+     #customFilterTrigger="cdkOverlayOrigin"
+     (click)="toggleCustomFilter(customFilterTrigger)"
+>
+  <div class="d-flex">
+    <div class="checkmark">
+    </div>
+    <img src="assets/icons/custom-filter.svg" class="mr-1" alt="">
+    <span>Custom filter</span>
+  </div>
+  <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+</div>
+
+<ng-template
+  #overlayTemplate
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="customFilterTrigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+>
+  <nb-card class="shadow column-filter-card">
+    <nb-card-body class="no-scroll">
+
+      <div class="scroll leftScrollDark">
+      <ul>
+        <li *ngFor="let item of filters">
+          <ngx-filter-item [item]="item" [colorList]="colorList" [workflows]="workflows"></ngx-filter-item>
+        </li>
+      </ul>
+    </div>
+
+
+    </nb-card-body>
+    <nb-card-footer class="d-flex justify-content-end">
+      <button nbButton ghost (click)="onBackDropClick()">Cancel</button>
+      <button nbButton nbTooltip="This will apply your custom filter. This will clear any existing filter." status="primary" (click)="btnApplyFilter()">Apply Filter</button>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

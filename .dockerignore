@@ -1,0 +1,7 @@
+.git
+.github
+.editorconfig
+.env.example
+.gitattributes
+.gitignore
+node_modules

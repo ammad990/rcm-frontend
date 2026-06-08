@@ -1,0 +1,76 @@
+<div class="m-0">
+  <div class="accordion" id="showAccordionAging" *ngIf="collapse">
+    <div class="card-accordion">
+      <div>
+        <img data-handle src="./assets/images/task_status_drag.svg" data-handle class="task-drag" nbTooltip="Drag and drop to change the order of this panel. You ordering of the pannel will be remembered for next time.">
+        <div *ngIf="loading" class="d-block accordion-spinner" [nbSpinner]="loading" nbSpinnerStatus="primary" ></div>
+        <button *ngIf="!loading" class="expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#agingInfo" (click)="toggle();">
+          <img class="arrow" [src]="showAccordion == true ? './assets/images/down-arrow.png' : './assets/images/right-arrow.png'">
+        </button>
+        <span class="title">AR Aging</span>
+        <div class="d-flex align-items-center" *ngIf="showAccordion == true">
+          <ngx-column-reorder *ngIf="arDetailsColumnSettings && arDetailData" [columns]="arDetailsColumnSettings" (onChange)="setAutoShowHideColumn()" pageTitle="Choose columns to display" [pageName]="'PatientAR'" nbTooltip="Show/Hide columns" [showReorderSection]=false></ngx-column-reorder>
+        </div>
+        <!-- Make expand on right area -->
+            <div class="accordion-expand expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#agingInfo" (click)="toggle();"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="agingInfo" class="collapse" data-parent="#showAccordionAging">
+  <div class="card-body">
+    <ng-container *ngTemplateOutlet="arContent"></ng-container>
+  </div>
+</div>
+<ng-template #arContent>
+    <div class="patient-araging-table" [style.min-height]="arDetailData?.data.length > 0 ? arTableHeight:'10vh'" style.max-height="40vh" [class.overflow-auto]="arDetailData?.data.length > 0">
+      <angular2-smart-table [ngClass]="hideColumns" class="ar-aging-table" (click)="onArAgingRowEdit($event)" *ngIf="arDetailData && arDetailsTableService.tableSettings" [source]="toArDetailSource" [settings]="arDetailsTableService.tableSettings" #arResidentTableView></angular2-smart-table>
+      <div *ngIf="dataNotFound">
+        <p class="text-center mb-0">
+          <span class="d-block">
+            <b>No Balances found.</b>
+          </span>
+        </p>
+      </div>
+      <div *ngIf="arDetailData" class="d-none">
+        <ngx-pagination [id]="'arDetail'" [per_page]="arDetailData.per_page" [current_page]="arDetailData.current_page" [total]="arDetailData.total" [per_page_length]="[5, 10, 15, 20]" (onPageChange)="pageChange($event, 'arDetail')" (onSetPerPage)="setPerPage($event, 'arDetail')"></ngx-pagination>
+      </div>
+    </div>
+</ng-template>
+<ng-template #balanceDetailWindow1 let-data let-ref="dialogRef">
+  <nb-card class="modal-mxw-1260">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialog-body">
+        <button [nbTooltip]="commonService.balanceModalTooltip()" nbButton status="basic" size="small" (click)="balanceClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-balance-detail [balanceData]="chosenBalance" [colorList]="colorList" (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event" [getBalanceWorkflows]="true" (onEditCurrentNote)="onBalanceNoteAddEdit($event)" (onNewNote)="onBalanceNoteAddEdit($event)" (onColorChange)="onBalanceChangeColor($event)" (onCreateTaskForBalance)="onBalanceCreateTask($event, ref)" (onBalanceChangeColor)="onBucketChangeColor($event);onBalanceUpdateColor($event)" [statusList]="statusList"></ngx-balance-detail>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #backedDialog let-data let-ref="dialogRef">
+  <nb-card class="modal-mxw-1260">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialog-body">
+        <button [nbTooltip]="commonService.balanceModalTooltip()" nbButton size="small" status="basic" (click)="onBucketClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-single-bucket [importData]="importData" [statusList]="statusList" [colorList]="colorList" (noteChanged)="bucketNoteChanged = $event; checkPageClose = $event" [currentBucket]="currentBucket" (onColorChange)="saveBucketColor($event)" (onBucketChangeColor)="onBucketChangeColor($event);
+        onBalanceUpdateColor($event)" (onNoteSave)="onBucketNoteAdd($event)" (onNoteEdit)="onBucketNoteEdit($event)" (onCreateTaskForBucket)="onBucketCreateTask($event,ref)"></ngx-single-bucket>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #createEditTaskDialogResident let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onDialogClose(ref, 'create_task')">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-create-task (formChanged)="createTaskFormChange = $event; checkPageClose = $event" (onTaskSave)="onTaskCreate($event, ref);"></ngx-create-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

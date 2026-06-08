@@ -1,0 +1,175 @@
+name: Preview Build/Deploy (frontend)
+
+on:
+  push:
+    branches:
+      - 'test'
+      - AW-**
+  workflow_dispatch:
+    inputs:
+      container_version:
+        description: 'Branch (or Commit hash) to build'
+        required: false
+        default: ''
+      for_preview:
+        type: boolean
+        description: 'If the branch does not exist'
+        required: true
+        default: false
+      pipeline_action:
+        type: choice
+        description: 'What action to perform with the env:'
+        required: false
+        default: 'build_and_deploy'
+        options:
+          - build_and_deploy
+          - deploy
+
+concurrency:
+  group: frontend-preview-container-build-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  KUBECONFIG: "/root/.kube/config"
+
+jobs:
+
+  Containers-Build-Push:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.pipeline_action == 'build_and_deploy')
+    #environment: ${{ (inputs.for_preview || startsWith(github.ref_name, 'AW-')) && 'preview' || github.ref_name }}
+    environment: preview
+    steps:
+
+    - name: Checkout
+      if: ${{ inputs.container_version == '' || inputs.for_preview != false }}
+      uses: actions/checkout@v4
+
+    - name: Checkout with ref
+      if: ${{ inputs.container_version != '' && inputs.for_preview == false }}
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.container_version }}
+
+    - name: Check the version
+      run: |
+        #printenv
+        echo "inputs.container_version: ${{ inputs.container_version == '' && 'It is empty' || inputs.container_version }}"
+        echo "inputs.for_preview: ${{ inputs.for_preview }}"
+        echo "inputs.pipeline_action: ${{ inputs.pipeline_action }}"
+        echo "the Env name: ${{ vars.THE_ENV_NAME }}"
+        echo "CURRENT_COMMIT_HASH = $(git rev-parse HEAD)"
+        #
+        ###   exporting env vars   ###
+        echo "CURRENT_COMMIT_HASH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        the_branch=${{ inputs.container_version == '' && github.ref_name || inputs.container_version }}
+        echo "the_branch=${the_branch,,}" >> "$GITHUB_ENV"
+
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@v2
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+
+    - name: Setup Digital Ocean CLI - doctl
+      uses: digitalocean/action-doctl@v2.3.0
+      with:
+        token: ${{ secrets.DOCTL_TOKEN }}
+    - run: |
+        doctl registry login
+        echo "CURRENT_COMMIT_HASH: ${{ env.CURRENT_COMMIT_HASH }}"
+
+    - name: Build and push for K8s (Preview)
+      #if: ${{ startsWith(github.ref_name, 'AW-') || inputs.for_preview == true }}
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        file: Dockerfile.staging
+        platforms: linux/amd64
+        # cache-from: type=gha
+        # cache-to: type=gha,mode=max
+        push: true
+        tags: |
+          registry.digitalocean.com/ar-app/preview-app:latest,
+          registry.digitalocean.com/ar-app/preview-app:${{ env.CURRENT_COMMIT_HASH }},
+          registry.digitalocean.com/ar-app/preview-app:${{ env.the_branch }}
+
+  Preview-Deploy:
+    runs-on: preview-k8s
+    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+    needs:
+      - Containers-Build-Push
+    environment: preview
+    steps:
+
+    - name: Destroy the Env
+      if: github.event_name == 'delete'
+      run: |
+        ref_branch_name=${{ github.event.ref }}
+        deleted_branch=${ref_branch_name,,}
+        echo "event_name: ${{ github.event_name }}"
+        echo "deleted branch: $deleted_branch"
+        kubectl delete -f ${{ vars.THE_DATA_PATH }}/manifests/${GITHUB_ACTOR}/front/$deleted_branch || echo "no front manifests found, please delete the env manually"
+        kubectl delete -f ${{ vars.THE_DATA_PATH }}/manifests/${GITHUB_ACTOR}/back/$deleted_branch || echo "no back manifests found, please delete the env manually"
+
+    - name: Checkout
+      if: ${{ inputs.container_version == '' || inputs.for_preview != false }}
+      uses: actions/checkout@v4
+
+    - name: Checkout with ref
+      if: ${{ inputs.container_version != '' && inputs.for_preview == false}}
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.container_version }}
+
+    - name: Check the version
+      run: |
+        #printenv
+        echo "inputs.container_version: ${{ inputs.container_version == '' && 'It is empty' || inputs.container_version }}"
+        echo "inputs.for_preview: ${{ inputs.for_preview }}"
+        echo "inputs.pipeline_action: ${{ inputs.pipeline_action }}"
+        echo "the Env name:${{ vars.THE_ENV_NAME }}"
+        echo "CURRENT_COMMIT_HASH = $(git rev-parse HEAD)"
+
+        ###   exporting env vars   ###
+        echo "CURRENT_COMMIT_HASH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        the_branch=${{ inputs.container_version == '' && github.ref_name || inputs.container_version }}
+        echo "the_branch=${the_branch,,}" >> "$GITHUB_ENV"
+
+    - name: Check the kubectl
+      run: |
+        pwd
+        ls -la
+        printenv
+        ls -la /data_local
+        id
+        ps aux
+        netstat -natpu
+        kubectl get pod
+
+    - name: Prepare manifests and deploy Env
+      if: github.event_name != 'delete'
+      run: |
+        export GITHUB_REF_NAME=${the_branch,,}
+        the_path=${{ vars.THE_DATA_PATH }}/manifests/${GITHUB_ACTOR}/front/${GITHUB_REF_NAME}
+        mkdir -p $the_path
+        cd $the_path
+        cd /data_local/manifests/front-template
+        export SOURCE_PORT=30080
+        free_port="0"; for port in {31270..31320}; do if [[ "$(kubectl get svc | grep $port | wc -l)" == '0' ]]; then free_port="$port"; echo "port $port is: FREE"; break; else echo "port $port is: BUSY"; fi; done; echo "You can use this port: $free_port"; export EXPOSE_PORT=$free_port
+        echo "---" > $the_path/all_manifests.yaml;
+        for f in ./*.yaml; do echo "---" >> $the_path/all_manifests.yaml; envsubst < $f >> $the_path/all_manifests.yaml; echo >> $the_path/all_manifests.yaml; done
+        kubectl get pod
+        #kubectl delete -f ${{ vars.THE_DATA_PATH }}/manifests/${GITHUB_ACTOR}/front/${GITHUB_REF_NAME}/ || echo "There were some Errors, recreate the pod manually"
+        #sleep 7
+        kubectl apply -f $the_path/all_manifests.yaml
+        kubectl rollout restart deployment nginxfront-${GITHUB_REF_NAME}
+
+    - name: Preview URLs
+      if: github.event_name != 'delete'
+      run: |
+        echo "Preview Frontend URL: https://${the_branch,,}.${{ vars.THE_DOMAIN }} "
+        echo "Preview  Backend URL: https://api-${the_branch,,}.${{ vars.THE_DOMAIN }} "

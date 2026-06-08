@@ -1,0 +1,14 @@
+<div class="d-flex justify-content-between">
+  <div class="text-center px-3 filter-summery">
+    <span *ngIf="checkedTypes?.length == 0"></span>
+    <span *ngIf="checkedTypes?.length == 1">{{getElementById(checkedTypes[0]).name}}</span>
+    <span *ngIf="checkedTypes?.length > 1 && checkedTypes?.length !== payers?.length">{{checkedTypes?.length}}
+      Workflow</span>
+    <span *ngIf="checkedTypes?.length === payers?.length">All Type</span>
+  </div>
+  <ngx-column-filter [choiceElements]="payers | filterChoice: 'name'"
+                     [selectedChoiceElement]="checkedTypes"
+                     (onChoiceChecked)="onSelectionChange($event)"
+                     [itemType]="column?.id"
+  ></ngx-column-filter>
+</div>

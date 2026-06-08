@@ -1,0 +1,38 @@
+.addCommentNote {
+  overflow: hidden;
+  transition: 0.3s ease-in-out;
+  textarea {
+    border: 1px solid #e4e9f2;
+    padding: 15px;
+    &:focus {
+      outline: none;
+    }
+  }
+  .log-icon {
+    width: 50px;
+  }
+  .noteIcon {
+    font-size: 40px;
+  }
+  .buttonsBlock {
+    padding-left: 50px;
+  }
+  .dueDateCard {
+    max-width: 300px;
+  }
+}
+.whiteButton {
+  background-color: #ffffff !important;
+  color: #3366ff !important;
+  border: 1px solid #3366ff !important;
+}
+::ng-deep {
+  ngx-mention-note {
+    margin-bottom: 5px;
+    width: 100%;
+  }
+
+  .spinnerBgTransparent nb-spinner.size-medium.status-primary.ng-star-inserted {
+    top: -38px;
+  }
+}

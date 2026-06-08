@@ -1,0 +1,115 @@
+<div
+  cdkOverlayOrigin
+  class="column-filter-button"
+  #trigger="cdkOverlayOrigin"
+  (click)="togglePopoverOpen()">
+  <button class="p-0 btn-filter">
+    <nb-icon pack="eva" [icon]="iconValue" class="icon-indicate" [class.filterOrSort]="iconValue !== 'chevron-down-outline'"></nb-icon>
+    <div class="filter-icon" *ngIf="hasFilter()">
+      <nb-icon pack="eva" [icon]="secondIconValue"></nb-icon>
+    </div>
+  </button>
+</div>
+
+
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+>
+  <nb-card class="shadow column-filter-card">
+    <nb-card-body class="p-0 m-0">
+      <!-- Start Sorting -->
+      <ngx-column-filter-sorting
+        [selectedSortingItem]="selectedSortingItem"
+        [sortingElements]="sortingElements"
+        (onSorting)="btnFilterItemClick($event)"
+      ></ngx-column-filter-sorting>
+      <!-- End Sorting -->
+
+      <!-- Start Text Start Search -->
+      <ngx-column-filter-search
+        *ngIf="showTextSearch"
+        [autoApply]="autoTriggered"
+        (keydown.enter)="btnOnOk()"
+        [searchString]="searchString"
+        (onSearchInput)="onSearchString($event)"
+      ></ngx-column-filter-search>
+      <!--End Text Start Search -->
+
+      <!-- Start Filtering -->
+      <ngx-filter>
+
+        <ngx-cf-date-filter
+          [showDateFilter]="showDateFilter"
+          [selectedDateFilter]="selectedDateFilter"
+          (onDateFilterChange)="onDateFilterChange($event)"
+          [dateError]="dateError"
+        ></ngx-cf-date-filter>
+
+        <ngx-choice-date-filter
+          [choiceDates]="choiceDates"
+          [selectedDate]="selectedChoiceDate"
+          [allowBlankOption]="showBlankOption"
+          [columnName]="columnName"
+          [previousChoiceDates]="previousChoiceDates"
+          (onDateFilterChange)="onDateChoiceFilterChange($event)"
+        ></ngx-choice-date-filter>
+        <ngx-column-filter-color-filter
+          [selectedColorLabel]="selectedColorLabel"
+          [showColorFilter]="showColorFilter"
+          (onChangeColorLabel)="onClickColorLabel($event)"
+        ></ngx-column-filter-color-filter>
+
+        <ngx-amount-filter [showAmountFilter]="showAmountFilter"
+                           [selectedAmountFilter]="selectedAmountFilter"
+                           (onAmountFilterChange)="onAmountFilterChange($event)"
+        ></ngx-amount-filter>
+
+        <ngx-workflow-filter
+          [selectedWorkflowItem]="selectedWorkflowItem"
+          [showWorkflowFilter]="showWorkflowFilter"
+          [workflowList]="workflowList"
+          (onChangeWorkflow)="onClickWorkflow($event)"
+        ></ngx-workflow-filter>
+
+        <div class="filter">
+          <ngx-choice-filter [autoApply]="autoFilter"
+                             [columnName]="itemType"
+                             [htmlEntities]="htmlEntities"
+                             [virtualScrolling]="virtualScrolling"
+                             [choiceElements]="choiceElements"
+                             [selectedChoiceElement]="__selectedLocalChoices"
+                             [canReorder]="reorderableChoice"
+                             (onChoiceDropped)="onChoiceDropped($event)"
+                             (onChecked)="onCheckedChoiceFilter($event)"></ngx-choice-filter>
+
+          <ng-content select=".filter"></ng-content>
+        </div>
+      </ngx-filter>
+
+    </nb-card-body>
+
+    <nb-card-footer class="bottom-buttons">
+      <div class="d-flex justify-content-between">
+        <div>
+          <button size="small" class="clear-filter"
+                  (click)="btnOnClearFilter()"
+                  nbButton
+                  [disabled]="disableClearFilterBtn">
+            Clear filter
+          </button>
+        </div>
+        <div>
+          <button size="small" nbButton (click)="btnOnCancel()">Cancel</button>
+          <button size="small" nbButton (click)="btnOnOk()" status="primary">Ok</button>
+        </div>
+      </div>
+
+    </nb-card-footer>
+  </nb-card>
+</ng-template>
+

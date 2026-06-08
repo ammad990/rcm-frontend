@@ -1,0 +1,72 @@
+.select-menu-wrapper {
+  position: relative;
+
+  .backdrop {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    background-color: transparent;
+    z-index: 1040;
+  }
+
+  .dropdown-content {
+    position: absolute;
+    z-index: 1040;
+  }
+}
+
+.select-menu {
+  border: 1px solid #e4e9f2;
+  border-radius: 4px;
+  padding: 10px;
+  background-color: #f7f9fc;
+  cursor: pointer;
+  transition: all 0.5s;
+
+  &:hover {
+    background-color: #edf1f7;
+    border-color: #e4e9f2;
+  }
+
+  .title {
+    font-size: 15px;
+    font-weight: 600;
+    overflow: hidden;
+  }
+}
+
+.content-list {
+  overflow: auto;
+
+  nb-list-item {
+    border: none;
+    margin: 0;
+    padding: 0;
+    transition: all 0.4s;
+
+    &:hover {
+      background-color: rgba(143, 155, 179, 0.16);
+    }
+
+    nb-checkbox {
+      width: 100%;
+      padding: 6px 12px;
+
+      ::ng-deep label {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.no-item-found {
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.search-header {
+  background-color: #f2f6ff;
+  padding: 10px;
+}

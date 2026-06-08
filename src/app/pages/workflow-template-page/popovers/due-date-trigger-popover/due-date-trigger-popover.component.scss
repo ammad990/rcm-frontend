@@ -1,0 +1,65 @@
+.nb-card-small-width {
+	min-width:550px;
+	max-width:550px;
+}
+.first-instructions {
+	margin-top: 0;
+}
+.first-instructions p {
+	margin: 6px;
+}
+.second-instructions {
+	margin:10px;
+}
+.no_bullet {
+	list-style-type: none;
+}
+
+.with_line {
+  display: flex;
+  flex-direction: row;
+}
+.with_line::before {
+  content: '';
+  flex: 1 1;
+  border-bottom: 1px solid;
+  margin: auto;
+}
+.with_line::after {
+  content: '';
+  flex: 1 1;
+  border-bottom: 1px solid;
+  margin: auto;
+}
+.with_line::before {
+  margin-right: 10px;
+}
+.with_line::after {
+  margin-left: 10px;
+}
+.disc_style li {
+	list-style-type: disc;
+	margin: 6px;
+}
+.heading {
+	margin-left: 20px;
+	margin-top: 20px;
+}
+.no_border {
+	border: none;
+}
+.card-body {
+	padding-top:0;
+	padding-bottom:0;
+	margin-bottom:0;
+}
+.with_line {
+	color: #e5e9f2;
+}
+.default_color {
+	color: #212b46 !important;
+	font-size: 15px;
+}
+.p-0 {
+	padding-bottom: 0;
+}

@@ -1,0 +1,18 @@
+
+.filter-choose-facility {
+  width: 100%;
+  max-width: 209px;
+  overflow: hidden;
+  display: inline-flex;
+  ::ng-deep ngx-choose-facility {
+    button {
+      display: block;
+      text-align: center;
+      justify-content: left;
+    }
+  }
+
+  .ng-star-inserted {
+    width: 100%;
+  }
+}

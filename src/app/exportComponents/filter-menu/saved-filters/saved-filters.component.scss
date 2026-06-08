@@ -1,0 +1,127 @@
+.item {
+  padding: 0 !important;
+
+  &:hover {
+    background-color: transparent !important;
+  }
+
+  &.no-border {
+    border: none !important;
+  }
+
+
+  .saved-filter-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+
+    &.no-scroll {
+      overflow-y: hidden;
+    }
+
+    .no-saved-views {
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+
+    li {
+      transition: all 0.4s;
+      padding: 12px 12px 12px 56px;
+
+      &:hover {
+        background-color: #eff1f7;
+
+        .actions {
+          display: block;
+        }
+      }
+
+      .actions {
+        display: none;
+        padding-right: 14px;
+
+        nb-icon {
+          &:first-child {
+            margin-right: 12px;
+          }
+
+          &:hover {
+            color: #3366ff;
+          }
+        }
+      }
+    }
+  }
+}
+
+.dialog {
+  nb-card-body {
+    padding: 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .action {
+    button {
+      text-transform: capitalize;
+    }
+  }
+}
+
+::ng-deep .nb-theme-corporate nb-tooltip {
+  max-width: 20rem;
+  white-space: pre-line;
+
+  & .content span {
+    max-width: 100%;
+    word-wrap: break-word;
+  }
+
+}
+
+.container-box {
+  display: flex;
+  width: 100%;
+  padding: 16px 10px 16px 55px;
+  align-items: center;
+  justify-content: space-between;
+
+  &:hover {
+    background-color: #eff1f7;
+  }
+}
+nb-card-header.saved-filters {
+  padding: 1rem 1.5rem !important;
+  line-height: 1.5rem !important;
+}
+.saved-container {
+  width: 320px;
+  height: auto;
+  max-height: 50vh;
+}
+.saved-filter-list {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 0 1.5rem;
+  gap: 1rem;
+  list-style: none;
+  overflow-y: auto;
+
+  li {
+    cursor: pointer;
+
+    a {
+      color: #3366ff;
+    }
+  }
+}
+.title {
+  padding-left: 2rem;
+}

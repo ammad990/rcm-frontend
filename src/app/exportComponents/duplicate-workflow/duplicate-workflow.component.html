@@ -1,0 +1,57 @@
+<ng-container *ngIf="modalType === 'duplicate'; then duplicateTemplate"></ng-container>
+<ng-container *ngIf="modalType === 'confirm'; then confirmTemplate"></ng-container>
+
+<ng-template #duplicateTemplate>
+<nb-card class="d-wf">
+  <nb-card-header>
+    <button nbButton status="control" class="close" size="small" (click)="cancel()">
+      <nb-icon pack="eva" icon="close"></nb-icon>
+    </button>
+    <p class="title">
+    <img src="./assets/images/alert-triangle.png" alt="Support Submitted" class="warning-icon" />
+    Duplicate Workflow found</p>
+  </nb-card-header>
+  <nb-card-body>
+    <p>
+      This <b class="text-capitalize">{{workflowType}}</b> already has an existing
+       <b>{{workflowTemplateName}}</b> workflow associated with it.
+    </p>
+    <p class="desc">You can either:</p>
+    <p class="desc">1. <b>Delete the existing workflow </b> and then come back here and trigger a new one.</p>
+    <p class="line-or center"><b>--- or --- </b></p>
+    <p class="desc">2. Trigger your new workflow with <b>different Workflow Detail text.</b> (In other words, you're allowed to have multiple workflows on the same <b> {{workflowObject}}</b> so long as they each have a different Workflow Detail.)</p>
+    <div class="w-100 custom-mg right">
+      <button nbButton status="primary" (click)="cancel()">CLOSE</button>
+    </div>
+  </nb-card-body>
+</nb-card>
+</ng-template>
+
+<ng-template #confirmTemplate>
+<nb-card class="d-wf">
+  <nb-card-header>
+    <button nbButton status="control" class="close" size="small" (click)="cancel()">
+      <nb-icon pack="eva" icon="close"></nb-icon>
+    </button>
+    <p class="title">
+    <img src="./assets/images/info.svg" alt="Support Submitted" class="warning-icon" />
+    Just Checking</p>
+  </nb-card-header>
+  <nb-card-body>
+    <p>
+      This <b class="text-capitalize">{{workflowObject}}</b> has an existing workflow associated with it.
+    </p>
+    <p class="desc">The existing workflow has this Workflow Detail: </p>
+    <p class="desc m-tab"><b [innerHTML]="openLinksInNewTab(workflow?.workflow?.description ?? null)"></b></p>
+    <p class="desc">The new workflow you're triggering now, has this Workflow Detail:</p>
+    <p class="desc m-tab"><b [innerHTML]="openLinksInNewTab(payload?.detail ?? null)"></b></p>
+    <p class="desc">If you want to trigger this second workflow, then go ahead.  We're just giving you a heads up.</p>
+    <div class="modal-footer">
+      <button nbButton  class="close-btn" (click)="cancel()">GO BACK</button>
+      <button nbButton status="success" (click)="triggerWorkflow()" class="trigger">TRIGGER WORKFLOW
+        <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon>
+      </button>
+    </div>
+  </nb-card-body>
+</nb-card>
+</ng-template>

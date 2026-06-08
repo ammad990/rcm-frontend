@@ -1,0 +1,47 @@
+<nb-card *ngIf="log" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center w-100 p-0">
+    <div class="log-icon d-block" style="width: 50px;">
+      <nb-icon
+        *ngIf="currentNote"
+        status="info"
+        [pack]="currentNote.icon.pack"
+        [icon]="currentNote.icon.icon"
+        style="font-size: 40px"
+        [ngStyle]="{'color': currentNote.icon.color}"
+        [nbTooltip]="currentNote.icon.tooltip"
+      ></nb-icon>
+    </div>
+    <div class="log-content w-100 p-2">
+      <div class="content w-100 mb-2 noteMessage">
+        <b class="text-small overflow-wrap" [ngxColorize]="log.description" [innerHTML]="log.description"></b>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <div>
+          <span class="text-muted" style="font-size: 12px">{{log.payer_desc}} &nbsp;</span>
+          <span *ngIf="!isBalance" class="dot-before text-muted small"
+                nbTooltip="The {{ isBalance ? 'Balance' : 'Bucket' }} date with which this Bucket log is associated."
+                nbTooltipPlacement="bottom">
+            <span *ngIf="log.bucket_date">
+              {{log.bucket_date | date : "MMM ''YY"}}
+            </span>
+            <span *ngIf="!log.bucket_date">Unknown bucket date</span>
+          </span>
+          <span class="dot-before text-muted small"
+                nbTooltip="The {{ isBalance ? 'Balance' : 'Bucket' }} amount when this Bucket log was entered."
+                nbTooltipPlacement="bottom">
+                      {{log.bucket_balance | currency: 'USD' :'symbol':'1.2-2'}}
+          </span>
+        </div>
+        <div>
+          <span class="small text-muted mr-1 timestamp bucket-logs" [nbTooltip]="dateCreate.time + '. This is when the log was saved'">
+            {{dateCreate.ago | dateAgo}}
+          </span>
+          <b *ngIf="log.created_by">{{log.created_by}}</b>
+        </div>
+      </div>
+
+    </div>
+  </nb-card-body>
+</nb-card>
+

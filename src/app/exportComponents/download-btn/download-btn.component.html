@@ -1,0 +1,8 @@
+<button
+  type="button"
+  nbButton status="primary"
+  class="chartDownloadBtn"
+  (click)="onDownloadReport.emit(true)"
+  [nbTooltip]="btnTooltip ? btnTooltip : 'Download chart data'">
+  <nb-icon icon="cloud-download-outline"></nb-icon>
+</button>

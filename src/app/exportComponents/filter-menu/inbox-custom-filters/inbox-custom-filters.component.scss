@@ -1,0 +1,84 @@
+.column-filter-card {
+  min-width: 345px;
+  nb-card-body {
+    max-height: 80vh;
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+  }
+}
+
+::ng-deep {
+  .inbox-custom-popover nb-popover {
+    width: 410px !important;
+    nb-card-body {
+      padding: 0.3rem;
+    }
+    li {
+      font-size: 13px !important;
+      font-weight: 400 !important;
+      line-height: 18px;
+      margin-bottom: 15px;
+    }
+  }
+
+  .column-filter-card .checklist {
+    max-width: unset !important;
+    margin: unset !important;
+  }
+  .nb-form-field-limited-width.nb-form-field-size-medium, .nb-form-field-control-with-suffix [nbInput].size-medium {
+    max-width: 100% !important;
+  }
+  .btnPayerName, .btnPayerType {
+    nb-spinner {
+      justify-content: right !important;
+    }
+  }
+}
+.title {
+  font-weight: 700;
+  font-size: 15px;
+}
+.help-icon {
+  vertical-align: bottom !important;
+  color:#8f9bb3 !important;
+}
+
+.filter-button-overlay {
+  padding: 0 17px;
+  button {
+    padding: 0.6rem 0.6rem 0.5rem 0.8rem !important;
+    color: #8f9bb3 !important;
+    font-weight: 400 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e4e9f2 !important;
+    border-radius: 4px;
+  }
+  button:hover {
+    background-color: #ffffff !important;
+    border-color: #e4e9f2 !important;
+  }
+}
+
+.item-border-bottom {
+  border-color: #edf1f7;
+}
+.lbl-payer {
+  font-size: 15px;
+  font-weight: 600;
+}
+.item {
+  padding: 16px 10px 16px 30px !important;
+}
+
+.width-30 {
+  width:30px;
+}
+.clear-all-filter {
+  text-transform: none !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  &.btn-disabled {
+    cursor: not-allowed;
+  }
+}

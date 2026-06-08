@@ -1,0 +1,18 @@
+<nb-card style="max-width: 900px">
+  <nb-card-header>
+    <p class="mb-0"><b>Heads up!</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="mb-0">
+      <b *ngFor="let workflow of changedWorkflows">
+        {{workflow.name}},
+      </b>
+      have unsaved data that will be lost
+    </p>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton (click)='onCancel.emit(true)' status='primary' class='mr-3'>Close</button>
+    <button nbButton (click)='onDelete.emit(true)' status='danger' class='mr-3'>Delete</button>
+  </nb-card-footer>
+</nb-card>
+

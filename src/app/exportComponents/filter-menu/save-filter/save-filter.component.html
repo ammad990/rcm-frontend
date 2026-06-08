@@ -1,0 +1,81 @@
+<div class="item d-flex justify-content-between save-filter-block"
+     cdkOverlayOrigin
+     #saveTrigger="cdkOverlayOrigin"
+     (click)="toggleFilterMenu(saveTrigger)"
+     [class.border-0]="filterType==='ar-aging'">
+  <div class="d-flex ml5">
+    <div class="checkmark">
+    </div>
+    <img src="assets/icons/save.svg" class="mr-1 save-img" alt="">
+    <span class="text-save-filter">Save filter view</span>
+  </div>
+  <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+</div>
+
+<ng-template
+  #overlayTemplate
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="saveTrigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+>
+
+  <nb-card class="shadow column-filter-card" [nbSpinner]="loaderSaveBtn">
+    <nb-card-body class="p-0 m-0">
+      <div class="filter-block">
+        <div class="header">
+          Save filter view
+          <img src="./assets/images/question-mark-circle-outline.svg" class="savefilterView" *ngIf="filterType!='dashboard'" [nbPopover]="filterView" nbPopoverTrigger="hover" nbPopoverPlacement="top">
+        </div>
+        <div class="filter-items filter-save-form pb-1">
+          <div class="form-group">
+            <label for="">Name</label>
+            <input type="text" nbInput fullWidth [(ngModel)]="title" status="primary" #saveInput placeholder="Give your filter a name ">
+          </div>
+
+          <div class="form-group">
+            <label for="">Share this view with </label>
+            <nb-radio-group [(ngModel)]="availability">
+              <nb-radio value="private">Me only</nb-radio>
+              <nb-radio value="public">Everyone can see this view</nb-radio>
+            </nb-radio-group>
+          </div>
+
+          <div class="form-group" *ngIf="filterType==='ar-aging'">
+            <label for="">Hidden Columns </label>
+            <nb-checkbox (checkedChange)="toggleSaveHiddenColumn($event)" class="d-block mt-1" [checked]="saveColumnFilter"> Save the hidden column settings
+              <img src="./assets/images/question-mark-circle-outline.svg" class="saveHiddenColumn" [nbPopover]="hiddenColumn" nbPopoverTrigger="hover" nbPopoverPlacement="right">
+            </nb-checkbox>
+          </div>
+        </div>
+      </div>
+    </nb-card-body>
+    <ng-template #filterView>
+      <div class="savefilterViewPopup">
+        <p>{{saveFilterTooltip}}</p>
+      </div>
+    </ng-template>
+    <nb-card-footer>
+      <div class="d-flex justify-content-between" *ngIf="filterType==='ar-aging'">
+          <nb-icon pack="eva" icon="info-outline"></nb-icon>
+          <p class="mb-0 ml-2 text-13">To clone a filter view: open the existing view,<br/>edit it, give it a new name above, and then<br/>click 'Save'</p>
+      </div>
+      <div class="d-flex justify-content-end">
+        <button nbButton status="basic" size="small" (click)="btnOnCancel()">Cancel</button>
+        <button nbButton status="primary" [disabled]="isTitleEmpty()" size="small" (click)="btnOnSave()">Save</button>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+  <ng-template #hiddenColumn>
+    <div class="saveHiddenColumnPopup">
+      <div class="font-weight-bold">Save the hidden column settings</div>
+      <ul class="saveHiddenColumnPopupList">
+        <li> Checking this box means that you will save the currently visible and hidden column settings.</li>
+        <li> The next time someone opens this filter view, they will see the same visible or hidden columns.</li>
+        <li> This is helpful if your filter relates to particular aging buckets (say 150 days and older), and you only want to see those buckets each time you open this filter view. </li>
+      </ul>
+    </div>
+  </ng-template>
+</ng-template>

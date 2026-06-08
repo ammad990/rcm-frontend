@@ -1,0 +1,34 @@
+<div class="px-4 py-3" *ngIf="!glCodes?.length">
+  <div class="gl-code-section">
+    <p>
+      There are currently no GL (general ledger) codes used to identify Writeoffs in the Percent Collected calculations.
+    </p>
+    <p>
+      Go to <a [routerLink]="['/pages/settings']">Settings</a> to update this. 
+      <a [href]="glUrl" rel="noopener" target="_blank">
+        Learn more here
+        <nb-icon pack="eva" icon="external-link-outline" size="tiny" class="fs-16"></nb-icon>
+      </a>
+    </p>
+  </div>
+</div>
+
+<div class="px-4 py-3" *ngIf="glCodes?.length">
+  <div class="gl-code-section">
+    <p>
+      These are the GL (general ledger) codes used to identify Writeoffs in the Percent Collected calculations:
+    </p>
+    <div class="mb-3 overflow-auto mh-110">
+      <p *ngFor="let code of glCodes; let i = index" class="d-inline-block mr-3 mb-0">
+        <span *ngIf="i > 0">• </span>{{ code }}
+      </p>
+    </div>
+    <p>
+      Go to <a [routerLink]="['/pages/settings']">Settings</a> to update this. 
+      <a [href]="glUrl" rel="noopener" target="_blank">
+        Learn more here
+        <nb-icon pack="eva" icon="external-link-outline" size="tiny" class="fs-16"></nb-icon>
+      </a>
+    </p>
+  </div>
+</div>

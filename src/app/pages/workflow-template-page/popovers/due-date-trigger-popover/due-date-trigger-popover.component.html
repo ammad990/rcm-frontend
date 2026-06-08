@@ -1,0 +1,55 @@
+<nb-card  class="nb-card-small-width">
+    <nb-card-header class="no_border p-0">
+    <p class="heading"><b>Task Due Date</b></p>
+  </nb-card-header>
+    <nb-card-body class="card-body">
+        <div class="content">
+            <ul class="first-instructions">
+                <li>
+                    <p>
+                        This is the number of days that the assignee has to complete this Task. It's used to calculate the Due Date that is associated with each Task.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The Due Date lets your team prioritize Tasks, and know which ones are late. 
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        The number of days is counted either:
+                    </p>
+                </li>
+                <li class="no_bullet">
+                    <p >from <b>when the Task triggers</b></p>
+                </li>
+                <ul class="disc_style">
+                <li>
+                    <b>Example:</b> let's assume you select "20 days from when this Task triggers", then if the Workflow triggers on Jan 1, and the Task triggers on Jan 10 (say, because it was waiting for a prior task to complete), then it's Due Date will be Jan 30.
+                </li>
+                <li>
+                    This the default option. Select this option if you're not sure what to select.
+                </li>
+
+            </ul>
+            </ul>
+            
+            
+            <p class="with_line"><b><span class="default_color">OR</span></b></p>
+            <ul class="second-instructions no_bullet">
+                <li>                    
+                     <p>from <b>when the Workflow triggers</b></p>
+                </li>
+                <ul class="disc_style">
+                <li>
+                    <b>Example:</b> let's assume you select "20 days from when this Workflow triggers", then if the Workflow triggers on Jan 1, and the Task triggers on Jan 10 (say, because it was waiting for a prior task to complete), then it's Due Date will be Jan 21.
+                </li>
+                <li>
+                    This option is useful if you need to set a fixed number of days based on an external deadline (say, from an payer), regardless of how long your internal team takes to complete the Tasks.
+                </li>
+            </ul>
+
+            </ul>
+        </div>
+    </nb-card-body>
+</nb-card>

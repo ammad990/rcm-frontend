@@ -1,0 +1,34 @@
+<nb-card class="mb-0" style="max-width: 400px">
+  <nb-card-header class="p-2">
+    <p><b>Only trigger this rule if</b></p>
+    <p>These options tell our system what to do if this Workflow has already been triggered before.</p>
+  </nb-card-header>
+  <nb-card-body class="p-2">
+    <div>
+      <p><b>The Balance does not have this workflow active already</b></p>
+      <ul class="pl-4">
+        <li>This is to prevent triggering the Workflow multiple times on the same Balance.</li>
+        <li>Use this when a Balance can only have one of these Workflows active at a time.</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>The Balance does not have this workflow active or inactive already</b></p>
+      <ul class="pl-4">
+        <li>Use this in a case where you want the Workflow triggered only once during a Patient's life time on this Payer's balance</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>The Patient does not have this workflow active already</b></p>
+      <ul class="pl-4">
+        <li>This is to prevent triggering the Workflow multiple times on the same Patient.</li>
+        <li>Use this when a Patient can only have one of these Workflows active at a time.</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>The Patient does not have this workflow active or inactive already</b></p>
+      <ul class="pl-4">
+        <li>Use this in a case where you want the Workflow triggered only once during a Patient's life time.</li>
+      </ul>
+    </div>
+  </nb-card-body>
+</nb-card>

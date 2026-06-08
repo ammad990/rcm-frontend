@@ -1,0 +1,16 @@
+<div class="filter-block" *ngIf="sortingElements && sortingElements.length > 0">
+  <div class="filter-items">
+    <div class="item"
+         *ngFor="let item of sortingElements" (click)="btnFilterItemClick(item)"
+         [ngClass]="{'active': item.type == selectedSortingItem?.type}">
+      <div class="checkmark">
+        <nb-icon *ngIf="item.type == selectedSortingItem?.type" pack="eva" icon="checkmark-outline"></nb-icon>
+      </div>
+      <nb-icon pack="eva" [icon]="item.icon"></nb-icon>
+      {{item.title}}
+    </div>
+
+  </div>
+</div>
+
+

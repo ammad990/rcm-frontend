@@ -1,0 +1,25 @@
+<img src="./assets/images/question-mark-circle-outline.svg" width="20"
+     [nbPopover]="templateRef" nbPopoverPlacement="bottom" nbPopoverTrigger="hover" nbPopoverAdjustment="clockwise" class="oneTimeTaskFirst"/>
+<ng-template #templateRef>
+  <div class="popover-content">
+    <h6 class="m-0">One-time task</h6>
+    <hr class="my-1">
+    <p>If a {{toText}} has one-time Tasks associated with them, these one-time Tasks will appear below.</p>
+    <ul>
+      <li>One-time Tasks are created by clicking the <b>Create Task button</b> around the site,
+        and then associating the Task with the Patient, Balance.
+      </li>
+      <li>One-time Tasks are <b>not</b> part of Workflow.</li>
+      <li><b>Tip</b>: if you need a One-time task to be added to the standard Workflow tasks (that appear to the left),
+        then consider adding this task to the
+        <a style="cursor: pointer;" class="text-primary" target="_blank" href="/pages/workflows-templates">Workflow Template</a>.
+        This will save you from manually creating the one-time Task each time.
+      </li>
+      <li>To see <b>a list view of all Tasks</b> associated with the Patient, go to the
+        <a style="cursor: pointer;" class="text-primary" target="_blank" href="/pages/inbox">Task Inbox</a> or
+        <a style="cursor: pointer;" class="text-primary" target="_blank" href="/pages/residents">Patients</a> page.
+      </li>
+    </ul>
+  </div>
+
+</ng-template>

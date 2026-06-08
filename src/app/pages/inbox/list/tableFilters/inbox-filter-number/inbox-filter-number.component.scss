@@ -1,0 +1,24 @@
+nb-icon {
+  &.fa-sort-amount-down {
+    &::before {
+      color: #778187;
+      font-size: 15px;
+    }
+    &:hover {
+      &::before {
+        color: #a4d5d8;
+      }
+    }
+  }
+  &.fa-sort-amount-up-alt {
+    &::before {
+      color: #778187;
+      font-size: 15px;
+    }
+    &:hover {
+      &::before {
+        color: #a4d5d8;
+      }
+    }
+  }
+}

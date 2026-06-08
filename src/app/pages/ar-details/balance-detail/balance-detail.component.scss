@@ -1,0 +1,105 @@
+.move-right {
+  min-width: 250px;
+  float: right;
+  right: 10px;
+  position: absolute;
+}
+
+.wf-settings {
+  vertical-align:top;
+  padding-top:10px;
+}
+
+::ng-deep .option-list {
+  max-height: 345px !important;
+}
+
+::ng-deep .color-label {
+  padding: 5px !important;
+}
+.wf-label-width {
+  width: 115px;
+}
+.search-field-m {
+  height: auto !important;
+}
+.w-285 {
+  width: 285px;
+}
+.wf-bucket-area {
+  margin-top: -2px;
+  padding-left: 4rem !important;
+}
+.mnw-900 {
+  min-width: 900px;
+}
+.wf-row-ml {
+  margin-left: 0.15rem !important;
+}
+.icon-height-1 {
+  height: 1rem !important;
+}
+
+.scroll-y-only {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.vh-height {
+  max-height: 90vh;
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  height: auto;
+  overflow: hidden;
+}
+
+.modal-headers {
+  flex-shrink: 0;
+  .line-height-1 {
+    line-height: 1rem !important;
+  }
+  .copy-link-text {
+    color: #4065f6;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    &:hover {
+      cursor: pointer;
+    }
+    .v-align-top {
+      vertical-align: text-top !important;
+    }
+  }
+}
+
+.modal-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px;
+  min-height: 0;
+  border: none;
+}
+
+.copy-container {
+  position: relative;
+}
+
+.copy-icon {
+  visibility: hidden;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.copy-container:hover .copy-icon {
+  visibility: visible;
+}
+
+.npi-popover {
+  max-width: 500px;
+  width: 500px !important;
+  background-color: #ffffff;
+}

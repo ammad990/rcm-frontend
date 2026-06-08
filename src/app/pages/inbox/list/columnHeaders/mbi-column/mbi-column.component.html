@@ -1,0 +1,12 @@
+<nb-icon icon="question-mark-circle-outline" [nbPopover]="templateRef" nbPopoverTrigger="hover"
+         nbPopoverAdjustment="clockwise" nbPopoverPlacement="bottom" class="help-icon"></nb-icon>
+
+<ng-template #templateRef>
+  <div class="py-2 px-3">
+    <p><b>MBI</b></p>
+    <p>This is the patient's Medicare<br>
+      Beneficiary ID. If the patient<br>
+      does not have one in your EMR,<br>
+      it will appear blank here.</p>
+  </div>
+</ng-template>

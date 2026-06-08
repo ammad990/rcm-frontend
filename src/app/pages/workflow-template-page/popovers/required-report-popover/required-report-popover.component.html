@@ -1,0 +1,16 @@
+<nb-card class="mb-0" style="max-width: 400px">
+  <nb-card-header class="p-2">
+    <b>Required report</b>
+  </nb-card-header>
+  <nb-card-body class="p-2">
+    <p>We use this information to check that the required report is avaiable when the Workflow is triggered.</p>
+    <p>
+      In other words, the Trigger rule for a Workflow and Owner rule must both use the same report.
+      For example, if a Trigger uses the "AR Aging" report, then we can safely apply an Owner rule that
+      also uses the "AR Aging" report.
+    </p>
+    <p>
+      (But if the Trigger uses some other report, then we cannot apply an Owner rule that uses the "AR Aging" report.)
+    </p>
+  </nb-card-body>
+</nb-card>

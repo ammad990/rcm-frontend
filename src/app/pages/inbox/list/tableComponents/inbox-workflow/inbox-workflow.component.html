@@ -1,0 +1,12 @@
+<div class="workflow-table-cell">
+  <p class="px-1 mb-0 inboxWorkflowCell workflow"
+    [nbTooltip]="tooltipText"
+    (click)="navigateToWorkflow()"
+    [class.noWorkflow]="renderValue === 'No workflow'"
+  >
+    <span [ngStyle]="{ color: background }" class="ellipsis mr-2">
+      {{renderValue}}
+    </span>
+    <span *ngIf="rowData.workflow && rowData.workflow.name">{{rowData.order}} of {{rowData.workflow.tasks}}</span>
+  </p>
+</div>

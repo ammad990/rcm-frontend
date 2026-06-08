@@ -1,0 +1,12 @@
+nb-select.appearance-outline.size-medium.filterSelect {
+  width: 100%;
+  ::ng-deep {
+    .select-button {
+      padding: 3px 30px 4px 10px !important;
+      font-size: 13px;
+    }
+  }
+}
+.filterOption {
+  font-size: 13px!important;
+}

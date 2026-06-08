@@ -1,0 +1,45 @@
+<ngx-top-bar-ie></ngx-top-bar-ie>
+<nb-layout>
+
+  <nb-layout-column class="main-container" [ngClass]="{'error': reportFailed}">
+    <div class="row">
+      <div class="col-5 download-section">
+        <div class="icon">
+          <img src="./assets/images/{{icon}}" alt="icon">
+        </div>
+        <h4 class="title" [innerHTML]="title">{{title}}</h4>
+        <h6 class="sub-title" *ngIf="showSubtitle" [innerHtml]="subTitle">{{subTitle}}</h6>
+        <div class="details-table">
+          <table class="table border-0 table-sm">
+            <tr>
+              <td class="option">Report name:</td>
+              <td class="info">{{filename}}</td>
+            </tr>
+            <tr>
+              <td class="option">Requested at:</td>
+              <td class="info">{{requested_at}}</td>
+            </tr>
+            <tr>
+              <td class="option">Time generating:</td>
+              <td class="info">{{time_generating}}</td>
+            </tr>
+          </table>
+        </div>
+        <div class="py-3">
+          <a class="d-none" #downloadZipLink></a>
+          <a href="https://arproactive.com" target="_blank"><img src="./assets/images/logo_red.png" alt="Logo"></a>
+        </div>
+
+      </div>
+      <div class="col-7">
+
+        <div class="tips-container">
+          <div class="pl-4">
+            <h5 class="text-gray">Tip Of The Day</h5>
+            <ngx-tips></ngx-tips>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nb-layout-column>
+</nb-layout>

@@ -1,0 +1,85 @@
+<div class='workflow-content' *ngIf="value?.workflow && value.workflow.length >0">
+    <span class="workflow-names"
+     [ngClass]="{
+      'balance-workflow':value.bucketName=='balance',
+      'bucket-workflow': value.bucketName!='balance',
+     'round-border': value.workflow[0].tasks.length === 0
+      }"
+     [nbPopover]="workflowDetails"
+     nbPopoverPlacement="bottom"
+     nbPopoverAdjustment="noop"
+     [nbPopoverContext]=""
+     nbPopoverTrigger="hover"
+     (click)=openPopup()
+     >{{getWorkflow(value.workflow)}}<nb-icon *ngIf="value.workflow.length >1" pack="eva" icon="arrow-ios-downward-outline" class="down-arrow-icon icon-settings"></nb-icon></span>
+    <label
+    [ngClass]="{
+     'balance-status':value.bucketName=='balance',
+     'bucket-status': value.bucketName!='balance'
+      }"
+    class="workflow-status status-child">
+    <ng-container>
+        <span *ngFor="let task of value.workflow[0].tasks; let i=index"
+         [ngClass]="getStatus(task.status)"
+         [nbPopover]="taskDetail1"
+         [nbPopoverContext]="{task: task, index: i}"
+         nbPopoverTrigger="hover"
+         nbPopoverPlacement="bottom"
+         (click) = onTaskEdit(0,i,value.workflow[0].tasks[i])
+         ></span>
+     </ng-container>
+    </label>
+  </div>
+    <ng-template #taskDetail1 let-data>
+      <nb-card class="mb-0 width-400">
+        <nb-card-body class="p-2">
+
+         <p>Owner: <b>{{commonServices.getUserName(data.task['owner_first_name'], data.task['owner_last_name'])}}</b></p>
+          <p>Task: <b>{{data.task['name']}} ( {{data.index+1}} of {{value.workflow[0].tasks.length}})</b></p>
+          <p class="mb-0">Due: <b>{{ data.task['due_date'] | dueDateAgo }} ({{data.task.due_date}})</b></p>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+    <ng-template #editDialogTask let-data let-ref="dialogRef">
+      <nb-card class="min-width-950">
+        <nb-card-body>
+          <div class="d-flex justify-content-end position-absolute task-wrap">
+            <button nbButton status="basic" size="small" (click) = "onEditClose(ref)"><nb-icon pack="eva" icon="close"></nb-icon></button>
+          </div>
+          <ngx-edit-task
+            [taskId]="taskOpen.id"
+            (noteChanged)="noteChanged = $event"
+            (onNewNote)="onNewEditTaskNote($event)"
+            (onEditCurrentNote)="onNewEditTaskNote($event)"
+            (onEditTask)="onTaskEditData($event, taskOpen); onEditClose(ref)"
+          ></ngx-edit-task>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+
+    <ng-template #workflowDetails let-data>
+      <nb-card class="mb-0 workflow-detail-wrap">
+        <nb-card-body class="p-2">
+        <span class="wf-title">All workflows</span>
+         <div class='workflow-content' *ngIf="value.workflow && value.workflow.length >0">
+         <div class="mr-8" *ngFor="let workflow of value.workflow; let i = index">
+    <span
+     class="workflow-names-hover"
+     [ngClass]="{'round-border': workflow.tasks.length === 0}"
+     >{{workflow.name}}</span>
+    <label class="workflow-status status-child">
+    <ng-container *ngFor="let task of workflow.tasks; let t =index">
+        <span
+        [ngClass]="getStatus(task.status)"
+        [nbPopover]="taskDetail1"
+        [nbPopoverContext]="{task: task, index: t}"
+        nbPopoverPlacement="bottom"
+        nbPopoverTrigger="hover"
+        ></span>
+     </ng-container>
+    </label>
+  </div>
+  </div>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>

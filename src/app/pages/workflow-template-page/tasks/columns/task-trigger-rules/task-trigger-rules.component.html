@@ -1,0 +1,28 @@
+<div>
+  <div
+    cdkOverlayOrigin
+    (click)="togglePopoverOpen()"
+    #trigger="cdkOverlayOrigin"
+    class="d-flex pr-2 rounded border-1 justify-content-between select-button"
+  >
+    <span *ngIf="getTaskTriggerType().type == 'default'"> When this Workflow triggers </span>
+    <span *ngIf="getTaskTriggerType().type == 'days'">It is  {{getTaskTriggerType().triggerDays}} day after this Workflow triggers</span>
+    <span *ngIf="getTaskTriggerType().type == 'status'">Task # {{getTaskTriggerType().taskItem}} is in status {{getTaskTriggerType().statusName}}</span>
+    <span *ngIf="getTaskTriggerType().type == 'multiple'"> Multiple conditions selected </span>
+    <nb-icon icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+  </div>
+  <ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayPositions]="positions"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+>
+  <div class="trigger-popover shadow-custom">
+    <ngx-select-trigger-popover [currentTask] = "task" [taskCount]="taskCount" [triggerRules] = "task.trigger_rules" (saveTriggerType)="saveTriggerType($event)" [excludeTask] = "excludeTask"></ngx-select-trigger-popover>
+  </div>
+  </ng-template>
+</div>
+

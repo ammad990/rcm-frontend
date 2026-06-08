@@ -1,0 +1,33 @@
+
+<div class="row">
+  <div class="col-2">
+    <h2>Comments</h2>
+  </div>
+  <div class="col-5">
+    <h5>Which Faciliities have the ability to add Comments to Tasks?</h5>
+    <p>These comments appear in the Task Detail of a Task.</p>
+  </div>
+  <div class="col-5">
+    <nb-checkbox
+      class="d-block"
+      *ngFor="let facility of facilitiesList"
+      [checked]="facility.comments_allowed"
+      (valueChange)="onCommentChange($event, facility.id)"
+    >{{facility.name}} ({{facility.code}})</nb-checkbox>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="d-flex justify-content-end">
+      <button
+        nbButton
+        size="medium"
+        status="primary"
+        [nbSpinner]="buttonSubmit"
+        nbSpinnerStatus="info"
+        [disabled]="buttonSubmit"
+        (click)="onCommentsSave()"
+      > Save</button>
+    </div>
+  </div>
+</div>

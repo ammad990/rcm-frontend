@@ -1,0 +1,27 @@
+::ng-deep {
+  .tips-container {
+    font-size: 13px;
+    .tips-quote-block {
+      position: relative;
+      padding-top: 15px;
+      &::before {
+        content: '';
+        width: 50%;
+        height: 2px;
+        background-color: gray;
+
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .quote-author {
+        padding-left: 50%;
+        font-weight: bold;
+      }
+    }
+    .text-gray {
+      color: gray;
+    }
+  }
+}

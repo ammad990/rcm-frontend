@@ -1,0 +1,8 @@
+<div class="px-1 ar-bucket-subtotal-col cell-mgn">
+  <p class="text-right mb-0" [nbTooltip]="subTotal_text">
+    <span [ngClass]="(isCreditAmount) ? 'creditAmountClass' : ''">
+      {{commonFunctionsService.currencyConvert(subTotal)}}
+    </span>
+  </p>
+</div>
+

@@ -1,0 +1,94 @@
+<div  [nbSpinner]="loading" nbSpinnerStatus="info" class="d-block completedTasks">
+  <nb-card class="mb-0">
+    <nb-card-header>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <div class="col-6 d-flex">
+            <nb-select
+              *ngIf="perWeekSelectedItem"
+              multiple
+              [(selected)]="perWeekSelectedItem"
+              (selectedChange)="onSelectPerWeek($event)"
+              placeholder="Select role"
+              class="mr-4 cT-roleSelect">
+              <nb-option value="staff">Staff</nb-option>
+              <nb-option value="admin">Admin</nb-option>
+            </nb-select>
+            <nb-form-field>
+              <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+              <input
+                #textSearch
+                nbInput
+                fullWidth
+                [formControl]="inputControl"
+                class="form-control cT-searchInput"
+                [placeholder]="'Search...'" type="text">
+              <button *ngIf="inputControl.value && inputControl.value !== ''" nbSuffix nbButton (click)="toggleShowPassword()" class="p-0">
+                <nb-icon icon="close" pack="eva"></nb-icon>
+              </button>
+            </nb-form-field>
+          </div>
+        </div>
+        <p class="mb-0">This is a count of Tasks that changed to “Done” status (or “Not needed” status) per {{period}}, in the timeframe below.</p>
+        <ngx-download-btn [btnTooltip]="'Download table data'" [nbPopover]="downloadPopover"></ngx-download-btn>
+        <a class="d-none" #downloadZipLink></a>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <div class="bottomScrollDark auto position-relative" *ngIf="settings && table">
+        <angular2-smart-table #completedTaskTable class="completeTaskTable {{period}}"   [settings]="settings" [source]="source"></angular2-smart-table>
+
+        <div *ngIf="totalRow">
+          <table class="ct-totalTable">
+            <tr>
+              <td class="name text-left"><b>Total</b></td>
+              <td class="total">{{totalRow.total | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_0 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_1 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_2 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_3 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_4 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_5 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_6 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_7 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_8 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_9 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_10 | currency: '' :'':'1.0-2'}}</td>
+              <td>{{totalRow.period_11 | currency: '' :'':'1.0-2'}}</td>
+              <td class="chart"><ngx-sparkline [rowData]="totalRow"></ngx-sparkline></td>
+            </tr>
+          </table>
+        </div>
+        <div class="d-flex justify-content-center">
+          <ngx-pagination
+            [id]="period"
+            [per_page]="table[period].per_page"
+            [current_page]="table[period].current_page"
+            [total]="table[period].total"
+            [per_page_length]="table[period].per_pageL_list"
+            (onPageChange)="pageChange($event)"
+            (onSetPerPage)="setPerPage($event)"
+          ></ngx-pagination>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</div>
+<ng-template #downloadPopover>
+  <nb-card style="max-width: 400px;" class="mb-0">
+    <nb-card-body class="mb-0">
+      <div class="border-bottom border-secondary mb-3">
+        <p><button nbButton status="info" size="medium" (click)="downloadReport()">Download Summary</button></p>
+        <p>Download the table data you see in the heat map chart. This report is helpful to get a snapshot of completed Task by Staff</p>
+      </div>
+      <div>
+        <p><button nbButton status="info" size="medium" (click)="downloadReport1()">DOWNLOAD DETAIL</button></p>
+        <p class="mb-0">
+          Download the source data for Completed Tasks (Count).  This report lists Tasks whose status was changed to
+          "Done" (or "Not needed").  The report also includes the time taken to complete each Task.  This report is
+          helpful for a Productivity or Speed Analysis.
+        </p>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

@@ -1,0 +1,9 @@
+<p 
+  class="mb-0 payerColWidth"
+  (click)="selectedPayer.emit(rowData)"
+  #payerNameText
+  [nbTooltip]="rowData?.payer.desc"
+  [nbTooltipTrigger]="tooltipTrigger"
+>
+{{rowData?.payer.desc}}
+</p>

@@ -1,0 +1,26 @@
+<div>
+  <div class="select-choice" cdkOverlayOrigin #trigger="cdkOverlayOrigin" (click)="toggleChoiceSelect()">
+    {{localLabel}}
+  </div>
+  <div *ngIf="hasError('value')" class="text-error">{{hasError('value').value}}</div>
+</div>
+
+<ng-template cdkConnectedOverlay
+             cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+             [cdkConnectedOverlayHasBackdrop]="true"
+             [cdkConnectedOverlayOrigin]="trigger"
+             [cdkConnectedOverlayOpen]="isOpen"
+             (detach)="isOpen = false" (backdropClick)="onBackDropClick()">
+  <nb-card class="shadow column-filter-card">
+
+    <ngx-choice-filter [choiceElements]="choiceElements"
+                       [selectedChoiceElement]="selectedChoices"
+                       (onChecked)="onChoiceChecked($event)"
+    ></ngx-choice-filter>
+
+    <nb-card-footer class="d-flex justify-content-between p-2">
+      <button class="btn btn-sm" (click)="isOpen = false">Cancel</button>
+      <button class="btn btn-primary btn-sm" (click)="onOk()">Ok</button>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

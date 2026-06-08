@@ -1,0 +1,27 @@
+<nb-card class='mb-0' style='max-width: 400px;'>
+  <nb-card-header class='p-2'>
+    <b>Attached to</b>
+  </nb-card-header>
+  <nb-card-body class='p-2'>
+    <p>Select whether this Workflow should be attached to (i.e. associated with) <b>a Balance or a Patient</b>.</p>
+    <ul class='pl-4'>
+      <li>
+        This depends on the purpose of the Workflow.  Ask yourself: is it a series of Tasks related a
+        <b>particular Balance</b> (e.g. Medicaid Aging Workflow), or is it a series of Tasks related to the
+        <b>Patient in general</b> (e.g. Admissions Workflow)?</li>
+      <li>
+        A <b>Balance</b> can only have <b>one Workflow attached to it</b>. Therefore, if a Workflow is triggered
+        on a Balance that already has a Workflow, the old Workflow will be replaced with the new Workflow.
+      </li>
+      <li>
+        A <b>Patient</b> can have <b>multiple Workflows attached to it</b>.  Therefore, if a Workflow is triggered on a
+        Patient that already has a Workflow, both the new and old Workflows will be active on the Patient.
+      </li>
+      <li>
+        This setting is set once at the creation of the Workflow Template.
+        If you want to change this field, delete the existing Workflow and create a new one.
+      </li>
+    </ul>
+  </nb-card-body>
+</nb-card>
+

@@ -1,0 +1,13 @@
+<div class="filter-choose-facility" style="width: 207px;">
+  <ngx-choose-facility
+    [draggable]="false"
+    [facilities]="payers"
+    view="input"
+    (onChecked)="onSelectionChange($event)"
+    (onDragend)="onDragEnd($event)"
+    [btnTitle]="{title: 'Select', multiple: multipleTitles.multiple, all: multipleTitles.all}"
+    [checkedFacilities]="checkedTypes"
+    [textMuted]="true"
+   
+  ></ngx-choose-facility>
+</div>

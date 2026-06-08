@@ -1,0 +1,48 @@
+<div class="labelWrapper" *ngIf="!colorPickerOnly" [nbPopover]="colorPicker" nbPopoverTrigger="click">
+  <img src="./assets/images/format_color_fill-24px.png" alt="" width='18' class="mb-1">
+  <div class="colorPickerLabel box-shadow"  [ngStyle]="{'background': bucketColor }"></div>
+</div>
+<div *ngIf="colorPickerOnly">
+  <nb-card class="mb-0 ">
+    <nb-card-body class="mb-0 px-2 pb-2 pt-0  w-340">
+      <div class="px-1 py-2 border-bottom border-light">
+        <div *ngFor="let base of colorPickerList" class="d-flex flex-wrap">
+          <div *ngFor="let color of base" class="colorPickerItem m-1"
+               [ngStyle]="{'background': color }"
+               [ngClass]="{'checked--dark': bucketColor === color && !hexIsDark(color), 'checked': bucketColor === color && hexIsDark(color)}"
+               (click)="onChangeBucketColor(color)"></div>
+        </div>
+      </div>
+      <div class="p-2">
+        <span
+          class="text-primary font-weight-bold text-uppercase d-flex align-items-center justify-content-center pointer font15 noFillIcon"
+          (click)="onChangeBucketColor('#ffffff')" [ngClass]="{'checked': bucketColor === '#ffffff' || bucketColor === null}">
+          <nb-icon pack="eva" icon="slash" class="font15"></nb-icon> no fill
+        </span>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</div>
+
+<ng-template #colorPicker>
+  <nb-card class="mb-0 ">
+    <nb-card-body class="mb-0 p-2 w-340">
+      <div class="p-2 border-bottom border-light">
+        <span
+          class="text-primary font-weight-bold text-uppercase d-flex align-items-center pointer noFillIcon"
+          (click)="onChangeBucketColor(null)" [ngClass]="{'checked': bucketColor === null}">
+          <nb-icon pack="eva" icon="slash"></nb-icon> no fill
+        </span>
+      </div>
+      <div class="px-1 py-2 border-bottom border-light">
+        <div *ngFor="let base of colorPickerList" class="d-flex flex-wrap">
+          <div *ngFor="let color of base" class="colorPickerItem m-1"
+               [ngStyle]="{'background': color }"
+               [ngClass]="{'checked--dark': bucketColor === color && !hexIsDark(color), 'checked': bucketColor === color && hexIsDark(color)}"
+               (click)="onChangeBucketColor(color)"></div>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+

@@ -1,0 +1,123 @@
+<img alt="Show Notifications" class="bell-icon" nbTooltip="Show Notifications" nbTooltipPlacement="bottom"
+  src="./assets/images/bell.svg" (click)="openNotificationWindow()">
+<ng-container *ngIf="badgeCounter > 0" [ngTemplateOutlet]="badgeTemplate"></ng-container>
+<ng-template #badgeTemplate>
+  <nb-badge [text]="badgeCounter" status="danger" position="top right">
+  </nb-badge>
+</ng-template>
+<ng-template #notificationWindow>
+  <nb-card>
+    <nb-card-header class="p-0">
+      <div class="d-flex p-3 justify-content-between align-items-center notification-header">
+        Notifications
+        <nb-icon icon="close-outline" class="notification-close" nbButton (click)="closeNotification()"></nb-icon>
+      </div>
+      <div class="actions">
+        <button class="action-buttons" type="button" [nbPopover]="notificationFilterWindow" nbPopoverPlacement="bottom"
+          nbPopoverAdjustment="noop" nbPopoverClass="notification-filter">
+          Filter
+          <nb-icon icon="chevron-down-outline" pack="nebular-essentials" (click)="disabled && $event.stopPropagation()"
+            aria-hidden="true"></nb-icon>
+        </button>
+
+        <button class="action-buttons" type="button" [nbPopover]="notificationActionWindow" nbPopoverPlacement="bottom"
+          nbPopoverAdjustment="noop" nbPopoverClass="notification-action">
+          Action
+          <nb-icon icon="chevron-down-outline" pack="nebular-essentials" (click)="disabled && $event.stopPropagation()"
+            aria-hidden="true"></nb-icon>
+        </button>
+      </div>
+    </nb-card-header>
+    <div [nbSpinner]="loading" nbSpinnerStatus="primary" class="contentWrapper">
+      <div class="p-0" *ngIf="notifications && notifications.length > 0">
+        <div *ngFor="let notification of notifications; trackBy: trackNotification">
+          <div class="d-flex border-bottom p-2" [ngClass]="notification.read_at === null ? 'unread' : 'read'">
+            <div class="d-block notification-icon">
+              <nb-icon pack="eva" icon="file-text-outline" [class]="notification.icon_class"
+                [style]="notification.icon_style" [ngxTooltip]="notification.icon_tooltip"></nb-icon>
+            </div>
+            <div class="w-100 p-2 ">
+              <div class="mb-2">
+                <div class="d-flex flex-row">
+                  <div [innerHTML]="notification.message" class="notification-message"></div>
+                </div>
+              </div>
+              <div class="d-flex flex-row justify-content-between align-items-center">
+                <p class="mb-0">
+                  <span nbTooltip="This is who wrote the note" class="text-muted small">
+                    {{ notification.created_by }}
+                  </span>
+                  <img src="./assets/images/ellipse.svg" class="pl-1 pr-1">
+                  <span class="text-muted small" [ngxTooltip]="notification.formatted_updated_at">
+                    {{ notification.cleared_updated_at | dateAgo }}
+                  </span>
+                </p>
+                <div class="author d-flex align-items-end justify-content-end text-right">
+                  <a class="text-decoration-none pointer external-link" [ngxTooltip]="tooltipText(notification)"
+                    (click)="viewMention($event, notification)">
+                    view mention <img src="./assets/images/external_link.svg">
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <img src="./assets/images/ellipse_red.svg" ngxTooltip="Mark as read" ngxTooltipPosition="left"
+                (click)="toggleNotification(notification, 1)" [class.d-none]="notification.read_at !== null">
+              <img src="./assets/images/ellipse_empty.svg" ngxTooltip="Mark as unread" ngxTooltipPosition="left"
+                (click)="toggleNotification(notification, 0)" [class.d-none]="notification.read_at === null">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-0 scrollWrapper" *ngIf="!loading && (!notifications || notifications.length == 0)">
+        <div class="notification-center">
+          <div class="notification-heading">No notifications waiting for you.</div>
+          <div class="notification-content">You're all caught up! When teammates &#64;<br />mention you, they will appear
+            here.</div>
+        </div>
+      </div>
+    </div>
+  </nb-card>
+</ng-template>
+<ng-template #notificationFilterWindow>
+  <nb-card class="mb-0 p-2">
+    <nb-card-header class="p-2 font-weight-bold ml-1 mt-3 mb-3">
+      FILTER BY:
+    </nb-card-header>
+    <nb-card-body class="d-flex flex-column p-1">
+      <nb-checkbox [checked]="filters.mentioned" (checkedChange)="toggleFilter('mentioned')" class="mb-2">
+        I was <span class="mention-symbol">&#64;</span> mentioned by someone else
+      </nb-checkbox>
+      <nb-checkbox [checked]="filters.mentioning" (checkedChange)="toggleFilter('mentioning')" class="mb-2">
+        I <span class="mention-symbol">&#64;</span> mentioned someone else
+      </nb-checkbox>
+      <nb-checkbox [checked]="filters.all" [disabled]="!mentionPermission" (checkedChange)="toggleFilter('all')">
+        All <span class="mention-symbol">&#64;</span> mention activity between other users
+        <nb-icon icon="question-mark-circle-outline" [nbTooltip]="mentionPermission ? 'You have permission to see @ mentions for all users.' :
+                              'You don’t have permissions to this option, request your admin to grant you access.'" class="filter-info text-dark"></nb-icon>
+      </nb-checkbox>
+      <div class="read-status-options pt-1 mt-1 mb-2 border-top">
+        <label class="read-status-label">Show messages:</label>
+        <nb-radio-group [value]="readStatusFilter" (valueChange)="updateReadStatusFilter($event)" [disabled]="loading">
+          <nb-radio value="unread">
+            Unread only
+          </nb-radio>
+          <nb-radio value="read">
+            Read only
+          </nb-radio>
+          <nb-radio value="both">
+            Both read and unread
+          </nb-radio>
+        </nb-radio-group>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #notificationActionWindow>
+  <nb-card class="mb-0 p-2">
+    <nb-card-body class="d-flex flex-column p-1">
+      <a class="mark-read" (click)="markAllRead()">Mark all as read</a>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

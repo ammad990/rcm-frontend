@@ -1,0 +1,81 @@
+<div class="w-100">
+  <div
+    id="{{ editorId }}"
+    contenteditable="true"
+    nbInput
+    type="text"
+    fullWidth
+    class="ng-pristine ng-valid input-full-width size-medium status-basic shape-rectangle nb-transition ng-touched isResizable mentionNoteDiv w-100"
+    reflect-full-width
+    ng-reflect-is-disabled="false"
+    (input)="updateText($event.target.innerHTML)"
+    (keyup)="type($event)"
+    (keydown.Tab)="false"
+    (click)="clickMentionDiv($event)"
+    (mousedown)="startDrag($event)"
+    (mouseup)="stopDrag($event)"
+    (keydown.ArrowUp)="mentionService.arrowUp($event)"
+    (keydown.ArrowDown)="mentionService.arrowDown($event)"
+    (keydown.control.enter)="pressControlEnter($event)"
+    (keydown.enter)="mentionService.enter($event)"
+    (keydown.space)="mentionService.addSpace($event)"
+    [nbPopover]="userPopup"
+    nbPopoverTrigger="noop"
+    nbPopoverAdjustment="noop"
+    nbPopoverPlacement="bottom"
+    nbPopoverClass="custom-popover"
+    [attr.data-ph]="placeholder"
+    [style.width]="width"
+    (paste)="onPaste($event)"
+    [style.minHeight]="height"
+    [style.position]="'relative'"
+    #mentionNoteDiv
+  ><ng-content></ng-content></div>
+  <div class="text-editor-toolbar" *ngIf="showTextEditor">
+      <ngx-custom-text-editor
+      [eventPress]="eventPress"
+      [divClass]="editorClass"
+      [divId]="editorId"
+      [savedRange] = "savedRange"
+      >
+      </ngx-custom-text-editor>
+  </div>
+</div>
+<ng-template #userPopup>
+  <nb-card class="mb-0 mentionUser" *ngIf="mentionService.filteredUsers.length > 0; else createPopup">
+    <nb-list id="mentionListItem">
+      <nb-list-item
+        *ngFor="let user of mentionService.filteredUsers; let i = index"
+        (click)="mention($event, user)"
+        [ngClass]="userHaveAccesstoFacility(user) ? '' : 'facility-no-access'"
+        (mouseenter)="mentionMouseEnter($event, user)"
+        class="mention-list-item"
+        (mousedown)="$event.stopPropagation()">
+        <div class="d-flex align-items-center w-100">
+          <nb-user
+            [name]="user.first_name + ' ' + user.last_name"
+            [color]="mentionService.colors[i % mentionService.colors.length]"
+          ></nb-user>
+          <nb-icon [nbTooltip]="tooltipNoAccessFacility()" *ngIf="!userHaveAccesstoFacility(user)" pack="eva" icon="question-mark-circle-outline" status="basic" class="ml-2"></nb-icon>
+        </div>
+      </nb-list-item>
+    </nb-list>
+  </nb-card>
+</ng-template>
+<ng-template #createPopup>
+  <nb-card class="mb-0 mentionCreate">
+    <nb-card-body>
+      “{{ mentionService.lastSearchText }}” doesn’t seem to be part of the company.
+      Invite them to AR Proactive by <a href='/pages/users' target="_blank">creating a new user
+      <img src="./assets/images/link_new.svg"></a>.
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-image-fullscreen-view
+    [images]="imageObject"
+    [show]="showFullScren"
+    (close)="closeEventHandler()">
+  </ng-image-fullscreen-view>
+<a [href]="urlDownloadImage | safe" *ngIf="showFullScren" download="my-image.jpg" class="download-image-button">
+  <nb-icon icon="cloud-download-outline"></nb-icon>
+</a>

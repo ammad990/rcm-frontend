@@ -1,0 +1,43 @@
+<nb-accordion *ngIf="showAmountFilter">
+  <nb-accordion-item>
+    <nb-accordion-item-header class="item d-flex justify-content-between">
+      <div class="checkmark" *ngIf="shouldShowCheckmark()">
+        <nb-icon pack="eva" icon="checkmark-outline"></nb-icon>
+      </div>
+      <span>
+        By Amount
+      </span>
+    </nb-accordion-item-header>
+    <nb-accordion-item-body>
+      <nb-select placeholder="None"
+                 [fullWidth]="true"
+                 [selected]="selectedAmountFilter.type"
+                 (selectedChange)="selectFilter($event)">
+        <nb-option [value]="'null'">None</nb-option>
+        <nb-option *ngFor="let amount of filterOptions" [value]="amount.type">
+          {{amount.title}}
+        </nb-option>
+      </nb-select>
+
+      <ng-container *ngIf="selectedAmountFilter.type">
+        <div *ngIf="selectedAmountFilter.type === 'between'" class="between">
+          <div class="mt-2 mb-1">
+            <input type="text" [(ngModel)]="selectedAmountFilter.value_from" nbInput fullWidth status="basic" placeholder="Value">
+          </div>
+          <div class="and">
+            AND
+          </div>
+          <div>
+            <input type="text" [(ngModel)]="selectedAmountFilter.value_to" class="mt-1" nbInput fullWidth status="basic" placeholder="Value">
+          </div>
+        </div>
+
+        <div *ngIf="selectedAmountFilter.type !== 'between'">
+          <input type="text" [(ngModel)]="this.selectedAmountFilter.value_from" class="mt-2" nbInput fullWidth status="basic" placeholder="Value">
+        </div>
+
+      </ng-container>
+
+    </nb-accordion-item-body>
+  </nb-accordion-item>
+</nb-accordion>

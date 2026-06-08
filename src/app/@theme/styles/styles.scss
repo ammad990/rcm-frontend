@@ -1,0 +1,307 @@
+
+// themes - our custom or/and out of the box themes
+@import 'themes';
+
+// framework component themes (styles tied to theme variables)
+@import '@nebular/theme/styles/globals';
+@import '@nebular/auth/styles/globals';
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/grid';
+
+// loading progress bar theme
+@import './pace.theme';
+
+@import './layout';
+@import './overrides';
+
+// Shepherd.js default styles
+@import 'shepherd.js/dist/css/shepherd.css';
+@import './shepherd-custom';
+
+// install the framework and custom global styles
+@include nb-install() {
+
+  // framework global styles
+  @include nb-theme-global();
+  @include nb-auth-global();
+
+  @include ngx-layout();
+  // loading progress bar
+  @include ngx-pace-theme();
+
+  @include nb-overrides();
+};
+
+.btn-filter {
+  background: transparent!important;
+  border: transparent!important;
+}
+
+span.checkmark.ng-star-inserted {
+  width: 20px;
+  font-size: 1rem;
+}
+
+
+.icon-bucket {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  background-image: url('/assets/images/bucket.svg');
+  background-size: cover;
+
+  &--dark {
+    @extend .icon-bucket;
+    background-image: url('/assets/images/bucket-dark.svg');
+  }
+}
+
+.nb-card-medium-width {
+  max-width: 800px;
+  min-width: 600px;
+}
+
+.nb-card-small-width {
+  max-width: 600px;
+  min-width: 600px;
+}
+
+nb-option.nb-option-detail {
+  background-color: #fff !important;
+  .help-icon {
+    display: none;
+  }
+  &:hover {
+    background-color: rgba(176, 189, 215, 0.24) !important;
+    .help-icon {
+      display: inline-block;
+    }
+  }
+}
+
+@import './column-filter';
+
+.setting-gif-box {
+  background-color: #d9e4ff;
+  width: 147px;
+  height: 95px;
+  border: 1px solid #8f9bb3;
+  p {
+    font-size: 10px;
+    line-height: 12px;
+    padding: 8px;
+    color: #3366ff;
+  }
+}
+
+.text-error {
+  color: red;
+  font-size: 12px;
+}
+
+.popoverDirective {
+  line-height: 1 !important;
+  height: 32px !important;
+  padding: 0.5rem 1rem !important;
+  width: auto !important;
+  position: fixed;
+
+  span {
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    margin: 0;
+    font-weight: normal;
+    display: block;
+    width: auto;
+    text-wrap: nowrap;
+  }
+  &.warning {
+    background-color: #ffaa00 !important;
+    &::before {
+      border-top-color: #ffaa00 !important;
+    }
+  }
+}
+
+/* in-flight clone */
+.gu-mirror {
+  position: fixed !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+  opacity: 0.8;
+  -ms-filter: 'progid:DXImageTransform.Microsoft.Alpha(Opacity=80)';
+  filter: alpha(opacity=80);
+  pointer-events: none;
+}
+/* high-performance display:none; helper */
+.gu-hide {
+  left: -9999px !important;
+}
+/* added to mirrorContainer (default = body) while dragging */
+.gu-unselectable {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+/* added to the source element while its mirror is dragged */
+.gu-transit {
+  opacity: 0.2;
+  -ms-filter: 'progid:DXImageTransform.Microsoft.Alpha(Opacity=20)';
+  filter: alpha(opacity=20);
+}
+
+.container-image-text-area, .container-image {
+  img {
+    max-width: 100%;
+  }
+}
+
+.notification-message {
+  & img {
+    max-width: 400px;
+  }
+}
+.arPageZoom {
+  max-height: 91vh !important;
+}
+
+body {
+
+  nb-sidebar {
+    min-height: 102.8vh;
+  }
+
+  &:has(.no-overflow) {
+    overflow: hidden !important;
+  }
+}
+
+span.search-highlight {
+  font-weight: normal;
+}
+.container-image-text-area, .container-image {
+  figure {
+    max-width: 400px !important;
+  }
+}
+
+.task-amount-tooltip {
+  nb-tooltip {
+    min-width: 265px;
+    div {
+      min-width: 241px;
+    }
+  }
+}
+
+.checkboxLabel {
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+
+  &:hover {
+    background-color: rgba(143, 155, 179, 0.16);
+    color: #222b45;
+  }
+
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+.custom-top {
+  top: 50px !important;
+}
+.paid {
+  border-radius: 2px;
+  border: 1px solid #ffc94d;
+  background-color: #fff9ef;
+  padding: 2px;
+}
+.modal-radius {
+  border-radius: 8px;
+}
+
+.prevArrow:not(.disabled)::before {
+  display: none !important;
+}
+
+.text-transform-none {
+  text-transform: none !important;
+}
+.custom-link {
+  cursor: pointer;
+}
+
+.cdk-global-scrollblock {
+  overflow-y: hidden !important;
+}
+
+.accordion .card-accordion {
+  overflow: hidden;
+}
+
+.accordion .card-accordion > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  position: relative;
+  background: #fff;
+}
+.acc-cursor { cursor: pointer; }
+.header-actions {
+  display: flex;
+}
+.expand-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: white;
+}
+.expand-btn .arrow {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 640px) {
+  .accordion .card-accordion > div:first-child {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+.title {
+  font-weight: bold;
+  font-size: 26px;
+}
+.task-drag {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.accordion:hover .task-drag {
+  cursor: pointer;
+  visibility: visible;
+  opacity: 1;
+}
+.accordion-spinner {
+  width:25px;
+  height: 25px;
+}
+.card-accordion > div {
+  position: relative;
+}
+.accordion-expand {
+  flex: 1;
+  cursor: pointer;
+}

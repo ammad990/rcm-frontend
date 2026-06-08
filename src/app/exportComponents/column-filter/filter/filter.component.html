@@ -1,0 +1,6 @@
+<div class="filter-block" *ngIf="filterHasContent">
+  <div class="filter-items" #filterBlock>
+    <ng-content></ng-content>
+    <ng-content select=".filter"></ng-content>
+  </div>
+</div>

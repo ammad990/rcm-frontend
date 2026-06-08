@@ -1,0 +1,70 @@
+<div class="max-120 mx-auto owner-column owner owner-table-cell" style="width: 117px">
+  <div
+    *ngIf="changeOnwerPermissions; else ownerElse"
+    [nbTooltip]="renderValue"
+  >
+    <nb-user
+      size="medium"
+      [name]="
+        commonFunctions.getUserName(
+          rowData.owner.first_name,
+          rowData.owner.last_name
+        )
+      "
+      [title]="
+        rowData.owner.parent_emails?.length
+          ? rowData.owner.parent_emails[0]
+          : rowData.owner.email
+      "
+      [nbPopover]="inboxOwner"
+      [color]="userColorService.getHashByUser(rowData.owner)"
+      (click)="popoverOpen()"
+      onlyPicture
+    >
+    </nb-user>
+    <ng-template #inboxOwner>
+      <nb-card class="mb-0 reassign-owner">
+        <nb-card-body class="assignOwnerRollower">
+          <button
+            class="close-popup"
+            nbButton
+            size="tiny"
+            status="basic"
+            (click)="popoverClose()"
+            style="margin-top: -5px"
+          >
+            <nb-icon pack="eva" icon="close"></nb-icon>
+          </button>
+          <div class="afterCloseButtonContent" style="margin-top: -15px">
+            <p class="sellTitle">Re-assign this task to</p>
+            <div class="d-flex flex-row align-items-center">
+            <ngx-user-search-list
+            [data]=users
+            [selectedItem]="selectedItemNgModel"
+            [message]="'Select User'"
+            [classStyle]="'inbox-owner'"
+            [labelTrim]=15
+            (onSelect)="onListSelect($event)"
+            ></ngx-user-search-list>
+              <button
+                nbButton
+                class="m-l"
+                size="medium"
+                status="success"
+                [disabled]="!selectedItemNgModel"
+                (click)="onChangeOwner(selectedItemNgModel.id)"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+  </div>
+  <ng-template #ownerElse>
+    <p [nbTooltip]="renderValue" class="sellTitle user-icon">
+      {{ userShowNameInIcon }}
+    </p>
+  </ng-template>
+</div>

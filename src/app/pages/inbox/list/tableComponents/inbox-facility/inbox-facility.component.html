@@ -1,0 +1,15 @@
+<div class="facility-table-cell">
+  <p
+    class="mb-0"
+    style="width: 238px"
+    *ngIf="rowData.facility.name"
+  >
+    {{ rowData.facility.name }}
+  </p>
+  <p
+    class="mb-0"
+    style="width: 238px; height: 2rem"
+    *ngIf="!rowData.facility.name"
+    [nbTooltip]="getFacilityTooltip()"
+  ></p>
+</div>

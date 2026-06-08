@@ -1,0 +1,27 @@
+<div class="d-flex justify-content-between">
+  <div>
+    <p *ngIf="showDate" class="mb-0 text-center" style="font-size: 11px; color: #848484;">
+      {{showDate | date: "MMM ’yy" }}
+      <span *ngIf="showPlus">+</span>
+    </p>
+  </div>
+
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [columnName]="column?.id == 'discharged_date' ? 'discharge_date' : column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    (onSorting)="onSortSet($event.type)"
+    (onClearFilter)="onClearFilter($event)"
+    [showDateFilter]="showDateFilter"
+    [selectedDateFilter]="dateFilter"
+    [choiceDates]="availableDates"
+    [selectedChoiceDate]="selectedDates"
+    [previousChoiceDates]="selectedDates"
+    (onDateFilterEmit)="onDateEvent($event)"
+    [pageName]="'inbox'"
+  >
+
+  </ngx-column-filter>
+
+</div>

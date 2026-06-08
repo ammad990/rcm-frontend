@@ -1,0 +1,3 @@
+<div class="card-list-container">
+    <ngx-card-option *ngFor="let option of cardList" [option]="option" [selectedOption]="cardSelectedSlug" (selectOption)="selectOptionClick($event)"></ngx-card-option>
+</div>

@@ -1,0 +1,13 @@
+.color-pill {
+  width: 100%;
+  padding: 7px;
+  height: 32px;
+}
+
+.color-content {
+  color: white;
+
+  &--dark {
+    color: black !important;
+  }
+}

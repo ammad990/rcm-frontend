@@ -1,0 +1,44 @@
+<button nbButton status="info" type="button" class="ml-4"
+        [nbPopover]="downloadReport"
+        nbPopoverTrigger="click"
+        nbPopoverPlacement="bottom"
+        [disabled]="downloadLoading"
+        [nbSpinner]="downloadLoading"
+        *ngIf="!directDownload; else directDownloadRef"
+>Download</button>
+<ng-template #downloadReport>
+  <nb-card class="mb-0 width-100">
+    <nb-card-body class="mb-0 p-2">
+      <button nbButton size="tiny" status="info" fullWidth class="mb-2" (click)="reportDownload.emit('xlsx')"
+              [nbPopover]="downloadNotif" nbPopoverTrigger="click">Excel</button>
+      <button nbButton size="tiny" status="info" fullWidth (click)="reportDownload.emit('csv')"
+              [nbPopover]="downloadNotif" nbPopoverTrigger="click">CSV</button>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #downloadNotif>
+  <nb-card class="mb-0 width-400" *ngIf="downloadLoading">
+    <nb-card-header>
+      <p class="mb-0"><b>Download Started</b></p>
+    </nb-card-header>
+    <nb-card-body>
+      <p>
+        Your file should download automatically.  It will appear in your Browser’s download tray (at the bottom of
+        the screen) or in the downloads folder.
+      </p>
+      <p>
+        Meantime, you can carry on working (and even navigate to another page), or commence thumb twiddling.
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #directDownloadRef>
+  <button nbButton status="primary" type="button" class="ml-auto align-self-center"
+          [nbPopover]="!disablePopover ? downloadNotif : undefined"
+          [nbPopoverTrigger]="!disablePopover ? 'click' : 'noop'"
+          [disabled]="disableBtn || downloadLoading"
+          [nbSpinner]="downloadLoading"
+          (click)="reportDownload.emit('xlsx')"
+          [nbPopoverPlacement]="!disablePopover ? 'bottom' : undefined"
+  >Download</button>
+</ng-template>

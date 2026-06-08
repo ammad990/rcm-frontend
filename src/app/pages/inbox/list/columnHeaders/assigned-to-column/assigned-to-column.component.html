@@ -1,0 +1,27 @@
+<nb-icon icon="question-mark-circle-outline" [nbPopover]="templateRef" nbPopoverTrigger="hover"
+         nbPopoverAdjustment="clockwise" nbPopoverPlacement="bottom" class="help-icon"></nb-icon>
+
+<ng-template #templateRef>
+  <div class="p-2">
+    <p><b>Assigned to</b></p>
+    <ul>
+      <li>This is <b>the user who is reponsible to<br/>
+        complete to the Task.</b></li>
+      <li>To <b>see all Tasks assigned to a user</b>, filter<br/>
+        this column for their name, for example.
+      </li>
+      <br/>
+      <li>To <b>change the Task assignee</b>, click the<br/>
+        user's initial below.
+      </li>
+      <li>(You'll have permission if you're currently<br/>
+        assigned the Task, or if you're an Admin user.<br/>
+        See the <a target="_blank" href="/pages/users">
+          Users page <img src="./assets/images/link_new.svg"></a>
+        for more detail about<br/>
+        who has permission to change the Task<br/>
+        assignee.)
+      </li>
+    </ul>
+  </div>
+</ng-template>

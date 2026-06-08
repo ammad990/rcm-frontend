@@ -1,0 +1,81 @@
+<div class="item saved-filter-item" [class.border-0]="filterType==='ar-aging'">
+  <div class="container-box" [nbPopover]="myFilterView" nbPopoverPlacement="right" nbPopoverTrigger="click">
+    <span class="saved-filter-title">My filter views</span>
+    <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+  </div>
+</div>
+
+<div class="item saved-filter-item" [class.border-0]="filterType==='ar-aging'">
+  <div class="container-box" [nbPopover]="publicFilters" nbPopoverPlacement="right" nbPopoverTrigger="click">
+    <span class="saved-filter-title">Public filter views</span>
+    <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+  </div>
+</div>
+
+<ng-template #myFilterView>
+  <nb-card class="margin-bottom-0 saved-container">
+    <nb-card-header class="saved-filters">My filter views</nb-card-header>
+    <ol class="saved-filter-list" [ngClass]="filters.length === 0 ? 'no-scroll' : ''">
+      <ng-container *ngFor="let filter of getPrivateFilter()">
+        <li class="d-flex justify-content-between ">
+          <div (click)="selectFilter(filter)"
+               [nbTooltip]="populatePrivateFilterTooltip(filter)"
+               nbTooltipTrigger="hover">
+              {{truncateStringWithWordCompletion(filter.title, 26)}}
+          </div>
+          <div class="actions">
+            <nb-icon (click)="copyLink(filter)"
+                     nbTooltip="Copy a link to this view. Share it with a teammate by email or chat."
+                     icon="link-2-outline"></nb-icon>
+            <nb-icon (click)="btnOpenDeleteDialog(filter, dialog)" icon="trash-2-outline"></nb-icon>
+          </div>
+        </li>
+      </ng-container>
+
+      <li *ngIf="getPrivateFilter().length === 0" class="text-black-50 no-saved-views">No saved views yet. <a (click)="openSaveFilterView()">Save a filter view.</a></li>
+    </ol>
+  </nb-card>
+</ng-template>
+
+<ng-template #publicFilters>
+  <nb-card class="margin-bottom-0 saved-container">
+    <nb-card-header class="saved-filters">Public filter views</nb-card-header>
+    <ol class="saved-filter-list">
+      <ng-container *ngFor="let filter of getPublicFilter()">
+        <li class="d-flex justify-content-between">
+          <div (click)="selectFilter(filter)"
+               [nbTooltip]="populatePublicFilterTooltip(filter)"
+          >
+            {{truncateStringWithWordCompletion(filter.title, 26)}}
+          </div>
+          <div class="actions">
+            <nb-icon (click)="copyLink(filter)"
+                     nbTooltip="Copy a link to this view. Share it with a teammate by email or chat."
+                     icon="link-2-outline"></nb-icon>
+            <nb-icon (click)="btnOpenDeleteDialog(filter, dialog)"
+                     nbTooltip="You can only delete a Public filter view that you created.  (Or you can ask an Admin user  to delete it for you.)"
+                     icon="trash-2-outline"></nb-icon>
+          </div>
+        </li>
+      </ng-container>
+      <li *ngIf="getPublicFilter().length === 0" class="text-black-50 no-saved-views">No saved views yet.</li>
+    </ol>
+  </nb-card>
+</ng-template>
+
+<ng-template #dialog let-data let-ref="dialogRef">
+  <nb-card class="dialog">
+    <nb-card-body>
+      <h3>Heads up!</h3>
+      <p>Are you sure you want to delete <b>{{data}}</b> ?</p>
+
+      <div class="action d-flex justify-content-between">
+        <div></div>
+        <div>
+          <button nbButton status="primary" class="mr-3" (click)="ref.close()">Cancel</button>
+          <button nbButton status="danger" (click)="btnDeleteFilter(ref)">Delete</button>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

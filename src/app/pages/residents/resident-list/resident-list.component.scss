@@ -1,0 +1,136 @@
+:host ::ng-deep {
+  angular2-smart-table {
+    .width-120 {
+      max-width: 120px;
+      min-width: 120px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-150 {
+      max-width: 150px;
+      min-width: 150px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-200 {
+      max-width: 200px;
+      min-width: 200px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-250 {
+      max-width: 250px;
+      min-width: 250px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-350 {
+      max-width: 350px;
+      min-width: 350px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .statusRow {
+      width: 100%;
+      height: 20px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      .done {
+        background-color: #00d68f;
+      }
+      .working {
+        background-color: #ffaa00;
+      }
+      .stuck {
+        background-color: #ff3d71;
+      }
+    }
+  }
+  angular2-st-tbody-custom a.angular2-smart-action.angular2-smart-action-custom-custom {
+    display: inline-block;
+    width: 50px;
+    text-align: center;
+  }
+  td.angular2-smart-actions.ng-star-inserted {
+    height: 100%;
+    border: none;
+    width: 70px;
+    max-width: 70px;
+    text-align: center;
+    vertical-align: inherit;
+    i {
+      &::before {
+        color: black;
+        font-size: 20px;
+      }
+    }
+  }
+  th.angular2-smart-actions.ng-star-inserted {
+    width: 50px;
+    max-width: 50px;
+    padding-left: 5px!important;
+    padding-right: 5px!important;
+    text-align: center;
+  }
+  .angular2-smart-sort-link {
+    color: #000;
+    text-decoration: none;
+
+    &:hover {
+      color: #000;
+      text-decoration: none;
+    }
+  }
+  td.ng-star-inserted {
+    padding: 5px!important;
+  }
+  .resident-list-table {
+    angular2-smart-table {
+      .angular2-smart-row {
+        td {
+          border: 1px solid #edf1f7;
+        }
+        &:hover {
+          cursor: pointer;
+        }
+      }
+      angular2-st-column-title .angular2-smart-title angular2-smart-table-title a {
+        font-weight: bold!important;
+      }
+      table {
+        border-collapse: separate !important;
+        thead {
+          position: sticky;
+          top: -1px;
+          tr.angular2-smart-titles th {
+            border-color: #e4e9f2 !important;
+          }
+        }
+      }
+    }
+  }
+    .detail-pagination {
+    display: block;
+    width: 540px;
+    position: sticky;
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    background-color: #ffffff;
+  }
+  .detail-pagination .ngx-pagination {
+    padding-left: 0;
+  }
+  .detail-pagination .ngx-pagination li {
+    font-size: 10px !important;
+  }
+  .detail-pagination .ml-5, .mx-5 {
+    margin-top: 3px;
+    margin-left: 1rem !important;
+  }
+  .detail-pagination .ml-5, .mx-5, .mr-2 {
+    font-size: 0.8rem !important;
+  }
+}

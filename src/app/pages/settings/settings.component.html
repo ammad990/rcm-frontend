@@ -1,0 +1,31 @@
+<nb-card class="page-settings">
+  <nb-card-header>
+    <h1>Settings</h1>
+  </nb-card-header>
+  <nb-card-body class="fullHeight" [nbSpinner]="showLoader" nbSpinnerSize="giant" nbSpinnerStatus='primary'>
+    <div>
+      <ngx-facilities (toggleLoader)="hideLoader()"></ngx-facilities>
+    </div>
+<!--    <div class="border border-primary"></div>-->
+<!--    <div class="mb-4">-->
+<!--      <ngx-comments></ngx-comments>-->
+<!--    </div>-->
+    <div class="border-bottom border-secondary"></div>
+    <div>
+      <ngx-percent-collected-report></ngx-percent-collected-report>
+    </div>
+
+    <div class="border-bottom border-secondary"></div>
+    <div>
+      <ngx-task-statuses></ngx-task-statuses>
+    </div>
+    <div class="border-bottom border-secondary"></div>
+    <div>
+      <ngx-inbox-sort [settingHeader]="'setting'"></ngx-inbox-sort>
+    </div>
+    <div id="users-section">
+      <ngx-settings-users></ngx-settings-users>
+    </div>
+
+  </nb-card-body>
+</nb-card>

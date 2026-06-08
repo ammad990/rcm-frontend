@@ -1,0 +1,12 @@
+<nb-form-field>
+  <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+  <input
+    [formControl]="searchControl"
+    #tableSearchInput
+    nbInput
+    status="basic"
+    class="{{marginBottom}}" type="text" placeholder="Search...">
+  <button *ngIf="searchControl.value && searchControl.value !== ''" nbSuffix nbButton ghost (click)="toggleShowPassword()" class="p-0">
+    <nb-icon [icon]="'close'" pack="eva"></nb-icon>
+  </button>
+</nb-form-field>

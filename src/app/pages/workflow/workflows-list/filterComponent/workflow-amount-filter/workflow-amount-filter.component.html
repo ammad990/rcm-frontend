@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-end">
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    (onSorting)="onSort($event.type)"
+    [showAmountFilter]="showAmountFilter"
+    [selectedAmountFilter]="amountFilter"
+    (onAmountFilterEmit)="onAmountFilter($event)"
+    (onClearFilter)="onClearFilter($event)"
+  >
+  </ngx-column-filter>
+</div>

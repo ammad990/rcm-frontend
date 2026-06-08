@@ -1,0 +1,18 @@
+.ml-10 {
+	margin-left: 10px;
+}
+.datepicker-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.datepicker-item {
+  flex: 1;
+  min-width: 200px;
+}
+.webkit-fill {
+	width: -webkit-fill-available !important;
+}
+

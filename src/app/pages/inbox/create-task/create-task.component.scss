@@ -1,0 +1,301 @@
+.create-task-popup {
+  .vh-height {
+    max-height: 75vh;
+    overflow-y: scroll;
+  }
+  .userHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+.dialogCloseBtn {
+  right: 40px;
+}
+.associationInfo {
+  margin-left: 5px;
+  width: 18px;
+  cursor: pointer;
+  vertical-align: text-top;
+}
+.assignedInfo {
+  margin-left: -10px;
+}
+::ng-deep {
+  .associationInfoPopup {
+    margin: 10px;
+    max-width: 420px;
+  }
+  .associationPoints {
+    padding-inline-start: 20px;
+    li {
+      margin-top: 20px;
+    }
+  }
+}
+.rowMargin {
+  margin-left: 0 !important;
+  row-gap: 15px;
+}
+.colPadding {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.rowGap {
+  margin-top: 10px;
+}
+.formScroll {
+  overflow-y: auto;
+  max-height: 73vh;
+}
+.formStyle {
+  width: 870px;
+}
+.maxWidth {
+  max-width: 25rem !important;
+}
+.fullWidth {
+  max-width: 100% !important;
+}
+.textAreaStyle {
+  height: 120px;
+  width: 100%;
+}
+.residentStyle {
+  margin-left: 10px;
+}
+.residentWrap {
+  align-items: center;
+  display: flex;
+  height: 40px;
+}
+.residentText {
+  margin: 0;
+}
+.inputLabel {
+  max-width: 25rem;
+  &.input_spinner {
+    ::ng-deep {
+      nb-spinner {
+        justify-content: flex-end!important;
+        padding-right: 15px;
+      }
+    }
+
+  }
+}
+.taskInfo {
+  // max-width: 590px;
+  font-size: 13px;
+  color: gray;
+}
+.notesListContainer {
+  min-height: 10px;
+  overflow-y: auto;
+  .notesListBlock {
+    max-height: 200px;
+    overflow-y: scroll;
+  }
+}
+.text-editor {
+  height: 460px;
+}
+.createButton {
+  margin-top: 10px;
+}
+ngx-attach-file {
+  ::ng-deep {
+    div {
+      margin-left: 0 !important;
+    }
+  }
+}
+.balancePayerDesc {
+  width: 200px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.balancePayerType {
+  width: 80px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.balanceTotal {
+  width: 73px;
+  text-align: right;
+}
+.company-text {
+  margin-top: 42px;
+  margin-left: 10px;
+}
+
+::ng-deep {
+  .p-editor-toolbar {
+    .ql-formats {
+      display: none;
+
+      &:nth-child(2) {
+        display: inherit;
+      }
+    }
+
+    .ql-underline {
+      display: none !important;
+    }
+
+  }
+
+  .ql-clipboard {
+    width: 1px;
+  }
+}
+.mg-29 {
+  margin-top:29px;
+}
+.optional {
+  color: #8f9bb3;
+}
+.assign-to-info {
+
+  position: relative;
+  top: 11px;
+  left: 5px;
+}
+.select-button {
+  background-color: #f7f9fc;
+  border-color: #e4e9f2;
+  color: #222b45;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 0.85rem;
+  border: 1px solid #e4e9f2;
+  font-weight: 600;
+  width: 240px;
+  nb-icon {
+    color: #8f9bb3;
+  }
+}
+.assign_text {
+  color: #8f9bb3;
+}
+.mt-5 {
+  margin-top:5px !important;
+}
+.border {
+  border: 1px solid #c5cee0 !important;
+  border-radius: 2px !important;
+}
+.mt-3 {
+  margin-top: 3px !important;
+}
+.mt-4 {
+  margin-top: 4px !important;
+}
+.mg-1 {
+  margin-left: -1px !important;
+}
+
+.residentWrap {
+  &.nb-spinner-container {
+    padding-right: 0.5rem;
+    background-color: var(--spinner-basic-background-color);
+  }
+  ::ng-deep {
+    nb-spinner {
+      right: 10px;
+      background: none;
+      justify-self: end;
+    }
+  }
+}
+
+.interval {
+  height: auto !important;
+  background: #fff !important;
+  border-radius: 4px;
+  width: 50px;
+  padding-right: 0;
+  margin: 0;
+  padding-left: 8px;
+}
+
+input[type=number]::-webkit-inner-spin-button {
+  opacity: 1;
+}
+
+.valign-super {
+  vertical-align: super !important;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  background-color: black;
+  width: 20px;
+  height: 36px;
+  top: 0;
+  bottom: 0;
+}
+
+::ng-deep {
+  .question-icon {
+    vertical-align: baseline;
+    width: 19px !important;
+    height: 19px !important;
+    color: #8f9bb3 !important;
+  }
+  .repeat-task-popover {
+    width: 435px !important;
+    nb-card-body {
+      .header {
+        font-weight: 700;
+        font-size: 15px !important;
+      }
+      li {
+        margin-bottom: 10px !important;
+      }
+    }
+  }
+  nb-checkbox {
+    label {
+      margin-top: 8px !important;
+    }
+  }
+
+  .input_spinner {
+    nb-spinner {
+      justify-content: end !important;
+      padding-right: 10px !important;
+    }
+  }
+  .recur-dialog-list {
+    li {
+      margin-bottom: 10px !important;
+    }
+  }
+}
+.attach-file {
+  margin-left: -10px;
+}
+
+.frequency {
+  width: 7.5rem !important;
+  max-width: 7.5rem !important;
+}
+.pr-10 {
+  padding-right: 10px !important;
+}
+.w-800 {
+  width: 800px;
+}
+.w-925 {
+  width: 925px;
+}
+.h-42 {
+  height: 42px !important;
+}
+.w-960 {
+  width: 960px;
+}

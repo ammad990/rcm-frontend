@@ -1,0 +1,105 @@
+<!-- Recurring Task -->
+<div class="px-0 col-auto pr-10" [formGroup]="form">
+  <label class="invisible">Label</label>
+  <div>
+    <nb-checkbox
+      [(checked)]="isRecurringTask"
+      (checkedChange)="toggleRecurTask($event, recurPopover)">
+      <span class="mr-1 recur-label">{{ isRecurringTask ? 'Recur every' : 'Recurring task' }}</span>
+    </nb-checkbox>
+
+    <ng-container *ngIf="isRecurringTask">
+      <input
+        nbInput
+        class="interval valign-super mx-1"
+        formControlName="recurCount"
+        min="1"
+        max="100"
+        type="number"
+        size="medium"
+        (input)="onChangeRecurCount($event)" />
+
+      <nb-select
+        formControlName="recurOption"
+        class="frequency valign-super mr-1"
+       >
+        <ng-template nbSelectLabel>
+           {{ form.get('recurOption')?.value }}
+        </ng-template>
+        <nb-option *ngFor="let recurOption of recurOptions" [value]="recurOption">
+          {{ recurOption }}
+        </nb-option>
+      </nb-select>
+    </ng-container>
+
+     <nb-icon
+      pack="eva"
+      icon="question-mark-circle-outline"
+      [nbPopover]="repeatingTask"
+      nbPopoverTrigger="hover"
+      nbPopoverPlacement="right"
+      class="question-icon">
+    </nb-icon>
+
+    <button nbButton (click)="saveRecurringTask()" *ngIf="showSaveBtn && isRecurringTask" class="save-btn ml-1" status="primary">Save</button>
+
+  </div>
+</div>
+
+<ng-template #repeatingTask>
+  <nb-card class="mb-0 p-1 repeat-task-popover">
+    <nb-card-body class="mb-0 px-3 py-2">
+      <p class="header">Recurring Tasks</p>
+      <ul class="d-flex flex-column mb-0">
+        <li>
+          A Task can be set to recur daily (everyday or weekdays), weekly, monthly or annually.
+        </li>
+        <li>
+          After you set it to recur, there will be one instance of this Task in progress in your Task Inbox.
+        </li>
+        <li>
+          After you change the Task to "Done" or "Not needed", another instance of the Task will be created, with the appropriate future Due Date. 
+          (The prior completed Tasks with earlier due dates will still be available in "Done" or "Not needed" status in your Task Inbox.)
+        </li>
+        <li>
+          The Task will recur when you mark it "Done" (or "Not needed"). To stop the recurrence uncheck the box for "Repeat".
+        </li>
+        <li>
+          <b>Note:</b> only one-time Tasks can be set to recur. Tasks that belong to a Workflow cannot be set to recur. You can however, create a Workflow Template that is scheduled to recur. This will repeat all the Tasks in the Workflow.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #recurPopover let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-header class='d-flex justify-content-between align-items-center p-3 pb-0'>
+      <h6>Recurring Task</h6>
+      <div>
+        <button nbButton status="basic" size="small" (click)="ref.close()"><nb-icon pack="eva" icon="close"></nb-icon></button>
+      </div>
+    </nb-card-header>
+    <nb-card-body class="w-700">      
+      <p>You're creating repeating Task.  </p>
+      <ul class="d-flex flex-column mb-0 recur-dialog-list">
+        <li>
+          After you set it to repeat, there will be one instance of this Task in progress in your Task Inbox.
+        </li>
+        <li>
+          When you change this Task to "Done" (or "Not needed"), another instance of the Task will be created, with the appropriate future Due Date. 
+          (The prior completed Tasks with earlier due dates will still be available in "Done" or "Not needed" status in your Task Inbox.)
+        </li>
+        <li>
+          The Task will continue repeating. To stop the repeat uncheck the "Repeat" box.
+        </li>
+      </ul>
+      <nb-checkbox (checkedChange)="saveRecurPopoverPreference($event)">
+        Don't show this to me again.
+      </nb-checkbox>
+    </nb-card-body>
+    <nb-card-footer class="d-flex justify-content-center">
+      <button nbButton (click)="ref.close(false)" status="basic" class="mr-3 whiteButton">Cancel</button>
+      <button nbButton (click)="ref.close(true)" status="primary">Proceed</button>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

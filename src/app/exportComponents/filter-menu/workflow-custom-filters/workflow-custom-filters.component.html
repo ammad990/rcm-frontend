@@ -1,0 +1,63 @@
+<div class="d-flex justify-content-between border-bottom"
+*ngIf="type=='filters'"
+>
+  <div class="d-flex">
+    <div class="checkmark">
+    </div>
+    <span class="pr-5" (click)="applyFilters('status')">Workflows in Progress</span>
+    <nb-icon
+    pack="eva"
+    icon="question-mark-circle-outline"
+    class="help-icon margin-left-10"
+    [nbPopover]="wfProgress"
+    nbPopoverTrigger="hover"
+    nbPopoverPlacement="bottom">
+  </nb-icon>
+  </div>
+</div>
+
+<div *ngIf="type=='clear'">
+  <div class="clearFilter">
+  <button nbButton class="pr-5" (click)="applyFilters('clear')">Clear all filters</button>
+    <nb-icon
+    pack="eva"
+    icon="question-mark-circle-outline"
+    class="help-icon margin-left-10"
+    [nbPopover]="wfClear"
+    nbPopoverTrigger="hover"
+    nbPopoverPlacement="bottom">
+  </nb-icon>
+  </div>
+</div>
+<ng-template #wfProgress>
+  <nb-card class="mb-0 popupWidth">
+    <nb-card-body class="p-2">
+      <div class="popupContainer">
+        <p class="heading"><b>Workflows in Progress</b></p>
+        <p></p>
+        <ul class="pl-4">
+          <li>This will select all Workflows in <span *ngIf="includeTodoText">"To do",</span> "Working" and "Stuck" status, and clear all the filters on all other columns for the currently selected workflows only.
+          </li>
+          <li>It will not effect the filters on other workflows. In other words you are currently viewing the {{workflow?.name}} workflow. You can select workflow in progress on this workflow, and it will not effect any.
+          </li>
+        </ul>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #wfClear>
+  <nb-card class="mb-0 popupWidth">
+    <nb-card-body class="p-2">
+      <div class="popupContainer">
+        <p class="heading"><b>Clear all filters</b></p>
+        <p></p>
+        <ul class="pl-4">
+          <li>This will clear the filters on the currently selected workflow only.
+          </li>
+          <li>It will not clear the filters on other workflows. In other words, you are currently viewing the {{workflow?.name}} workflow. You can clear all filters on this workflow, and it will not effect any other workflow you selected afterwords.
+          </li>
+        </ul>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

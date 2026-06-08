@@ -1,0 +1,21 @@
+.totalFilterPopover {
+  .headerText {
+    font-size: 13px;
+  }
+  .sortBtn {
+    button {
+      text-transform: unset!important;
+      font-size: 12px;
+      padding: 3px;
+      background-color: #fdfdfd!important;
+    }
+  }
+}
+
+.dateBucket {
+  font-size: 11px;
+  color: #2e3a59;
+  margin-top: -15px;
+  visibility: visible;
+  padding-right: 25px;
+}

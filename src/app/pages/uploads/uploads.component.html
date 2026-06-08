@@ -1,0 +1,33 @@
+<nb-card>
+  <nb-card-header>
+    <h1>Uploads</h1>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="uploads-instruction">
+      <p class="title"><b>Instruction</b></p>
+      <ol>
+        <li>Run the report below in your practice software (like Optima)</li>
+        <li>Save them to your computer</li>
+        <li>Click "Choose file" and upload them into AR Proactive</li>
+      </ol>
+    </div>
+    <div class="upload-form-container">
+      <div class="d-flex mb-5">
+        <label for="file" class="mr-5">Optima Therapy report </label>
+        <input type="file"
+               id="file"
+               (change)="handleFileInput($event.target['files'])">
+      </div>
+      <button
+        type="button"
+        nbButton (click)="onFileUpload()"
+        status="primary"
+        [disabled]="!fileToUpload || buttonSubmit"
+        [nbSpinner]="buttonSubmit"
+        nbSpinnerStatus="info"
+      >
+        Upload reports into AR Proactive
+      </button>
+    </div>
+  </nb-card-body>
+</nb-card>

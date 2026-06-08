@@ -1,0 +1,63 @@
+<nb-card  *ngIf="log" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center w-100 p-0">
+    <div class="log-icon d-block" style="width: 50px;">
+      <nb-icon
+        [status]="noteStatus"
+        pack="eva"
+        [icon]="icon"
+        style="font-size: 40px;"
+        nbTooltip="Task Log"
+      ></nb-icon>
+    </div>
+    <div class="log-content w-100 p-2 ">
+      <div class="content mb-2">
+        <div class="d-flex flex-row">
+          <div *ngIf="log.event === 'recur'" class="d-flex flex-row">
+            <p class="mb-0">
+              Task <a class="text-primary pointer" (click)="onTaskOpen.emit(log.task_id)" >{{log.task_name}}</a> (recurring task, created {{recur_task_date}})
+            </p>
+          </div>
+          <div *ngIf="log.event === 'create'" class="d-flex flex-row">
+            <p class="mb-0">
+              Task <a class="text-primary pointer" (click)="onTaskOpen.emit(log.task_id)" >{{log.task_name}}</a> created {{log_detail}}
+              {{log_extras}}
+            </p>
+          </div>
+          <div *ngIf="log.event === 'owner'">
+            <p class="mb-0">Task <a class="text-primary pointer" (click)="onTaskOpen.emit(log.task_id)" >{{log.task_name}}</a> assigned
+              <b class="text-small">{{parsedDetail?.from}}</b>
+              {{parsedDetail?.separate}}
+              <b class="text-small">{{parsedDetail?.to}}</b>
+            </p>
+          </div>
+          <div *ngIf="log.event === 'due date'">
+            <p class="mb-0"> Task <a class="text-primary pointer" (click)="onTaskOpen.emit(log.task_id)" >{{log.task_name}}</a> due date changed
+              <b class="text-small">{{parsedDetail?.from}}</b>
+              {{parsedDetail?.separate}}
+              <b class="text-small">{{parsedDetail?.to}}</b>
+            </p>
+          </div>
+          <div *ngIf="log.event === 'status' && parsedDetail">
+            <p class="mb-0 taskStatusText">
+              <span class="mr-2">Task <a class="text-primary pointer" (click)="onTaskOpen.emit(log.task_id)" >{{log.task_name}}</a> status changed</span>
+              <b class="mr-2 mb-0 badge " style="background: {{parsedDetail?.fromStatus}}">{{parsedDetail?.from}}</b>
+              <b class="text-small">{{parsedDetail?.separate}}</b>
+              <b class="ml-2 mb-0 badge" style="background: {{parsedDetail?.toStatus}};">{{parsedDetail?.to}}</b>
+            </p>
+          </div>
+          <div *ngIf="log.event === 'delete'">
+            <p class="mb-0">Task <a class="text-primary pointer" (click)="onTaskOpen.emit(log.task_id)" >{{log.task_name}}</a> was deleted
+              <b class="text-small">{{parsedDetail?.from}}</b>
+              {{parsedDetail?.separate}}
+              <b class="text-small">{{parsedDetail?.to}}</b>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="author d-flex align-items-end justify-content-end text-right">
+        <span class="text-muted mx-3 small timestamp task-logs" [nbTooltip]="dateCreate.time">{{dateCreate.ago | dateAgo}}</span>
+        <b *ngIf="log.created_by">{{log.created_by}}</b>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

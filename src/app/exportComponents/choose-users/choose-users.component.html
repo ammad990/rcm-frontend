@@ -1,0 +1,45 @@
+<div *ngIf="users" >
+  <button
+    nbButton
+    [nbPopover]="popoverUsers"
+    nbPopoverPlacement="bottom"
+    nbPopoverTrigger="click"
+    type="button"
+    status="primary"
+    (nbPopoverShowStateChange)="focusSearchField($event)"
+    fullWidth
+    size="small"
+    class="chooseUserBtn"
+  >
+    {{buttonTitle}} <nb-icon icon="chevron-down-outline"></nb-icon>
+  </button>
+  <ng-template #popoverUsers>
+    <nb-card class="chooseBlock mb-0 p-1">
+      <nb-card-body *ngIf="users" class="mb-0 p-1">
+        <nb-form-field class="mb-2">
+          <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+          <input
+            #textSearch
+            nbInput
+            fullWidth
+            [formControl]="inputControl"
+            class="form-control border checkboxSearch"
+            placeholder="Search by users"
+            type="text">
+        </nb-form-field>
+        <div class="mb-2 border-bottom checkboxSearch py-1">
+          <nb-checkbox
+            (checkedChange)="searchAll($event)"
+            [checked]="isAllChecked()" >Select all</nb-checkbox>
+        </div>
+        <div *ngFor="let user of showUsers">
+          <nb-checkbox
+            (checkedChange)="onCheckboxClick($event, user.id )"
+            [checked]="isChecked(user.id)"
+            [disabled]="isDisabled(user.id)"
+          >{{generateUserName(user)}}</nb-checkbox>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</div>

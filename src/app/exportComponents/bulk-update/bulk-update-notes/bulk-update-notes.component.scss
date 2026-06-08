@@ -1,0 +1,61 @@
+::ng-deep {
+  .mentionNoteDiv, .mentionSpan {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+  }
+
+  [contenteditable=true]:empty::before {
+    white-space: normal !important;
+    font-size: 13px;
+  }
+  
+  [contenteditable=true]::-webkit-resizer {
+    background: url('/assets/images/resizer-icon.svg');
+  }
+  
+  [nbInput].status-basic {
+  border-color: #3366ff !important;
+  }
+}
+.help-icon {
+  margin-left:5px;
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+  left: auto;
+  right: 0;
+  cursor: pointer;
+  color:#a1abc0;
+}
+.red-checkbox {
+  margin-top: 3px !important;
+  margin-bottom: 0;
+}
+.badge-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 7px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 12px;
+  text-align: center;
+}
+.badge-red {
+    background-color: #ff3d71;
+    color: #fff;
+    border: 1px solid #8b8b8b;
+}
+.badge-white {
+    background-color: #f7f9fc;
+    color: #222b45;
+    border: 1px solid #8b8b8b;
+}
+.read-text {
+  display: inline-block;
+  font-size: 12px;
+}
+

@@ -1,0 +1,122 @@
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between align-items-center submission-form">
+    <h1>Request {{title}}</h1>
+    <button nbButton status="control" size="small" (click)="ref.close()">
+      <nb-icon pack="eva" icon="close"></nb-icon>
+    </button>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="supportWindow" [ngClass]="{'form-request': !formSend}">
+      <ng-container *ngIf="formSend; else formSubmission">
+        <form [formGroup]="supportForm" (ngSubmit)="onSubmit()">
+          <div class="pb-4 position-relative">
+            <label class="w-100">
+              <span class="label">What's the topic of your question? *</span>
+              <input
+                fullWidth
+                type="text"
+                class="border"
+                nbInput
+                formControlName="topic"
+                [status]="!f.topic.touched ? 'basic' : f.topic.invalid ? 'danger' : 'success'"
+                placeholder="i.e. Inbox, Tasks, Dashboard, etc."
+              />
+              <div *ngIf="f.topic.touched && f.topic.invalid" class="errorField">
+                <div *ngIf="f.topic.errors.required" class="text-danger">This is a required field.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="pb-4 position-relative">
+            <label class="w-100">
+              <span class="label">Category *</span>
+              <nb-select
+                [(selected)]="categorySelected"
+                fullWidth
+                formControlName="category"
+                class="mb-2 border"
+                [status]="!f.category.touched ? 'basic' : f.category.invalid ? 'danger' : 'success'"
+              >
+                <nb-option value="Getting started">Getting started</nb-option>
+                <nb-option value="How do I ...">How do I ...</nb-option>
+                <nb-option value="Report a bug">Report a bug</nb-option>
+                <nb-option value="Suggest a feature">Suggest a feature</nb-option>
+                <nb-option value="Other">Other</nb-option>
+              </nb-select>
+              <div *ngIf="f.category.touched && f.category.invalid" class="errorField">
+                <div *ngIf="f.category.errors.required" class="text-danger">This is a required field.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="pb-4 position-relative">
+            <label class="w-100">
+              <span class="label custom-mg">Detail *</span>
+            </label>
+            <textarea
+              nbInput
+              class="w-100 border area"
+              placeholder="Please include as many details as possible. If you're reporting a bug, tell us: (1) what you were trying to do, (2) what went wrong, and (3) what you expected it to do. Attaching screenshots below is super helpful to our team."
+              formControlName="details"
+            ></textarea>
+            <div *ngIf="f.details.touched && f.details.invalid" class="errorField">
+              <div *ngIf="f.details.errors.required" class="text-danger">This is a required field.</div>
+            </div>
+          </div>
+
+          <div class="file-upload-container mt-10">
+            <input type="file" #fileInput id="fileInput" multiple hidden (change)="onFileChange($event)" />
+            <label class="file-upload-label">
+              <span class="choose-file-button" (click)="triggerFileInput()">Choose File</span>
+              <div class="file-name">{{ files.length == 0 ? selectedFileName: '' }}
+                <div class="" *ngIf="files.length > 0">
+                  <span class="attach-files" *ngFor="let file of files; let i = index">
+                    <nb-icon pack="eva" class="attach blue" icon="attach-outline"></nb-icon>
+                    <span class="filename blue">{{ file.name }}</span>
+                    <nb-icon pack="eva" class="delete" icon="close-circle-outline" (click)="removeFile($event, i)"></nb-icon>
+                  </span>
+                </div>
+              </div>
+            </label>
+            <p class="file-upload-help">
+              To attach multiple files, hold down the Control key and click on each file you want to attach.
+            </p>
+          </div>
+
+          <div class="mb-3 border">
+            <button nbButton size="large" status="primary" fullWidth type="submit" [disabled]="supportForm.invalid">
+              Send to Support
+            </button>
+          </div>
+        </form>
+      </ng-container>
+
+      <!-- FORM SUBMITTED -->
+      <ng-template #formSubmission>
+        <div class="support-submission-container">
+          <div class="support-submission-body">
+            <img src="./assets/images/support.svg" alt="Support Submitted" class="support-icon" />
+            <p class="thank-you-message">
+              Thanks! We got your Support ticket.<br />
+              Our team is on it!
+            </p>
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-container *ngTemplateOutlet="footer"></ng-container>
+    </div>
+  </nb-card-body>
+
+  <ng-template #footer>
+    <p class="d-flex justify-content-around mb-0">
+      <span>
+        <b>
+          Need additional support? Email us at:
+          <a href="mailto:workflows@arproactive.com" class="support-email">workflows&#64;arproactive.com</a>
+        </b>
+      </span>
+    </p>
+  </ng-template>
+</nb-card>

@@ -1,0 +1,14 @@
+<div class="d-flex justify-content-between">
+  <div class="text-center px-3 filter-summery">
+    {{column.title}}
+  </div>
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [choiceElements]="statusList | filterChoice: 'name'"
+    [selectedChoiceElement]="checkedStatus"
+    (onChoiceChecked)="onStatusChecked($event)"
+    (onSorting)="onSort($event.type)"
+    [pageName]="'inbox'"
+  ></ngx-column-filter>
+</div>
+

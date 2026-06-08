@@ -1,0 +1,458 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex">
+      <h2>Facilities</h2>
+        <div class="container">
+      <h5>Select which Facilities are active, and which have Adding Notes enabled.</h5>
+      <p>
+        Changing these settings will affect all Users. Meaning, if you deactivate a Facility, no User will have access
+        to it. See more by hovering over <img src="./assets/images/question-mark-circle-outline.svg"
+                                              style="width: 18px;"> icons.
+      </p>
+        </div>
+      </div>
+      <div class="settingTable mb-3" style="overflow-x: auto; top: 0; position: sticky; z-index: 1;">
+        <div class="tableHead">
+          <div class="tableRow">
+            <div class="tableCol colId">ID</div>
+            <div class="tableCol colName">Facility name</div>
+            <div class="tableCol colFacility">Active
+              <img src="./assets/images/question-mark-circle-outline.svg"
+                   style="cursor: pointer; width: 18px;" class="ml-2"
+                   [nbPopover]="facilityPopover"
+                   nbPopoverTrigger="hover"
+                   nbPopoverPlacement="bottom">
+            </div>
+            <div class="tableCol colNPI">
+              NPI
+              <img src="./assets/images/question-mark-circle-outline.svg"
+              style="cursor: pointer; width: 18px;" class="ml-2"
+                   [nbPopover]="npiPopover"
+                   nbPopoverTrigger="hover"
+                   nbPopoverPlacement="bottom"
+              />
+            </div>
+            <div class="tableCol colTax">
+              Tax ID
+              <img src="./assets/images/question-mark-circle-outline.svg"
+                    style="cursor: pointer; width: 18px;" class="ml-2"
+                    [nbPopover]="taxPopover"
+                    nbPopoverTrigger="hover"
+                    nbPopoverPlacement="bottom"
+              >
+            </div>
+            <div class="tableCol colAddress">
+              Address
+              <img src="./assets/images/question-mark-circle-outline.svg"
+                   style="cursor: pointer; width: 18px;" class="ml-2"
+                   [nbPopover]="addressPopover"
+                   nbPopoverTrigger="hover"
+                   nbPopoverPlacement="bottom"
+              />
+            </div>
+          </div>
+          <div class="tableRow" [formGroup]="filterState">
+            <div class="tableCol colId">
+              <nb-form-field>
+                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                <input
+                  #idSearch
+                  nbInput
+                  formControlName="id"
+                  class="form-control"
+                  type="number"
+                  size="tiny"
+                  type="text">
+                <button
+                  *ngIf="filterState.value.id && filterState.value.id !== ''"
+                  nbSuffix nbButton ghost class="p-0"
+                  (click)="toggleIdField()">
+                  <nb-icon icon="close" pack="eva"></nb-icon>
+                </button>
+              </nb-form-field>
+            </div>
+            <div class="tableCol colName">
+              <nb-form-field>
+                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                <input
+                  #textSearch
+                  nbInput
+                  formControlName="name"
+                  class="form-control"
+                  style="max-width: 335px !important; width: 335px;"
+                  size="tiny"
+                  placeholder="Search by name" type="text"
+                >
+                <button
+                  *ngIf="filterState.value.name && filterState.value.name !== ''"
+                  nbSuffix nbButton ghost class="p-0"
+                  (click)="toggleShowPassword()">
+                  <nb-icon icon="close" pack="eva"></nb-icon>
+                </button>
+              </nb-form-field>
+            </div>
+            <div class="tableCol colFacility">
+              <nb-select
+                formControlName="enabled"
+                placeholder="Select Filter"
+                size="small"
+                style="max-width: 220px !important; width: 220px"
+              >
+                <nb-option [value]="'All'">Show All</nb-option>
+                <nb-option [value]="1">Enabled</nb-option>
+                <nb-option [value]="0">Disabled</nb-option>
+              </nb-select>
+            </div>
+            <div class="tableCol colNPI">
+              <nb-form-field>
+                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                <input
+                  #npiSearch
+                  nbInput
+                  formControlName="npi"
+                  class="form-control"
+                  size="tiny"
+                  placeholder="Search by NPI" type="text">
+                <button
+                  *ngIf="filterState.value.npi && filterState.value.npi !== null"
+                  nbSuffix nbButton ghost class="p-0"
+                  (click)="toggleNpiField()">
+                  <nb-icon icon="close" pack="eva"></nb-icon>
+                </button>
+              </nb-form-field>
+            </div>
+            <div class="tableCol colTax">
+              <nb-form-field>
+                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                <input
+                  #taxIdSearch
+                  nbInput
+                  formControlName="tax_id"
+                  class="form-control"
+                  size="tiny"
+                  placeholder="Search by Tax ID" type="text">
+                <button
+                  *ngIf="filterState.get('tax_id')?.value"
+                  nbSuffix nbButton ghost class="p-0"
+                  (click)="toggleTaxIdField()">
+                  <nb-icon icon="close" pack="eva"></nb-icon>
+                </button>
+              </nb-form-field>
+            </div>
+            <div class="tableCol colAddress">
+              <nb-form-field>
+                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                <input
+                  #addressSearch
+                  nbInput
+                  formControlName="address"
+                  class="form-control"
+                  size="tiny"
+                  style="max-width: 335px !important; width: 335px"
+                  placeholder="Search by address" type="text">
+                <button
+                  *ngIf="filterState.value.address && filterState.value.address !== ''"
+                  nbSuffix nbButton ghost class="p-0"
+                  (click)="toggleAddressField()">
+                  <nb-icon icon="close" pack="eva"></nb-icon>
+                </button>
+              </nb-form-field>
+            </div>
+          </div>
+        </div>
+        <div class="tableBody" *ngIf="facilityShowList && commonService.mainAdmin">
+          <div class="tableRow" *ngFor="let facility of facilityShowList">
+            <div class="tableCol colId">{{facility.code}}</div>
+            <div class="tableCol colName colAlignLeft">{{facility.name}}</div>
+            <div class="tableCol colFacility text-center">
+              <nb-toggle
+                [checked]="!!facility.enabled"
+                (checkedChange)="onToggleChange($event, facility, 'enabled')"></nb-toggle>
+            </div>
+            <div class="tableCol colNPI">
+              <div class="input-container">
+               <span *ngIf="!isFieldEditing(facility.id, 'npi')" class="form-control" style="width: 185px; border: none;">{{facility?.npi || ''}}</span>
+               <form *ngIf="isFieldEditing(facility.id, 'npi')" [formGroup]="editingForms[facility.id]" style="max-width: 185px !important;">
+                 <input
+                   nbInput
+                   style="width: 185px; max-width: 185px !important;"
+                   formControlName="npi"
+                   class="form-control"
+                   size="tiny"
+                   type="number"
+                   placeholder="Enter NPI"
+                   [value]="facility?.npi || ''"
+                   (keydown.enter)="onSaveClick(facility, 'npi', 'NPI', $event.target.value, 'onKeyPress')"
+                   (change)="onInputChange($event, facility, 'npi')"
+                   [disabled]="!isFieldEditing(facility.id, 'npi')"
+                 >
+              </form>
+                <img
+                  *ngIf="!isFieldEditing(facility.id, 'npi')"
+                  src="./assets/images/copy-icon-transparent.svg"
+                  class="hover-icon"
+                  alt="Copy"
+                  nbTooltip="Copy to clipboard"
+                  nbTooltipPlacement="top"
+                  (click)="onCopyClick(facility?.npi || '', 'NPI')"
+                >
+                <img
+                  *ngIf="!isFieldEditing(facility.id, 'npi')"
+                  src="./assets/images/pencil-grey.svg"
+                  class="hover-icon"
+                  alt="Edit"
+                  nbTooltip="Edit"
+                  nbTooltipPlacement="top"
+                  (click)="onEditClick(facility, 'npi')"
+                >
+                <img
+                  *ngIf="isFieldEditing(facility.id, 'npi')"
+                  src="./assets/images/green-tick.svg"
+                  class="editing-icons"
+                  alt="Save"
+                  nbTooltip="Save changes"
+                  nbTooltipPlacement="top"
+                  (click)="onSaveClick(facility, 'npi', 'NPI', null, null)"
+                >
+                <img
+                  *ngIf="isFieldEditing(facility.id, 'npi')"
+                  src="./assets/images/red-cross.svg"
+                  class="editing-icons"
+                  alt="Cancel"
+                  nbTooltip="Discard changes"
+                  nbTooltipPlacement="top"
+                  (click)="onCancelClick(facility, 'npi')"
+                >
+              </div>
+            </div>
+            <div class="tableCol colTax">
+              <div class="input-container">
+                <span *ngIf="!isFieldEditing(facility.id, 'tax_id')" class="form-control" style="width: 185px; border: none;">{{facility?.tax_id || ''}}</span>
+
+                <form *ngIf="isFieldEditing(facility.id, 'tax_id')" [formGroup]="editingForms[facility.id]" style="max-width: 185px !important;">
+                  <input
+                    nbInput
+                    style="width: 185px !important; max-width: 185px !important;"
+                    formControlName="tax_id"
+                    class="form-control"
+                    size="tiny"
+                    type="number"
+                    placeholder="Enter Tax ID"
+                    (keydown.enter)="onSaveClick(facility, 'tax_id', 'Tax ID', $event.target.value, 'onKeyPress')"
+                    (change)="onInputChange($event, facility, 'tax_id')"
+                  >
+                </form>
+                <img
+                  *ngIf="!isFieldEditing(facility.id, 'tax_id')"
+                  src="./assets/images/copy-icon-transparent.svg"
+                  class="hover-icon"
+                  alt="Edit"
+                  nbTooltip="Copy to clipboard"
+                  nbTooltipPlacement="top"
+                  (click)="onCopyClick(facility?.tax_id || '', 'Tax ID')"
+                >
+
+                <img
+                  *ngIf="!isFieldEditing(facility.id, 'tax_id')"
+                  src="./assets/images/pencil-grey.svg"
+                  class="hover-icon"
+                  alt="Edit"
+                  nbTooltip="Edit"
+                  nbTooltipPlacement="top"
+                  (click)="onEditClick(facility, 'tax_id')"
+                >
+                <img
+                  *ngIf="isFieldEditing(facility.id, 'tax_id')"
+                  src="./assets/images/green-tick.svg"
+                  class="editing-icons"
+                  alt="Save"
+                  nbTooltip="Save changes"
+                  nbTooltipPlacement="top"
+                  (click)="onSaveClick(facility, 'tax_id', 'Tax ID', null, null)"
+                >
+                <img
+                  *ngIf="isFieldEditing(facility.id, 'tax_id')"
+                  src="./assets/images/red-cross.svg"
+                  class="editing-icons"
+                  alt="Delete"
+                  nbTooltip="Discard changes"
+                  nbTooltipPlacement="top"
+                  (click)="onCancelClick(facility, 'tax_id')"
+                >
+              </div>
+
+            </div>
+           <div class="tableCol colAddress">
+             <div class="input-container">
+               <span *ngIf="!isFieldEditing(facility.id, 'address')" class="form-control" style=" border: none;">
+                 {{ facility?.address?.length > 35 ? (facility.address | slice:0:38) + '...' : facility?.address || '' }}
+               </span>
+              <form *ngIf="isFieldEditing(facility.id, 'address')" [formGroup]="editingForms[facility.id]" style="width: 380px;">
+                 <input
+                   nbInput
+                   formControlName="address"
+                   class="form-control"
+                   size="tiny"
+                   type="text"
+                   placeholder="Enter Address"
+                   style="width: 350px !important; max-width: 350px !important;"
+                   [value]="facility?.address || ''"
+                   (keydown.enter)="onSaveClick(facility, 'address', 'Address', $event.target.value, 'onKeyPress')"
+                   (change)="onInputChange($event, facility, 'address')"
+                   [disabled]="!isFieldEditing(facility.id, 'address')"
+                 >
+               </form>
+               <img *ngIf="!isFieldEditing(facility.id, 'address')"
+                    src="./assets/images/copy-icon-transparent.svg"
+                    class="hover-icon"
+                    alt="Edit"
+                    nbTooltip="Copy to clipboard"
+                    nbTooltipPlacement="top"
+                    (click)="onCopyClick(facility?.address || '', 'Address')"
+               >
+               <img
+                 *ngIf="!isFieldEditing(facility.id, 'address')"
+                 src="./assets/images/pencil-grey.svg"
+                 class="hover-icon"
+                 alt="Delete"
+                 nbTooltip="Edit"
+                 nbTooltipPlacement="top"
+                 (click)="onEditClick(facility, 'address')"
+               >
+               <img
+                 *ngIf="isFieldEditing(facility.id, 'address')"
+                 src="./assets/images/green-tick.svg"
+                 class="editing-icons"
+                 alt="Save"
+                 nbTooltip="Save changes"
+                 nbTooltipPlacement="top"
+                 (click)="onSaveClick(facility, 'address', 'Address', null, null)"
+               >
+               <img
+                 *ngIf="isFieldEditing(facility.id, 'address')"
+                 src="./assets/images/red-cross.svg"
+                 class="editing-icons"
+                 alt="Delete"
+                 nbTooltip="Discard changes"
+                 nbTooltipPlacement="top"
+                 (click)="onCancelClick(facility, 'address')"
+               >
+             </div>
+           </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 pb-3">
+      <div class="d-flex justify-content-center">
+        <button
+          nbButton
+          size="giant"
+          status="primary"
+          [nbSpinner]="buttonSubmit"
+          nbSpinnerStatus="info"
+          [disabled]="buttonSubmit || (editingFacility && editingFacility.length === 0)"
+          (click)="onCommentsSave()"
+        > Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #facilityPopover>
+  <nb-card class="mb-0 p-2" style="width: 400px; font-size: 13px;">
+    <nb-card-body class="p-0 mb-0">
+      <p class="mb-2"><b>Active Facilities</b></p>
+      <ul>
+        <li> Select which Facilities are active inside AR Proactive.</li>
+        <li> An <b>active facility</b> is
+          <ul style="list-style-type:circle;">
+            <li>accessible by Users</li>
+            <li>has data imported from your practice software to update the AR Aging and trigger Workflows</li>
+            <li>is billable</li>
+          </ul>
+        </li>
+        <li>
+          A <b>deactivated facility</b> is
+          <ul style="list-style-type:circle;">
+            <li><b>not</b> available to Users</li>
+            <li>does <b>not</b> have data imported from your practice software to update the AR Aging and trigger
+              Workflows.
+              (If there are existing Tasks and Workflows in the Facility and you deactivate it, those Workflows/Tasks
+              will be unaffected.
+              They will continue to exist, and their Due Dates will not be paused.)
+            </li>
+            <li>is <b>not</b> billed to you.</li>
+            <li>You can re-activate a Facility any time.</li>
+          </ul>
+        </li>
+        <li *ngIf="commonService.mainAdmin">
+          By default, new Facilities you add in your practice software appear here in AR Proactive, but are disabled.
+          Your Main Admin
+          ({{ commonService.getUserName(commonService.mainAdmin.first_name, commonService.mainAdmin.last_name)}},
+          <a href="mailto:{{commonService.mainAdmin.email}}">{{ commonService.mainAdmin.email}}</a>)
+          will notified that a new Facility has been added. They will need to come here and activate the new Facility.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #comentPopover>
+  <nb-card class="mb-0 p-2" style="width: 400px; font-size: 13px;">
+    <nb-card-body class="p-0 mb-0">
+      <p class="mb-2"><b>Adding Notes enabled</b></p>
+      <ul>
+        <li> Select the Facilities where User have the ability to Notes in AR Proactive.</li>
+        <li> An <b>enabled Facility will be allowed to enter Notes</b> (Task Notes, Balance Notes, and Patient Notes)
+          in AR Proactive.
+        </li>
+        <li>
+          By default this is enabled for a Facility. You could turn it off, if you want to force Users to write
+          Notes in your practice software (and not in AR Proactive), for example.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #npiPopover>
+  <nb-card class="mb-0 p-2" style="width: 400px; font-size: 13px;">
+    <nb-card-body class="p-0 mb-0">
+      <p class="mb-2"><b>NPI of the facility</b></p>
+      <p>Enter the NPI (national provider identifier) number for each facility.</p>
+      <p>
+        This information will be displayed next to the facility name in AR Proactive.  Users will be able to copy it to their clipboard, or read it from the screen.  This info is helpful when speaking to an insurance company on the phone.  Or when entering information into a payer portal.
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #taxPopover>
+  <nb-card class="mb-0 p-2" style="width: 400px; font-size: 13px;">
+    <nb-card-body class="p-0 mb-0">
+      <p class="mb-2"><b>Tax ID (TIN) of the facility</b></p>
+      <p>
+        Enter the Tax ID (TIN) number for each facility.
+      </p>
+     <p>
+       This information will be displayed next to the facility name in AR Proactive.  Users will be able to copy it to their clipboard, or read it from the screen.  This info is helpful when speaking to an insurance company on the phone.  Or when entering information into a payer portal.
+     </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #addressPopover>
+  <nb-card class="mb-0 p-2" style="width: 400px; font-size: 13px;">
+    <nb-card-body class="p-0 mb-0">
+      <p class="mb-2"><b>Address of the facility</b></p>
+      <p>Enter the address for each facility.</p>
+      <p>
+        This information will be displayed next to the facility name in AR Proactive.  Users will be able to read it from the screen.  This info is helpful when speaking to an insurance company on the phone.  Or when entering information into a payer portal.
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

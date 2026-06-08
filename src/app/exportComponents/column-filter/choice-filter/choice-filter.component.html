@@ -1,0 +1,81 @@
+<div *ngIf="choiceElements?.length > 0">
+  <nb-card class="checklist mb-0">
+    <nb-card-header>
+      <nb-form-field>
+        <nb-icon nbSuffix icon="search-outline" pack="eva"></nb-icon>
+        <input type="search" [formControl]="searchControl" #searchInputChoice placeholder="Search" nbInput>
+      </nb-form-field>
+    </nb-card-header>
+
+    <!--    Order-able List-->
+
+    <div *ngIf="filteredChoiceElements?.length > 0 && canReorder"
+         cdkDropList
+         [cdkDropListData]="filteredChoiceElements"
+         (cdkDropListDropped)="dropListItem($event)"
+         class="draggable-list">
+      <div class="d-flex justify-content-between">
+        <nb-checkbox (checkedChange)="ckBoxSelectAll($event)" [(checked)]="selectAll" class="ml-3 mt-2" status="basic">Select All</nb-checkbox>
+      </div>
+      <div *ngFor="let item of filteredChoiceElements" cdkDrag class="draggable-item">
+        <div class="d-flex justify-content-between">
+          <nb-checkbox status="basic"
+                       (checkedChange)="onCheckedChange($event, item.id)"
+                       [checked]="item.isChecked"
+          >{{item.toShow}}
+          </nb-checkbox>
+          <nb-icon class="move wt-drag-handle text-gray cdk-drag-handle drag-row"
+                   status="basic"
+                   pack="eva"
+                   icon="move-outline"
+                   nbTooltip="Drag and drop a Payer Type to change the sort order of your AR Aging."
+          ></nb-icon>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!virtualScrolling">
+      <div class="mb-3">
+        <nb-list *ngIf="filteredChoiceElements?.length > 0 && !canReorder" class="mb-0">
+          <nb-list-item>
+            <nb-checkbox (checkedChange)="ckBoxSelectAll($event)" [(checked)]="selectAll" status="basic">Select All</nb-checkbox>
+          </nb-list-item>
+          <nb-list-item *ngFor="let item of sliceFilteredChoiceElements">
+            <nb-checkbox status="basic"
+                         (checkedChange)="onCheckedChange($event, item.id)"
+                         [checked]="item.isChecked"
+            >{{item.toShow}} <span class="associated-text" *ngIf="item.associated">{{commonFunctions.getAttachedTo(item.associated)}}</span>
+            </nb-checkbox>
+          </nb-list-item>
+        </nb-list>
+      </div>
+    </div>
+    <div *ngIf="virtualScrolling">
+      <div  *ngIf="filteredChoiceElements?.length > 0 && !canReorder">
+        <cdk-virtual-scroll-viewport itemSize="20"
+        class="scroll-viewport">
+            <div class="select-all-wrapper">
+          <nb-checkbox
+            (checkedChange)="ckBoxSelectAll($event)"
+            [(checked)]="selectAll"
+            status="basic">
+            Select All
+          </nb-checkbox>
+        </div>
+          <div *cdkVirtualFor="let item of filteredChoiceElements; trackBy: trackById" class="virtual-list-item">
+            <nb-checkbox status="basic"
+                         (checkedChange)="onCheckedChange($event, item.id)"
+                         [checked]="item.isChecked">
+              {{ item.toShow }}
+              <span class="associated-text" *ngIf="item.associated">
+                {{ commonFunctions.getAttachedTo(item.associated) }}
+              </span>
+            </nb-checkbox>
+          </div>
+        </cdk-virtual-scroll-viewport>
+      </div>
+    </div>
+    <div *ngIf="filteredChoiceElements?.length == 0" class="text-center empty-list">
+      No Item Match your search
+    </div>
+  </nb-card>
+</div>

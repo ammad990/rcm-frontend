@@ -1,0 +1,28 @@
+<div class="d-flex align-items-center ml-2" *ngIf="!replaceId">
+  <button
+    type="button"
+    nbTooltip="{{ tooltip == '' ? 'Attach a file to this ' + currentType : tooltip }}"
+    nbButton
+    [disabled]="disabled"
+    (click)="uploadFile.click()"
+    status="primary"
+    class="mr-0 pl-2">
+    <nb-icon icon="plus-outline" class="icon-height-1 mr-0"></nb-icon> FILE
+  </button>
+  <input
+    #uploadFile
+    type="file"
+    class="attachFileInput"
+    style="display:none"
+    (change)="handle($event)">
+</div>
+<span *ngIf="replaceId" class="text-muted mx-2 small pointer text-decoration-underline" nbTooltip="Replace file"
+(click)="replaceFile.click()">
+  Replace
+  <input
+    #replaceFile
+    type="file"
+    class="d-none"
+    [ngClass]="'attachFileInput' + replaceId" style="display:none"
+    (change)="handle($event)">
+</span>

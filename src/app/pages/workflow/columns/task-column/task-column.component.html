@@ -1,0 +1,19 @@
+<div class="px-1 text-primary font-weight-normal column-workflow-count d-flex">
+  <span class="mr-1">{{ title }}</span>
+  <nb-icon icon="question-mark-circle-outline" class="help-icon" [nbPopover]="templateRefTask" nbPopoverPlacement="bottom" nbPopoverTrigger="hover" nbPopoverAdjustment="clockwise"></nb-icon>
+</div>
+
+<ng-template class="hide position-absolute popoverBlock" #templateRefTask>
+  <nb-card class="mb-0">
+    <div class="p-3 popoverBodyBlock">
+      <p class="mb-1 popover-task-title"><b>{{ currentTask?.name }}</b></p>
+      <p class="mb-2">Task <b>{{ index }}</b> of <b>{{ totalTasks?.length }}</b> in the
+        <b>{{ currentTask?.workflowName }}</b> workflow</p>
+      <div *ngIf="currentTask?.description && currentTask?.description !== ''">
+        <hr>
+        <p class="mb-2"><strong>How to do this task:</strong></p>
+        <div class="pl-3 width-500 wrap" [innerHTML]="currentTask?.description"></div>
+      </div>
+    </div>
+  </nb-card>
+</ng-template>

@@ -1,0 +1,102 @@
+<div>
+  <p class="heading">Give some descriptive detail to the Workflow each time it triggers.</p>
+  <div class="description">
+    <ul>
+      <li>
+        The Workflow Detail <b>gives context about the triggered Workflow.</b> For example, include the “Admit Date” or some other data field from the Action Summary report. This information will be visible to your users when they look at the Tasks in this Workflow.
+      </li>
+      <li>
+        The Workflow Detail <b>can also be used to prevent re-triggering a workflow.</b>  For example, if you only want to trigger a Workflow once for each unique “Start of Care” date, then include the  “Start of Care” date in the Detail.
+      </li>
+    </ul>
+  </div>
+  <hr>
+  <div class="options-area">
+    <form [formGroup]="dynamicForm">
+      <div formArrayName="fields">
+        <label class="field-label"><b>Description of the field</b>
+          <nb-icon
+            pack="eva"
+            icon="question-mark-circle-outline"
+            class="help-icon margin-left-10"
+            [nbPopover]="popupText"
+            nbPopoverTrigger="hover"
+            nbPopoverPlacement="bottom">
+          </nb-icon>
+        </label>
+        <label class="detail-label"><b>Field to display in the Workflow Detail</b>
+          <nb-icon
+            pack="eva"
+            icon="question-mark-circle-outline"
+            class="help-icon margin-left-10"
+            [nbPopover]="popupText"
+            nbPopoverTrigger="hover"
+            nbPopoverPlacement="bottom">
+          </nb-icon>
+        </label>
+        <div *ngFor="let field of fields.controls; let i = index" [formGroupName]="i">
+          <nb-select class="select-options" formControlName="selectField" (selectedChange)="onSelectChange($event, i)">
+            <nb-option *ngFor="let option of getFilteredOptions(i)" [value]="option.id">
+              {{ option.title }}
+            </nb-option>
+          </nb-select>
+          <input
+            *ngIf="field.get('inputType')?.value === 'text'"
+            nbInput (blur)="validateFields()" class="select-options" formControlName="inputField" placeholder="Enter Details"
+            [ngClass]="{'input-error': field.get('inputField')?.invalid}"
+          />
+          <input
+            *ngIf="field.get('inputType')?.value === 'number'"
+            type="number"
+            nbInput (blur)="validateFields()" class="select-options" formControlName="inputField" placeholder="Enter Value"
+            [ngClass]="{'input-error': field.get('inputField')?.invalid}"
+          />
+          <input
+            *ngIf="field.get('inputType')?.value === 'date'"
+            placeholder="Enter Date"
+            [nbDatepicker]="dueDatePicker"
+            formControlName="inputField"
+            autocomplete="off"
+            nbInput (blur)="validateFields()" class="select-options"
+            [ngClass]="{'input-error': field.get('inputField')?.invalid}"
+          />
+          <nb-datepicker #dueDatePicker
+          [format]="config.dateFormat"
+          ></nb-datepicker>
+
+          <nb-icon
+            icon="trash-2-outline"
+            class="trash-icon"
+            ngxTooltip="Remove this condition"
+            (click)="removeField(i)"
+          >
+          </nb-icon>
+        </div>
+      </div>
+      <button *ngIf="fields.length < options.length" nbButton status="primary" class="saveButton mt-10" (click)="addField()">
+        <nb-icon pack="eva" icon="plus"></nb-icon>ADD A REPORT Field
+      </button>
+    </form>
+  </div>
+  <br>
+  <div class="preview-area">
+    <p><b>Preview</b> of how the Workflow Detail will appear to end users</p>
+    <div *ngFor="let item of formValues">
+      <p>
+        <span><b>{{ item.fieldTitle }}:</b></span>
+        <span class="margin-10" *ngIf="item.inputType === 'text' || item.inputType === 'number'"><b>{{ item.inputField }}</b></span>
+        <span class="margin-10" *ngIf="item.inputType === 'date'"><b>{{ getDateValue(item.inputField) }}</b></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<ng-template #popupText>
+  <div class="details-help">
+    <p>What's the name or description of this field?</p>
+    <ul>
+      <li>Type something that will be easy to understand for your users, like "Admit Date", or "Discipline"</li>
+      <li>This is optional.</li>
+    </ul>
+  </div>
+</ng-template>

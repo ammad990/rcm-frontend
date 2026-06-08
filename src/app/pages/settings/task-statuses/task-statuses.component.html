@@ -1,0 +1,40 @@
+<div class="py-4 pl-2">
+  <h2 class="mb-2">Task statuses</h2>
+  <p class="mb-5">Tasks have a status to tell everyone what's happening with the Task. You can add statuses and set their setting below.</p>
+
+  <div [dragula]='"taskStatuses"' [(dragulaModel)]="taskStatuses">
+    <div *ngFor="let status of taskStatuses; let i = index; trackBy: trackByStatusCode" class="task-status d-flex align-items-center justify-content-between mb-3 p-2 border rounded">
+      <img src="./assets/images/task_status_drag.svg" data-handle class="task-drag" nbTooltip="Re-order statuses
+
+      Drag and drop to change the order in which Users will see statuses. Below is what teammates will see when they go to change a Task's status.">
+      <div class="ml-3" [ngClass]="status.name.toUpperCase() !== 'TO DO' ? 'flex-grow-1' : ''">
+        <div class="task-tag badge text-white px-3 py-2 fw-bold" [ngStyle]="{ backgroundColor: status.color }">
+          {{ status.name.toUpperCase() }}
+        </div>
+      </div>
+
+      <div *ngIf="status.name.toUpperCase() === 'TO DO'" class="flex-grow-1 ml-4 d-flex align-items-center">
+        <nb-toggle
+               [id]="'toggle-' + status.id"
+               [checked]="status.enabled === 1"
+               (checkedChange)="status.enabled = $event ? 1 : 0"></nb-toggle>
+        <label [for]="'toggle-' + status.id" class="form-check-label small toggle-text">Enable/Disable this status</label>
+        <nb-icon icon="question-mark-circle-outline" class="ml-3 toggle-icon" [nbPopover]="enableDisable" nbPopoverTrigger="hint"></nb-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="statuses-submit mt-4">
+    <button nbButton size="giant" status="primary" [disabled]="!isModified()" (click)="saveStatuses()">SAVE</button>
+  </div>
+</div>
+<ng-template #enableDisable>
+  <div class="hint-popup p-3">
+    <h6 class="mb-3">Enable/disable this Status</h6>
+    <ul class="mb-3">
+      <li class="mb-3"><span><span class="font-weight-bold">Enabled:</span> The <span class="font-weight-bold">"To do"</span> status will be visible and selectable by all users.<br />Any new tasks will automatically start in the <span class="font-weight-bold">"To do"</span> status.</span></li>
+      <li class="mb-3"><span><span class="font-weight-bold">Disabled:</span> The <span class="font-weight-bold">"To do"</span> status will be hidden from users and cannot be selected anywhere. New tasks will start in the <span class="font-weight-bold">"Working"</span> status instead.</span></li>
+      <span class="mb-2"><span class="font-weight-bold">Note:</span> Existing tasks already marked as <span class="font-weight-bold">"To do"</span> will remain unchanged.</span>
+    </ul>
+  </div>
+</ng-template>

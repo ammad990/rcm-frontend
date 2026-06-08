@@ -1,0 +1,9 @@
+<p 
+  class="mb-0 facilityColWidth"
+  (click)="selectedFacility.emit(rowData)"
+  #facilityText
+  [nbTooltip]="rowData?.facility.name"
+  [nbTooltipTrigger]="tooltipTrigger"
+>
+  {{ rowData.facility.name }}
+</p>

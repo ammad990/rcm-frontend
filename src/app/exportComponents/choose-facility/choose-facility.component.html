@@ -1,0 +1,95 @@
+<div *ngIf="facilities" >
+  <button
+    *ngIf="view === 'button'; else inputView"
+    nbButton
+    [nbPopover]="popoverFacilities"
+    (nbPopoverShowStateChange)="popoverChange($event)"
+    [nbPopoverPlacement]="popoverPlacement"
+    nbPopoverTrigger="click"
+    type="button"
+    status="primary"
+    class="chooseFacilityBtn"
+
+  >
+    {{ truncatedTitle }} <nb-icon icon="chevron-down-outline"></nb-icon>
+  </button>
+  <ng-template #inputView>
+    <button
+      nbButton
+      [nbPopover]="popoverFacilities"
+      (nbPopoverShowStateChange)="popoverChange($event)"
+      [nbPopoverPlacement]="popoverPlacement"
+      nbPopoverTrigger="click"
+      type="button"
+      status="basic"
+      size="small"
+      class="w-100"
+      style="display: inline-block; width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+      [ngStyle]="{
+      'color': textMuted && (buttonTitle === btnTitle.title) ? '#848484' : 'inherit',
+      'text-transform':  textMuted && (buttonTitle === btnTitle.title) ? 'lowercase' : 'inherit'}"
+    >
+      {{truncatedTitle}} <nb-icon icon="chevron-down-outline"></nb-icon>
+    </button>
+  </ng-template>
+  <ng-template #popoverFacilities>
+    <nb-card class="chooseBlock mb-0 p-1" style="max-height: 500px;" [nbSpinner]="loading" nbSpinnerStatus="primary">
+      <nb-card-body *ngIf="facilities" class="mb-0 p-1">
+        <nb-form-field class="mb-2">
+          <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+          <input
+            #textSearch
+            nbInput
+            fullWidth
+            [formControl]="inputControl"
+            class="form-control border checkboxSearch"
+            [placeholder]="'Search by ' + placeholder"
+            type="text">
+        </nb-form-field>
+        <div class="mb-2 border-bottom checkboxSearch py-1">
+          <nb-checkbox
+            class="chooseFacilityBtn"
+            [disabled]="disableAllFacilities"
+            (checkedChange)="searchAll($event)"
+            [checked]="isAllChecked()">Select all</nb-checkbox>
+        </div>
+        <div *ngIf="draggable; else noDraggable" style="max-height: 250px;">
+          <div
+            cdkDropList
+            [cdkDropListData]="showFacilities"
+            (cdkDropListDropped)="drop($event)"
+          >
+            <div *ngFor="let fac of showFacilities" cdkDrag class=" wt-sdkDrag" style="background: #ffffff;">
+              <div cdkDragHandle class="drag-row move d-flex justify-content-between align-items-center">
+                <nb-checkbox
+                  class="chooseFacilityBtn w-100"
+                  (checkedChange)="onCheckboxClick($event, fac.id )"
+                  [checked]="isChecked(fac.id)"
+                  [disabled]="isDisabled(fac.id)"
+                >
+                  <!--            {{fac.name}} {{fac.code? '('+ fac.code + ')' : ''}}-->
+                  <p [innerHTML]="fac.toShow" class="mb-0 checkboxLabel move"></p>
+                </nb-checkbox>
+                <nb-icon  class="move wt-drag-handle text-gray cdk-drag-handle drag-row" pack="eva" icon="menu" nbTooltip="Drag and drop a Payer Type to change the sort order of your AR Aging." ></nb-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ng-template #noDraggable>
+          <div *ngFor="let fac of showFacilities" style="max-height: 200px;">
+            <nb-checkbox
+              class="chooseFacilityBtn"
+              (checkedChange)="onCheckboxClick($event, fac.id )"
+              [checked]="isChecked(fac.id)"
+              [disabled]="isDisabled(fac.id)"
+            >
+              <!--            {{fac.name}} {{fac.code? '('+ fac.code + ')' : ''}}-->
+              <p [innerHTML]="fac.toShow" class="mb-0 checkboxLabel"></p>
+            </nb-checkbox>
+          </div>
+        </ng-template>
+
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</div>

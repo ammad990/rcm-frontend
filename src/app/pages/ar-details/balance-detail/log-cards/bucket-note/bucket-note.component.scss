@@ -1,0 +1,38 @@
+
+.dot-before {
+  position: relative;
+  padding: 0 10px;
+
+  &::before {
+    content: '•';
+    position: absolute;
+    font-size: 1.5rem;
+    left: -3px;
+    top: -1.5px;
+  }
+}
+
+.highlightedNote {
+  border: 2px solid #ffc94d !important;
+  background: var(--transparent-warning-8, rgba(255, 170, 0, 0.08)) !important;
+}
+
+.noteMessage {
+  a {
+    color: #3366ff;
+  }
+}
+::ng-deep {
+  .noteMessage {
+    p {
+      white-space: pre-wrap;
+    }
+  }
+  .noteContainer {
+    overflow-wrap: break-word;
+    img {
+      cursor: pointer;
+      max-width: 400px;
+    }
+  }
+}

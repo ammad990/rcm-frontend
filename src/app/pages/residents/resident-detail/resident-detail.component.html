@@ -1,0 +1,210 @@
+<nb-card class="single-resident-page mb-0">
+  <nb-card-header class="border-0 sticky-header pb-2">
+    <div class="mh-90 resident-table" [nbSpinner]="!residentInfo" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+      <div *ngIf="residentInfo">
+        <div class="d-flex justify-content-start mr-5 align-items-center">
+          <h1 class="mb-0">
+            <img src="assets/images/residentLogo.png" alt="" class="mr-2">
+            {{commonService.getUserName(residentInfo.first_name, residentInfo.last_name)}}
+          </h1>
+          <p class="ml-4 mr-4 mb-0">
+            <b>ID: </b> {{residentInfo.resident_id}}
+          </p>
+          <p class="mb-0 mr-4">{{residentInfo.birth_date}}</p>
+          <button nbButton status="primary" class="mr-2 pl-2" (click)="openCreateTaskDialog(null)" nbTooltip="Create a task for this resident">
+            <nb-icon icon="plus-outline" class="icon-height-1 mr-0"></nb-icon> Task
+          </button>
+          <ngx-workflow-trigger (onWorkflowCreate)="onWorkflowCreate($event)" [residentId]="residentInfo.id" [resident]="residentInfo"></ngx-workflow-trigger>
+        </div>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="residentActiveTabset">
+      <!-- Patient Detail -->
+      <div class="mh-90 patient-detail-section ar-table mb-4" [nbSpinner]="!residentInfo" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+        <div class="px-3 row" *ngIf="residentInfo">
+          <div class="d-flex mb-1 col-6">
+            <p class="mr-2 mb-1 font-weight-bold w-160">Total AR: </p>
+            <p class="mb-1" *ngIf="residentInfo.total_ar">
+              {{residentInfo.total_ar | currency: 'USD' :'symbol':'1.2-2'}}
+            </p>
+          </div>
+          <div class="d-flex mb-2 col-6">
+            <p class="mr-2 mb-1 info-header">DC: </p>
+            <p class="mb-1" *ngIf="residentInfo.discharged_date">{{residentInfo.discharged_date}} </p>
+          </div>
+          <div class="d-flex mb-1 col-6">
+            <p class="mr-2 mb-1 font-weight-bold w-160">Facility: </p>
+            <p class="mb-1" *ngIf="residentInfo.facility">
+              {{residentInfo.facility.name}} ({{residentInfo.facility.code}})
+            </p>
+          </div>
+          <div class="d-flex mb-2 col-6">
+            <p class="mr-2 mb-1 info-header">Contact person: </p>
+            <p class="mb-1" *ngIf="residentInfo.contact">
+              {{commonService.getUserName(residentInfo.contact.first_name, residentInfo.contact.last_name)}} ({{residentInfo.contact.number}})
+            </p>
+          </div>
+          <ngx-resident-medicaid-info [medicaidId]="residentInfo.medicaid_id" [medicareBeneficiaryId]="residentInfo.medicare_beneficiary_id" [residentDetails]=true *ngIf="residentInfo.medicaid_id || residentInfo.medicare_beneficiary_id" class="w-50"></ngx-resident-medicaid-info>
+          <div class="d-flex mb-2 col-6">
+            <p class="mr-2 mb-1 info-header mw-150">Patient Summary: </p>
+            <div class="w-100">
+              <ngx-resident-info-field [residentDescription]="residentInfo.info" [residentId]="residentInfo.id" (onSaveInfo)="residentInfo.info = $event"></ngx-resident-info-field>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- drag items -->
+      <div [dragula]="'cards-bag'" [dragulaModel]="cards" class="cards-wrapper" *ngIf="cards.length > 0">
+        <div class="drag-item1" *ngFor="let card of cards" [attr.data-id]="card">
+          <!-- DRAG MAIN CONTAINER > -->
+          <ng-container [ngSwitch]="card">
+            <!-- Activity> -->
+            <ng-container *ngSwitchCase="'activity'">
+              <div class="drag-item1">
+                <div class="resident-table activity-table mb-4">
+                  <div class="m-0">
+                    <div class="accordion" id="showAccordionActivity" *ngIf="collapse">
+                      <div class="card-accordion">
+                        <div>
+                          <img data-handle src="./assets/images/task_status_drag.svg" data-handle class="task-drag" nbTooltip="Drag and drop to change the order of this panel. You ordering of the pannel will be remembered for next time.">
+                          <div *ngIf="notesLoading" class="d-block accordion-spinner" [nbSpinner]="notesLoading" nbSpinnerStatus="primary" ></div>
+                          <button *ngIf="!notesLoading" class="expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#activityInfo" (click)="toggle();">
+                            <img class="arrow" [src]="showAccordion == true ? './assets/images/down-arrow.png' : './assets/images/right-arrow.png'">
+                          </button>
+                          <span class="title">Activity</span>
+                          <div class="log-filters d-flex flex-row mb-3 mt-2" *ngIf="showAccordion == true">
+                            <nb-select placeholder="Activity filter" multiple class="mr-2 mw-320" [(selected)]="selectedItem" (selectedChange)="onActivityFilter()">
+                              <nb-option *ngFor="let note of noteService.notesStatuses" [value]="note.isShow ? note.value : null" [ngClass]="{'d-none': !note.isShow}">
+                                <p class="d-flex justify-content-between w-100 mb-0">
+                                  {{note.title}}
+                                  <nb-icon [pack]="note.icon.pack" [icon]="note.icon.icon" [ngStyle]="{'color': note.icon.color}"></nb-icon>
+                                </p>
+                              </nb-option>
+                            </nb-select>
+                            <button *ngIf="residentInfo && residentInfo.facility" nbTooltip="Create a note for this patient" nbButton status="primary" (click)="newNote.show = true" class="mr-5 pl-2">
+                              <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> NOTE
+                            </button>
+                            <label class="mb-0">
+                              <nb-form-field>
+                                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                                <input #textSearch nbInput fullWidth [formControl]="searchControl" class="form-control show-input-border search-field-m" placeholder="Search..." type="text">
+                                <button *ngIf="searchControl.value && searchControl.value !== ''" nbSuffix nbButton ghost (click)="toggleShowPassword()" class="p-0">
+                                  <nb-icon icon="close" pack="eva"></nb-icon>
+                                </button>
+                              </nb-form-field>
+                            </label>
+                          </div>
+                          <!-- Make expand on right area -->
+            <div class="accordion-expand expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#activityInfo" (click)="toggle();"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="activityInfo" class="collapse" data-parent="#showAccordionActivity">
+                    <div class="card-body">
+                      <ng-container *ngTemplateOutlet="activityContent"></ng-container>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <!-- AR Aging -->
+            <ng-container *ngSwitchCase="'araging'">
+              <!-- AR Aging -->
+              <div class="drag-item1">
+                <div class="resident-table ar-table mb-4">
+                  <ngx-patient-ar-aging *ngIf="importData" [collapse]="true" [residentId]="residentId" [importData]="importData" [noteId]="noteId"></ngx-patient-ar-aging>
+                </div>
+              </div>
+            </ng-container>
+            <!-- Workflows -->
+            <ng-container *ngSwitchCase="'workflows'">
+              <div class="drag-item1">
+                <div class="resident-table workflows-table mb-4">
+                  <ngx-patient-workflows [selectedStatuses]="workflowDefaultStatuses" *ngIf="importData" [residentId]="residentId" [importData]="importData" [per_page_list]="[5, 10, 15, 20]" [per_page]="100" [page]="1" [collapse]="true" (onEditTask)="onTableChange($event)" (onCreateTask)="onWorkflowCreateTask()"></ngx-patient-workflows>
+                </div>
+              </div>
+            </ng-container>
+            <!-- Inbox -->
+            <ng-container *ngSwitchCase="'tasks'">
+              <div class="drag-item1">
+                <div class="resident-table tasks-table mb-4">
+                  <ngx-patient-tasks [per_page]="100" *ngIf="importData" [importData]="importData" [residentId]="residentId" [per_pageL_list]="[25, 50]" (onTaskEdit)="onTableChange($event)" [withoutSearch]="true" [collapse]="true" pageType="patientDetail" minHeightNoData="10vh">
+                    <!-- <h2 class="header">Tasks</h2> -->
+                  </ngx-patient-tasks>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+          <!-- DRAG MAIN CONTAINER > -->
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+<ng-template #createEditTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onCreateTaskClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-create-task [disabledResident]="true" [checkedTask]="{ residentId: parseInt(this.residentId, 10) }" (onTaskSave)="onTaskCreate($event, ref);" (formChanged)="createTaskFormChange = $event; checkPageClose = $event"></ngx-create-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #confirmSaveNote let-data let-ref="dialogRef">
+  <ngx-edit-confirm-dialog (onClose)="ref.close()" [newMessage]="editingNote.message" (onSave)="onSaveEditNote($event, ref)"></ngx-edit-confirm-dialog>
+</ng-template>
+<ng-template #editTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onFormClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-edit-task (noteChanged)="taskNoteChanged = $event; checkPageClose = $event" (onNewNote)="onNewEditTaskNote($event)" (onEditCurrentNote)="onNewEditTaskNote($event)" [taskId]="taskEditId" [importData]="importData"></ngx-edit-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #activityContent>
+  <div>
+    <div class="activitySection overflow-auto" [nbSpinner]="notesLoading" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+      <div class="col-12">
+        <ngx-add-note [showTextEditor]="showTextEditor" [facilityDetails]="facilityDetails" [noteType]="'Resident Notes'" [isMentionShowingOnResidentPage]="true" [isShow]="newNote.show" (noteChanged)="reisdentNoteChanged = $event; noteChanged.emit($event); checkPageClose = $event" notePlaceholder="Add a Note about this Patient" (onCancel)="newNote.show = false" (onSubmit)="sendNewNote($event)" (onCreateTask)="onCreateTask($event)" [loading]="newNote.loading" [send]="newNote.send"></ngx-add-note>
+      </div>
+      <div class="col-12">
+        <div *ngIf="!notesLoading">
+          <div *ngIf="logsList?.length > 0; else emptyLogs" class="overflow-auto">
+            <div *ngFor="let log of logsList; let index = index;">
+              <ngx-attach-file-list *ngIf="log['category'] === 'Attach File'" [log]="log" class="mb-1" [currentUserId]="commonService.currentUser.id" [uploadType]="log.type ?? 'resident'" (onFail)="onBucketFileAttachFail()" (onFinish)="onBucketFileAttachFinish()" (onReplace)="onBucketFileAttach($event)" (onCancel)="onBucketFileAttachCancel()" (onDelete)="onBucketFileAttachDelete()" (logChange)="logsList[index] = $event"></ngx-attach-file-list>
+              <ngx-bucket-note (noteChanged)="reisdentNoteChanged = $event; noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Bucket Notes'" [log]="log" class="mb-1" [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)" (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-bucket-note>
+              <ngx-card-note (noteChanged)="reisdentNoteChanged = $event; noteChanged.emit($event)" *ngIf="log['category'] === 'EMR Notes'" [log]="log" class="mb-1" [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)" (logChange)="logsList[index] = $event"></ngx-card-note>
+              <ngx-balance-note (noteChanged)="reisdentNoteChanged = $event; noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Balance Notes'" [log]="log" class="mb-1" [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)" (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-balance-note>
+              <ngx-cart-resident-note (noteChanged)="reisdentNoteChanged = $event; noteChanged.emit($event)" *ngIf="log['category'] === 'Resident Notes'" [log]="log" class="mb-1" [facilityDetails]="facilityDetails" [currentUserId]="commonService.currentUser.id" [highlightedNoteId]="noteId" (editNote)="onEditNote($event)" (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-cart-resident-note>
+              <ngx-card-task *ngIf="log['category'] === 'Task logs'" [log]="log" [statusList]="statusList" (onTaskOpen)="redirectToTask($event)" class="mb-1"></ngx-card-task>
+              <ngx-card-comments [facilityDetails]="facilityDetails" (noteChanged)="reisdentNoteChanged = $event; noteChanged.emit($event)" *ngIf="log['category'] === 'Task Notes'" [log]="log" (onTaskOpen)="redirectToTask($event)" class="mb-1" [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)" (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-card-comments>
+              <ngx-card-workflow *ngIf="log['category'] === 'Workflow logs'" [log]="log" class="mb-1"></ngx-card-workflow>
+              <ngx-bucket-log *ngIf="log['category'] === 'Bucket logs'" [log]="log"></ngx-bucket-log>
+            </div>
+          </div>
+          <ng-template #emptyLogs>
+            <div class="my-4 col-12">
+              <p class="text-center">
+                <b>Looks like there’s no Activity for this Patient.</b>
+                <br> To broaden your search, select other Activity types in the dropdown selector above.
+              </p>
+            </div>
+          </ng-template>
+        </div>
+        <div class="py-2">
+          <p *ngIf="hasDeleteNote" class="text-muted mx-3 mb-0 small"> There are deleted Notes associated with this Balance that are no longer visible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

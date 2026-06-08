@@ -1,0 +1,69 @@
+::ng-deep  .task-column {
+  border: 1px solid #dadee4;
+  .task-icons {
+    visibility: hidden;
+    min-width: 50px;
+    nb-icon {
+      cursor: pointer;
+    }
+  }
+  &:hover {
+    .task-icons {
+      visibility: visible;
+    }
+  }
+
+  &.task-order {
+    min-width: 80px;
+    width: 80px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    .drag-icon {
+      cursor: move;
+    }
+  }
+  &.task-name {
+    min-width: 20.2%;
+    width: 20.2%;
+    & p {
+      overflow-wrap: anywhere;
+    }
+  }
+  &.task-description {
+    min-width: 20.2%;
+    width: 20.2%;
+  }
+  &.task-owner_rule {
+    min-width: 18.2%;
+    width: 18.2%;
+  }
+  &.task-trigger {
+    min-width: 20.2%;
+    width: 20.2%;
+  }
+  &.task-due_date {
+    width: 100%;
+  }
+  .suffixSmall {
+    height: 1.5rem !important;
+  }
+}
+.desc-height {
+  min-height: 55px;
+  max-height: 55px;
+  overflow:hidden;
+}
+.check {
+  color: #009900 !important;
+}
+.cancel {
+  color: #fe0000 !important;
+}
+.desc-show {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+  overflow: hidden;
+}
+

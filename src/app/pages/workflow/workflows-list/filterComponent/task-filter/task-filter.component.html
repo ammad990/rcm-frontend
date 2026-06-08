@@ -1,0 +1,42 @@
+<!--<div class="d-flex justify-content-center align-items-center">-->
+
+<!--  <nb-icon-->
+<!--    *ngIf="currentTaskInfo"-->
+<!--    pack="fa"-->
+<!--    icon="info-circle"-->
+<!--    [options]="{ animation: { type: 'pulse' } }"-->
+<!--    [nbPopover]="taskInfoPopover"-->
+<!--    nbPopoverTrigger="hover"-->
+<!--    status="primary"-->
+<!--    style="font-size: 20px"-->
+<!--    class="mr-1"-->
+<!--  ></nb-icon>-->
+<div *ngIf="oneTimeTask" class="oneTimeTaskFilter"></div>
+  <nb-select
+    multiple
+    placeholder="Status"
+    class="filterSelect in-box-cut-text"
+    size="small"
+    fullWidth
+    [formControl]="inputControl"
+    *ngIf="statusList && !oneTimeTask"
+  >
+    <nb-option
+      *ngFor="let status of statusList"
+      class="px-1 filterOption"
+      [value]="status.code"
+    >{{status.name}}</nb-option>
+  </nb-select>
+<!--</div>-->
+<ng-template #taskInfoPopover>
+  <nb-card class="mb-0" style="max-width: 500px;">
+    <nb-card-body class="p-2">
+      <p class="mb-1"><b>{{currentTaskInfo.name}}</b></p>
+      <p class="mb-2">task <b>{{currentTaskInfo.order}}</b> of <b>{{tasksLength}}</b> in the <b>{{currentTaskInfo['workflowName']}}</b> workflow</p>
+      <div *ngIf="currentTaskInfo.description">
+        <p class="mb-1"> How do this task: </p>
+        <div class="pl-3" style="white-space: pre-wrap;" [innerHTML]="currentTaskInfo.description"></div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

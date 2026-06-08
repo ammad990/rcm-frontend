@@ -1,0 +1,93 @@
+  <div
+    cdkOverlayOrigin
+    (click)="togglePopoverOpen()"
+    #trigger="cdkOverlayOrigin"
+    class="d-flex pr-2 rounded border-1 justify-content-between select-button border"
+  >
+    <span *ngIf="searchTerm && searchTerm.display ==''"> Who should do this Task? </span>
+    <span *ngIf="searchTerm.display !=''"
+    [nbTooltip]="searchTerm.display.length > 38 ? searchTerm.display : null"
+    [nbTooltipTrigger]="(searchTerm.display.length > 38) ? 'hover' : 'noop'"
+    > {{searchTerm.display}} </span>
+    <nb-icon icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+  </div>
+  <ng-template 
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayPositions]="positionConfig"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+  #assignTo>
+    <div class="container shadow-custom">
+      <div class="search-container">
+        <!-- Search Field with Reset Icon -->
+        <nb-icon nbPrefix pack="eva" icon="search" class="search-icon"></nb-icon>
+        <input type="text" [(ngModel)]="searchItem" #searchInput id="search" (input)="onSearch()" placeholder="Search users and positions" class="search-input" />
+        <span *ngIf="searchItem !==''" class="clear-icon" (click)="resetSearch()">✕</span>
+      </div>
+      <!-- Checkbox controls for Users and Positions -->
+      <div class="mg-5 show_area">
+        <div class="left">
+          <span class="show">
+            <b>SHOW</b>
+          </span>
+        </div>
+        <div class="right">
+          <span class="user_checkbox">
+            <nb-checkbox status="basic" [checked]="showUsers" class="p-l-1" (checkedChange)="onToggleCheckbox('users')">Users</nb-checkbox>
+          </span>
+          <span class="position_checkbox">
+            <nb-checkbox status="basic" [checked]="showPositions" class="p-l-1" (checkedChange)="onToggleCheckbox('positions')">Positions</nb-checkbox>
+          </span>
+        </div>
+      </div>
+      <div class="users_container leftScrollDark" *ngIf="filteredPositions && filteredPositions.length || filteredUsers.length && searchTerm">
+        <div class="position_area" *ngIf="showPositions && filteredPositions && filteredPositions.length">
+          <ul class="position-list">
+            <li *ngFor="let position of filteredPositions" class="position-item">
+              <div *ngIf="position.facilities.length > 0">
+                <!-- Toggle Icon and Position name -->
+                <span class="toggle-icon" (click)="togglePosition(position)" [ngClass]="position.collapsed ? 'collapsed' : 'expand'">
+                  {{ position.collapsed ? '+' : '-' }}
+                </span>
+                <span nbTooltip="Select this to assign the Task to the least busy {{ position.name }} (i.e. the user with the least number of incomplete tasks)." class="position-name cursor" [class.selected]="selectedPosition === position && !selectedUser">
+                  <span (click)="selectItem(position, null)">{{ position.name }}
+                    <span class="role">
+                      <b>(position)</b>
+                    </span>
+                  </span>
+                </span>
+                <!-- Display Users when Position is expanded -->
+                <ul *ngIf="!position.collapsed" class="user-list">
+                  <li class="" *ngFor="let user of position.uniqueUserDetails" [class.selected]="selectedPosition === position && selectedUser === user" class="user-item">
+                    <span class="cursor" nbTooltip="Select this to assign the Task to this specific {{ position.name }}." (click)="selectItem(position, user)">&#9679; {{ user.first_name }} {{ user.last_name }}
+                      <span class="role">
+                        <b>({{user.roles[0].name}})</b>
+                      </span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <!-- Display Filtered User Search Results if Show Users is checked -->
+        <div *ngIf="showUsers && filteredUsers.length">
+          <ul class="user-search-list">
+            <li *ngFor="let user of filteredUsers" [class.selected]="selectedUser === user && !selectedPosition" class="user-search-item">
+              <span class="cursor" (click)="selectItem(null, user)">&#9679; {{ user.first_name }} {{ user.last_name }}
+                <span class="role">
+                  <b>({{user.roles[0].name}})</b>
+                </span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="no-record-container" *ngIf="!filteredPositions.length && !filteredUsers.length && searchTerm">
+        <p class="no-record"><b>No record found!</b></p>
+      </div>
+    </div>
+  </ng-template>

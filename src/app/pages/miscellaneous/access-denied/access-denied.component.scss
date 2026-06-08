@@ -1,0 +1,89 @@
+.layout-container {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+}
+
+.layout-element {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.header {
+  color: #ff3d71;
+
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.layout {
+  max-width: 1175px;
+  max-height: 360px;
+  margin-top: 100px;
+  display: flex;
+}
+
+.title {
+  color: #091c7a;
+
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+.description {
+  color: #8f9bb3;
+
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.text-card {
+  padding: 24px 32px 0 40px;
+  flex-direction: column;
+}
+
+.image-layout {
+  max-width: 363px;
+}
+
+.image-card {
+  padding-right: 40px;
+}
+
+nb-card-body {
+  padding: 0;
+}
+
+.buttons-container {
+  position: relative;
+  height: 100px;
+  max-width: 490px;
+}
+
+.buttons-element {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 32px;
+  width: 426px;
+}
+
+.button-taskinbox {
+  width: 149px;
+  margin-right: 64px;
+}
+
+.button-araging {
+  width: 149px;
+}

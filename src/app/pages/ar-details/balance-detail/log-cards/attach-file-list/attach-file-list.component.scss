@@ -1,0 +1,126 @@
+.download-link {
+  text-decoration: none;
+  cursor: pointer;
+  color: #3366ff;
+}
+.download-image {
+  background-image: url('/assets/images/external_link.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center 2px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.balance-type {
+  width: 400px;
+}
+
+.balance-attachment {
+  color: #3366ff;
+}
+
+::ng-deep {
+  .copylink-popover {
+    nb-popover {
+      border: none;
+      box-shadow: none;
+
+      nb-card-body {
+        background: #000000;
+        border-radius: 4px;
+
+        li {
+          color: #ffffff;
+          font-weight: 400;
+        }
+      }
+
+      .arrow, .arrow::after {
+        border-bottom: 0.6875rem solid #000000;
+      }
+    }
+  }
+}
+
+.dot-before {
+  position: relative;
+  padding: 0 10px;
+
+  &::before {
+    content: '•';
+    position: absolute;
+    font-size: 1.5rem;
+    left: -3px;
+    top: -1.5px;
+  }
+}
+
+.text-progress {
+  color: #8f9bb3;
+}
+
+.text-loaded {
+  color: #598bff;
+  font-family: Open Sans;
+  font-size: 12px;
+}
+
+.image-loaded {
+  width: 17px;
+}
+
+nb-progress-bar {
+  flex: 1;
+
+  ::ng-deep .progress-container {
+    border-radius: 1rem !important;
+
+    .progress-value {
+      background-color: #00b887 !important;
+    }
+  }
+}
+
+.noteMessage {
+  a {
+    color: #3366ff;
+  }
+}
+.attach-close-btn {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  background-image: url('/assets/images/error-cross-icon.svg');
+  margin-top: 0;
+}
+.font-small {
+  font-size:13px;
+  color: #3366ff !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attach-icon {
+  width: 16px;
+  height: 16px;
+  color: #3366ff;
+}
+.middle {
+  vertical-align: middle;
+}
+.top {
+  vertical-align: top;
+}
+.pl-0 {
+  padding-left: 0 !important;
+}
+.file-heading {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 265px;
+}

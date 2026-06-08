@@ -1,0 +1,27 @@
+<nb-card class="save-popup">
+  <nb-card-header class="pad-bottom-0">
+    <div class="d-flex justify-content-end custom-alignment">
+    <button
+          nbTooltip="Close"
+          (click)="cancel()"
+          nbButton size="medium" status="basic" class="no-bg" ><nb-icon pack="eva" icon="close" class="close-color"></nb-icon>
+        </button>
+    </div>
+    <p class="task_heading"><b>You didn’t save your work on your automatic trigger.</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="task_description">
+      You can go back and save it, to work on later.  Or discard changes.
+    </p>
+    
+  </nb-card-body>
+  <nb-card-footer class="mb-10 no-border">
+    <button nbButton  class='mr-3 no-bg red-bg' (click)="cancel()">Go back</button>
+    <button nbButton
+    (click)="discard()"
+    nbButton status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    
+    >DISCARD CHANGES</button>
+  </nb-card-footer>
+</nb-card>

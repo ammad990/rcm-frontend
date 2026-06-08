@@ -1,0 +1,22 @@
+<div class="">
+  <div class="d-flex pr-2 rounded border-1 justify-content-between select-button"
+     [ngClass]="!taskRule?'border-danger':''"
+     [nbPopover]="taskOwnerPopover"
+     nbPopoverTrigger="noop"
+     nbPopoverPlacement="bottom"
+     (click)="triggerPopup()"
+     >
+      <span> {{getOwnerName(taskRule)}} </span>
+      <nb-icon icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+  </div>
+  <ng-template #taskOwnerPopover let-ref="dialogRef">
+    <ngx-select-owner-popover
+      (onTriggerCustomRuleDialog)="onTaskRuleOpen($event)"
+      [selectedRule]='taskRule'
+      (onSaveRule)="onSaveOwnerRule($event, ref)"
+      [rules] ='ownerRulesList'
+      [positions] = 'positions'
+      [users] = 'users'
+    ></ngx-select-owner-popover>
+  </ng-template>
+</div>

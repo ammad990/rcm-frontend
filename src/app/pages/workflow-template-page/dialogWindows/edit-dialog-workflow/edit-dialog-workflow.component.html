@@ -1,0 +1,183 @@
+<nb-card style="width: 100%; min-width: 90vw; max-width: 90vw; height: 90vh;" [nbSpinner]="loading" class="mb-0">
+  <nb-card-header>
+    <h3>Owner Rules</h3>
+  </nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="triggerForm">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-3 p-2 mb-3 border border-gray" *ngIf="rulesList">
+            <button
+              nbButton
+              [status]="selectedRules && item.id === selectedRules.id ? 'primary' : 'basic'"
+              fullWidth
+              size="small"
+              *ngFor="let item of rulesList" (click)="onSelectItem(item)"
+              style="cursor: pointer; text-transform: none;" class="mb-2 position-relative px-2 text-left d-flex justify-content-start w-100">
+              {{item.awaiting_implementation && item.awaiting_implementation.name
+              ? item.awaiting_implementation.name : item.name}}
+              <nb-icon
+                *ngIf="item.awaiting_implementation"
+                nbTooltip="AWAITING IMPLEMENTATION"
+                nbTooltipStatus="warning"
+                pack="eva" icon="alert-triangle-outline" status="warning"
+                class="ml-3 implementationIcon"></nb-icon>
+            </button>
+            <button nbButton status="info" fullWidth (click)="addNewOwnerRule()" size="small">
+              <nb-icon pack="eva" icon="plus-outline"></nb-icon>
+              Add New Owner Rule
+            </button>
+          </div>
+          <div class="col-9">
+            <div class="row" *ngIf="selectedRules">
+              <div class="col-12">
+                <h4 *ngIf="!ruleNameEdit" class="mb-3">
+                  {{selectedRules.awaiting_implementation && selectedRules.awaiting_implementation.name
+                  ? selectedRules.awaiting_implementation.name : selectedRules.name}}
+                  <nb-icon *ngIf="!cantEdit" pack="eva" icon="edit" class="ml-3 formIcon big"  (click)="onEditName()"></nb-icon>
+                </h4>
+                <div *ngIf="ruleNameEdit && !cantEdit" class="d-flex align-items-center mb-3">
+                  <input
+                    type="text" placeholder="Enter Owner rule name"
+                    formControlName="name"
+                    nbInput fullWidth style="font-size: 20px;" class="px-2 py-1">
+                  <nb-icon
+                    [status]="triggerForm.value.name === selectedRules.name ? 'basic': 'success'"
+                    pack="eva"
+                    icon="checkmark"
+                    class="ml-2 formIcon big"
+                    (click) = "onChangeName()"
+                  ></nb-icon>
+                  <nb-icon pack="eva" icon="close" status="danger" class="formIcon big"
+                           (click)="onNameCancel()"></nb-icon>
+                </div>
+              </div>
+              <div class="col-6" *ngIf="selectedRules.current_rule">
+                <p class="mb-1"><b>Current Rule</b></p>
+                <p class="mb-1">This is the current, live Owner rule.</p>
+              </div>
+              <div class="col-6">
+                <h3 class="mb-1"><b>New Rule</b></h3>
+                <ul>
+                  <li>Enter your new rule in the <b>box to the right.</b></li>
+                  <li>Use <b>plain English</b> to tell who us the Owner should be.You can use an "if this, then that"
+                    statement, if you like.
+                  </li>
+                  <li>Stuck? <a href="#"> Contact us for help.</a></li>
+                </ul>
+                <p class="mb-1"><b>What happens next?</b></p>
+                <ul>
+                  <li>The ARP team will read your Owner rule below and convert it to computer code.</li>
+                  <li>Give a couple days for your Owner rule to be implemented by the AR Proactive team.</li>
+                  <li>When the "Awaiting Implementation" label disappears the new Trigger rule is live.</li>
+                  <li>The New Rule will <b>only affect new Workflows</b>.  It will <b>not update existing Workflows</b> (if they exist).</li>
+                </ul>
+              </div>
+              <div class="col-6 pb-3" *ngIf="selectedRules.current_rule">
+                <div>
+                    <textarea
+                      class="w-100 border-gray p-2"
+                      rows="15"
+                      [value]="currentRule"
+                      disabled
+                    ></textarea>
+                </div>
+              </div>
+              <div class="col-6 pb-3">
+                <div *ngIf="!cantEdit; else cantEditText">
+                  <div class="textarea-placeholder">
+                    <textarea
+                      id="textareaId"
+                      class="w-100 border-gray p-2 "
+                      rows="15"
+                      formControlName="new_rule"
+                      (ngModelChange)="placeHolderText($event)"
+                    ></textarea>
+                    <div id="placeholder-text" (click)="activateTextarea()">
+                      <div> Enter your new rule here. Use <span class="first">plain English</span> to tell us who the
+                        Owner should be.
+                      </div>
+                      <div> You can use "if this, then that, else another thing" statments, if you like.</div>
+
+                      <div class="second">Here are some examples to get you started:</div>
+                      <ul>
+                        <li>Assign the Task to the Biller for the Patient's Facility</li>
+                        <li> Assign the Task to Jon Doe(jon&#64;company.com)</li>
+                        <li>IF the Payer is "Aetno" and the Facility is "Acme" THEN assign it to Andew Doe
+                          (andrew&#64;company.com)'<br/>
+                          IF the Payer is "Blue Cross" and the Facility is "Acme" THEN assign it to Bob Doe
+                          (bob&#64;company.com)<br/>
+                          IF the Payer is "Ticare" and the Facility is "Beto" THEN assign it to Greg Doe
+                          (greg&#64;company.com)<br/>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <ng-template #cantEditText>
+                  <textarea
+                    class="w-100 border-gray p-2"
+                    rows="15"
+                    formControlName="new_rule"
+                    disabled
+                  ></textarea>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row" *ngIf="selectedRules">
+          <div class="col-12 py-2 border-top border-bottom border-gray">
+            <div class="d-flex align-items-center">
+              <p class="mb-0"> For this rule to work, it requires the following report to be Imported</p>
+              <nb-select class="ml-3" style="width: 350px; padding: 0 5px 0 0" formControlName="report_id"
+                         [disabled]="cantEdit">
+                <nb-option [value]="0">-- no report is needed for this rule --</nb-option>
+                <nb-option *ngFor="let report of reportList" [value]="report.id">
+                  <b><span>{{report['label']}}</span></b>
+                </nb-option>
+              </nb-select>
+              <nb-icon pack="eva" icon="question-mark-circle-outline" status="basic" [nbPopover]="reportsPopover"
+                       nbPopoverTrigger="hover" class="mr-2"></nb-icon>
+            </div>
+          </div>
+        </div>
+        <div class="row py-3" *ngIf="selectedRules">
+          <div class="col-6">
+            <h4 class="mb-1">Tips for writing Owner rules</h4>
+            <ul>
+              <li>Try to describe the rule as logically as you can.</li>
+              <li>Use the "if-then" format, for example: "<b>if</b> x, y and x happen, <b>then</b> assign to user XYZ".</li>
+              <li>To get ideas of how to write Owner rules, look at the some of the other existing Owner rules.</li>
+              <li>Use consistent spacing and indents to help make the rule more readble.</li>
+              <li>Make sure parentheses are properly placed and paired.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+  <nb-card-footer>
+    <div class="d-flex align-items-center justify-content-between">
+      <button nbButton (click)="onClose.emit(true)" status="primary" class="mr-3">Close</button>
+      <div class="d-flex align-items-center">
+        <p class="mb-0 mr-3" *ngIf="selectedRules">
+          <span
+            *ngIf="selectedRules.awaiting_implementation"
+            class="bg-warning awaitingImplBadge small font-weight-bold px-2 py-1">OWNER RULES IS AWAITING IMPLEMENTATION</span>
+        </p>
+        <button
+          *ngIf="!cantEdit"
+          nbButton [status]="'primary'"
+          [disabled]="triggerForm.invalid"
+          type="submit" (click)="onSaveOwnerRules()"
+        >Save Owner Rule</button>
+
+      </div>
+    </div>
+
+  </nb-card-footer>
+</nb-card>
+<ng-template #reportsPopover>
+  <ngx-report-owner-popover></ngx-report-owner-popover>
+</ng-template>

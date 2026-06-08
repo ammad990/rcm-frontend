@@ -1,0 +1,39 @@
+.column-filter-card {
+  min-width: 700px;
+
+  nb-card-body {
+    max-height: 80vh;
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+  }
+
+  ul {
+    padding-left:30px;
+    list-style: none;
+
+    li {
+      margin-left: -33px;
+    }
+  }
+}
+.heading {
+  color: #8f9bb3;
+  font-size: 16px;
+  font-weight: bold;
+}
+.message_wrap {
+  text-align: center;
+}
+.message_wrap p {
+    margin:10px;
+    color: #8f9bb3;
+    font-size: 16px;
+    font-weight: bold;
+}
+.message_wrap span {
+    color: #101426;
+    font-size: 16px;
+    font-weight: bold;
+}

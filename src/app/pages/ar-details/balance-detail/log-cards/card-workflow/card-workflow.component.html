@@ -1,0 +1,55 @@
+<nb-card  *ngIf="log" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center w-100 p-0">
+    <div class="log-icon d-block" style="width: 50px;">
+      <nb-icon
+        *ngIf="currentNote"
+        status="info"
+        [pack]="currentNote.icon.pack"
+        [icon]="currentNote.icon.icon"
+        style="font-size: 40px"
+        [ngStyle]="{'color': currentNote.icon.color}"
+        [nbTooltip]="currentNote.icon.tooltip"
+      ></nb-icon>
+    </div>
+    <div class="log-content w-100 p-2">
+      <div class="content w-100 d-flex justify-content-between mb-2">
+        <div class="d-flex flex-row" style="min-width: 50%;">
+          <div *ngIf="log.type.toLowerCase() === 'deleted_by_template'"> <b class="text-small">Workflow was deleted because the Workflow Template was deleted on the <a [routerLink]="['/pages/workflows-templates']">Workflow Templates page.</a></b>
+          </div>
+          <div *ngIf="log.type.toLowerCase() === 'deleted'"> <b class="text-small">Workflow was deleted </b>
+          </div>
+          <div *ngIf="log.type.toLowerCase() === 'archived'"> <b class="text-small">
+            {{ log.log_type =='Bucket' ? 'Workflow (on the Bucket) was archived because the balance is $0.00' : 'Workflow was archived because the balance is $0.00' }}
+          </b>
+        </div>
+          <div *ngIf="log.type.toLowerCase() === 'created'"> <b class="text-small">Workflow was triggered</b>
+          </div>
+          <div *ngIf="log.type.toLowerCase() === 'done'"> <b class="text-small">Workflow was completed because all it's Tasks were marked 'Done ' or 'Not needed'</b></div>
+        </div>
+        <p class="mb-0">Workflow: <b class="font-14">{{log.workflow_name}}</b></p>
+      </div>
+      <div class="d-flex justify-content-between">
+        <div class="content">
+        <ng-container [ngTemplateOutlet]="workflowLogDetails" [ngTemplateOutletContext]="{log}"></ng-container>
+      </div>
+      <div>
+        <span class="text-muted mx-3 small timestamp workflow-logs" [nbTooltip]="dateCreate.time">{{dateCreate.ago | dateAgo}}</span>
+        <b *ngIf="log.created_by">{{log.created_by}}</b>
+      </div>
+      </div>
+    </div>
+    <ng-template #workflowLogDetails let-data="log">
+    <p class="mb-0">
+      <span *ngIf="log.log_type=='Bucket'" class="text-muted small">
+        <span *ngIf="log.log_type=='Bucket'">
+          {{getPeriod(log)}}
+        </span>
+      </span>
+      <span *ngIf="log.balance" class="dot-before text-muted small ml-5">
+        <span *ngIf="log.balance">{{log.balance | currency: 'USD' :'symbol':'1.2-2'}}
+        </span>
+      </span>
+    </p>
+</ng-template>
+  </nb-card-body>
+</nb-card>

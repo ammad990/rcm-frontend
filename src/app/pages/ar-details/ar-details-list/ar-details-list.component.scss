@@ -1,0 +1,749 @@
+.ar-detail-table {
+
+  transform-origin: 0 0;
+
+  ::ng-deep tr td:has(angular2-smart-table-cell) {
+    padding: 5px !important;
+  }
+
+  ::ng-deep {
+    tr td angular2-smart-table-cell {
+      p, div.ng-star-inserted {
+        &.statusItem {
+          width: 100%;
+          font-size: 13px!important;
+          line-height: 1.25!important;
+          border-radius: 0;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+          &:first-child {
+            border-radius: 3px 0 0 3px;
+          }
+          &:last-child {
+            border-radius: 0 3px 3px 0;
+          }
+        }
+      }
+      p {
+        max-width: 350px;
+        padding: 5px!important;
+      }
+      div.ng-star-inserted {
+        max-width: 200px;
+        padding: 0!important;
+      }
+    }
+
+    tr.angular2-smart-filters {
+      padding: 0;
+      .angular2-smart-th {
+        padding: 0 1px;
+        //border: none;
+        background-color: #f7f9fc;
+        &:nth-of-type(1) {
+          padding-left: 0!important;
+        }
+        input {
+          background-color: #f7f9fc;
+          border-color: #e4e9f2;
+          border-radius: 3px;
+          height: 31px;
+          font-size: 13px;
+          -webkit-transition: background-color 0.4s;
+          -moz-transition: background-color 0.4s;
+          -ms-transition: background-color 0.4s;
+          -o-transition: background-color 0.4s;
+          transition: background-color 0.4s;
+          &:hover {
+            background-color: #edf1f7;
+          }
+        }
+      }
+    }
+  }
+}
+:host ::ng-deep {
+
+  .arDetailTable {
+    &.hasBalanceWorkflow {
+      td span.balance-workflow {
+      display:none;
+      }
+    }
+    &.hasBalanceStatus {
+     td label.balance-status {
+          display:none;
+     }
+    }
+    &.hasBucketeWorkflow {
+      td span.bucket-workflow {
+          display:none;
+      }
+    }
+    &.hasBucketeStatus {
+      td label.bucket-status {
+          display:none;
+      }
+    }
+  }
+
+  angular2-smart-table {
+
+    .width-120 {
+      max-width: 120px;
+      min-width: 120px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-150 {
+      max-width: 150px;
+      min-width: 150px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-172 {
+      max-width: 172px;
+      min-width: 172px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-200 {
+      max-width: 200px;
+      min-width: 200px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-250 {
+      max-width: 250px;
+      min-width: 250px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-350 {
+      max-width: 350px;
+      min-width: 350px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .width-160 {
+      max-width: 160px;
+      min-width: 160px;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .statusRow {
+      width: 100%;
+      height: 20px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      .done {
+        background-color: #00d68f;
+      }
+      .working {
+        background-color: #ffaa00;
+      }
+      .stuck {
+        background-color: #ff3d71;
+      }
+    }
+
+
+  }
+  angular2-st-tbody-custom a.angular2-smart-action.angular2-smart-action-custom-custom {
+    display: inline-block;
+    width: 50px;
+    text-align: center;
+  }
+  td.angular2-smart-actions.ng-star-inserted {
+    height: 100%;
+    border: none;
+    width: 70px;
+    max-width: 70px;
+    text-align: center;
+    vertical-align: inherit;
+    i {
+      &::before {
+        color: black;
+        font-size: 20px;
+      }
+    }
+  }
+  th.angular2-smart-actions.ng-star-inserted {
+    width: 50px;
+    max-width: 50px;
+    padding-left: 5px!important;
+    padding-right: 5px!important;
+    text-align: center;
+  }
+}
+
+nb-popover {
+  padding: 15px!important;
+  nb-card {
+   font-size: 13px!important;
+  }
+}
+.arPageHeader {
+  padding: 0 15px;
+  &.hide {
+    height: 0;
+    overflow: hidden;
+  }
+  @media(max-width: 1280px) {
+    .pageTitle {
+      img { display: none;}
+    }
+    .mr-5 {margin-right: 15px!important;}
+  }
+}
+
+.arPageTableBlock {
+  ::ng-deep {
+    angular2-smart-table, .customTable {
+      tbody {
+        &.empty {
+          tr td { padding: 0; }
+        }
+        &:not(.empty) {
+          //display:block;
+          height: 100%;
+          max-height: calc(100vh - (4.5rem + 271px));
+          //max-height: calc(69.5vh - 57px);
+          overflow:auto;
+          //direction: rtl;
+          overflow-y: scroll;
+          position: relative;
+          &.auto {
+            overflow-y: auto;
+          }
+          &::-webkit-scrollbar {
+            height: 15px;
+          }
+          &::-webkit-scrollbar-track {
+            background: #eeeeee;
+          }
+          &::-webkit-scrollbar-thumb {
+            background-color: #6a6e71;
+            border-radius: 20px;
+            border: 2px solid #eeeeee;
+            margin: 2px;
+            transition: 0.3s ease-in-out;
+            &:hover {
+              transition: 0.3s ease-in-out;
+              background-color: #595a5f;
+            }
+          }
+          tr {
+            direction: ltr;
+          }
+        }
+      }
+
+      thead, tbody tr {
+        display:table;
+        //width:100%;
+        table-layout:fixed;
+      }
+      thead {
+
+        direction: ltr;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+
+        th.facility {
+          width: 200px !important;
+        }
+
+      }
+      tbody tr td, thead tr th {
+        &.col- {
+          &resident {
+            width: 212px;
+            max-width: 212px;
+            min-width: 212px;
+          }
+          &payer_desc {
+            width: 172px;
+            max-width: 172px;
+            min-width: 172px;
+          }
+          &workflow {
+            width: 209px;
+            max-width: 209px;
+            min-width: 209px;
+          }
+          &payer_type {
+            width: 141px;
+            max-width: 141px;
+            min-width: 141px;
+          }
+          &workflow_status {
+            width: 160px;
+            max-width: 160px;
+            min-width: 160px;
+          }
+          &total {
+            width: 120px;
+            max-width: 120px;
+            min-width: 120px;
+            text-align: left;
+          }
+          &admit_date {
+            width: 150px;
+            max-width: 150px;
+            min-width: 150px;
+          }
+          &discharged_date {
+            width: 121px;
+            max-width: 121px;
+            min-width: 121px;
+          }
+          &current {
+            width: 120px;
+            max-width: 120px;
+            min-width: 120px;
+            text-align: left;
+          }
+
+
+          $bucket-width: 100px;
+          $bucket-count: 24;
+
+          @for $i from 30 through 690 {
+            &bucket_#{$i} {
+              padding-left: 25px !important;
+              width: $bucket-width;
+              max-width: $bucket-width;
+              min-width: $bucket-width;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.col-payer_desc {
+  max-width: 118px !important;
+  min-width: 118px !important;
+  text-align: left !important;
+  padding: 0 !important;
+
+}
+.col-payer_type {
+  max-width: 145px !important;
+  min-width: 145px !important;
+  text-align: left !important;
+  padding: 0 !important;
+}
+
+.bucketPickerContainer {
+  width: fit-content;
+  border: 1px solid #1a34b8;
+}
+.box-shadow {
+  box-shadow: 0 0 8px -1px #2d2d2d!important;
+}
+
+
+.customtableFooter {
+  position: sticky;
+  bottom: 0;
+  background-color: #ffffff;
+  thead tr th {
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    font-family: Open Sans, sans-serif;
+    border: 1px solid #edf1f7;
+
+    &.customTotal {
+      min-width: 130px !important;
+    }
+  }
+}
+.total-margins {
+  text-align: left !important;
+  padding-left: 10px;
+}
+.right-align {
+  text-align: right !important;
+  padding-right: 13px;
+}
+.right-align-totals {
+  text-align: right !important;
+  padding-right: 25px;
+}
+.total-align {
+  padding-right: 18px;
+}
+.m-10 {
+  margin-bottom: -10px;
+}
+.customTotalPopup p {
+  margin: 10px;
+  font-size: 15px;
+}
+.customTotalPopup .heading {
+  font-size: 18px;
+}
+.customTotalPopup ul li {
+  font-size: 15px;
+}
+.width-250-inline {
+  min-width: 250px !important;
+  padding: 0 !important;
+  text-align: center;
+}
+.width-160-inline {
+  min-width: 160px !important;
+}
+.customtableFooter {
+  margin-bottom: -62px !important;
+}
+.no-border {
+  border:none !important;
+}
+.darkgrey {
+  font-weight:bold !important;
+  color: #666666 !important;
+}
+.detail-pagination {
+  display: block;
+  width: 540px;
+  position: sticky;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  background-color: #ffffff;
+}
+.customTable {
+  position: inherited;
+  z-index: 3;
+}
+
+::ng-deep {
+  nb-badge {
+    z-index: 1 !important;
+  }
+  .arDetailTable {
+    &.hasBalanceWorkflow {
+      td span.balance-workflow {
+      display:none;
+      }
+    }
+    &.hasBalanceStatus {
+     td label.balance-status {
+          display:none;
+     }
+    }
+    &.hasBucketeWorkflow {
+      td span.bucket-workflow {
+          display:none;
+      }
+    }
+    &.hasBucketeStatus {
+      td label.bucket-status {
+          display:none;
+      }
+    }
+    &.hideColumn {
+      @for $i from 1 through 50 {
+        &-#{$i} {
+          td:nth-child(#{$i}),th:nth-child(#{$i}) {
+            & {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+
+    &.freezingTable {
+        td, th {
+          position: sticky !important;
+          background-color: #ffffff;
+        }
+        td:nth-child(3) {
+          border-right: 1px solid #edf1f7 !important;
+        }
+        tr:hover {
+          background-color: #f4f8ff !important;
+           > td {
+             background-color: #f4f8ff !important;
+           }
+        }
+    }
+
+    table {
+      width: 100%;
+      position: relative;
+      visibility: inherit;
+      border-collapse: separate !important;
+
+      th {
+        border: none !important;
+        border-left: 1px solid #dadee4 !important;
+        border-bottom: 1px solid #dadee4 !important;
+
+      }
+      td {
+        border: none !important;
+        border-left: 1px solid #edf1f7 !important;
+        border-bottom: 1px solid #edf1f7 !important;
+      }
+
+      tr:hover {
+        background-color: #f4f8ff !important;
+      }
+
+      tr.selected {
+        td {
+          background-color: #bfd8ff !important;
+        }
+      }
+      td {
+        position:relative;
+
+        &.selected {
+          border: 1px solid #3366ff !important;
+        }
+      }
+    }
+  }
+  .detail-pagination .ngx-pagination {
+    padding-left: 0;
+  }
+  .detail-pagination .ngx-pagination li {
+    font-size: 10px !important;
+  }
+  .detail-pagination .ml-5, .mx-5 {
+    margin-top: 3px;
+    margin-left: 1rem !important;
+  }
+  .detail-pagination .ml-5, .mx-5, .mr-2 {
+    font-size: 0.8rem !important;
+  }
+  .displayBlock {
+    display: block;
+  }
+}
+.icon-pin {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  background-image: url('/assets/images/unfreeze.svg');
+  margin-top: 0;
+}
+.icon-pin-off {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  background-image: url('/assets/images/unfreeze.svg');
+  margin-top: 0;
+}
+.no-active:focus {
+  background: none !important;
+  border: none !important;
+}
+.freezeBtn {
+  margin-right: 12px;
+  width: 38px !important;
+  height: 40px !important;
+}
+.unfocus {
+  background-color: white !important;
+  border-color: #ffffff !important;
+  outline: none !important;
+}
+.focus {
+  background-color: #e5f4ff!important;
+  border-color: #e5f4ff!important;
+  border-width: 1px;
+  box-shadow: none;
+}
+.bgWhite {
+  background: #ffff;
+}
+.mg-18 {
+  margin-left: 18px;
+}
+.ml-5 {
+  margin-left: 5px !important;
+}
+.mr-5 {
+  margin-right: 5px !important;
+}
+.ml-0 {
+  margin-left: 0 !important;
+}
+
+@media screen and (min-width: 1920px) {
+  .down-btn-custom {
+    position: absolute;
+    right: 30px;
+  }
+}
+::ng-deep {
+  .bucket_title {
+    color: grey;
+    font-size: 10px;
+    float: left;
+    word-wrap: break-word;
+  }
+
+  .ml-16 {
+    margin-left: 16px;
+  }
+
+  .ml-11 {
+    margin-left: 11px;
+  }
+
+  .mt-6 {
+    margin-top: -6px;
+  }
+
+  .bucketSubTotalBlock {
+    border: 1px solid #d2d2d2;
+    box-shadow: 0 0 30px -9px #2d2d2d;
+    background-color: #fdfdfd;
+    padding: 10px;
+    border-radius: 5px;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 10000;
+    width: 400px;
+    white-space: normal;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid #fff;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &.show {
+      display: block;
+    }
+
+    .bucket_ul {
+      padding: 0;
+    }
+
+    .bucket_ul li {
+      text-align: left;
+      margin-top: 8px;
+      margin-left: 15px;
+    }
+  }
+
+  .bucketSubTotalBlock {
+    width: 470px;
+  }
+
+  th.due_date .angular2-smart-title {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .bucketSubTotalInfo {
+    float: right;
+    font-size: 15px;
+    display: flex;
+    margin-top: 0;
+    margin-right: 37px;
+    cursor: pointer;
+    margin-left: 7px;
+    color: #000;
+
+    img {
+      width: 18px;
+    }
+    .title {
+      text-align: left;
+      margin-bottom: -10px;
+    }
+  }
+}
+.col-insurance {
+  min-width: 173px;
+}
+.icon-height-1 {
+  height: 1rem !important;
+}
+
+::ng-deep {
+  .angular2-smart-th.current,
+  .angular2-smart-th.bucket_subTotal {
+    z-index: auto !important;
+  }
+  angular2-smart-table-tags-list {
+    display: none !important;
+  }
+}
+
+
+.facilityColWidth {
+  width: 189px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.insurance-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 161px !important;
+  display: block;
+}
+.payerColWidth {
+  width: 160px !important;
+}
+.payerTypeColWidth {
+  width: 129px !important;
+}
+
+
+
+.lineThrough {
+  color: #8f9bb3 !important;
+  text-decoration: line-through !important;
+}
+
+:host {
+
+  .ar-details-list-resident-column {
+    .w-150 {
+      width: 150px !important;
+    }
+    .mn-w-150 {
+      min-width: 150px !important;
+    }
+    .ar-resident-col {
+      float: right;
+      width: 200px !important;
+    }
+
+    .resident-popover-body {
+      min-width: 450px !important;
+      width: 380px !important;
+    }
+  }
+}

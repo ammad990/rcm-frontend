@@ -1,0 +1,59 @@
+.select-button {
+  background-color: #f7f9fc;
+  border-color: #e4e9f2;
+  color: #222b45;
+  cursor: pointer;
+  padding: 0.4rem;
+  font-size: 0.85rem;
+  border: 1px solid #e4e9f2;
+  font-weight: 600;
+
+  nb-icon {
+    color: #8f9bb3;
+  }
+}
+::ng-deep {
+  .arrow-right {
+    &::after {
+      position: absolute;
+      right: -20px;
+      top: 46px;
+      content: '';
+      border: 10px solid;
+      border-color: transparent transparent #ffffff #ffffff;
+      transform-origin: 0 0;
+      transform: rotate(224deg);
+      box-shadow: -2px 3px 2px 0 rgb(0 0 0 / 14%);
+    }
+  }
+  .arrow-left {
+    &::after {
+      position: absolute;
+      left: 0;
+      top: 45px;
+      content: '';
+      border: 10px solid;
+      border-color: #ffffff #ffffff transparent transparent;
+      transform-origin: 0 0;
+      transform: rotate(225deg);
+      box-shadow: 4px -2px 2px 0 rgba(0, 0, 0, 0.14);
+    }
+  }
+  .arrow-bottom {
+    &::after {
+    position: absolute;
+    right: -16px;
+    bottom: 8px;
+    content: '';
+    border: 10px solid;
+    border-color: #ffffff #ffffff transparent transparent;
+    transform-origin: 0 0;
+    transform: rotate(46deg);
+    box-shadow: 4px -2px 2px 0 rgba(0, 0, 0, 0.14);
+    }
+  }
+}
+.shadow-custom {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+

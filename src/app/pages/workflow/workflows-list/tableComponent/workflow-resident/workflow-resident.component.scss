@@ -1,0 +1,27 @@
+::ng-deep {
+  nb-tooltip {
+    max-width: 24rem !important;
+  }
+}
+.resident-popover-body {
+	min-width: 380px;
+}
+.ar-resident-col {
+	width: 250px !important;
+}
+.w-150 {
+	width: 150px !important;
+}
+.mn-w-150 {
+	min-width: 150px !important;
+}
+.wr-main {
+  width: 245px !important;
+}
+.hidden-popover {
+  font-size: 13px !important;
+}
+.with-popover {
+  font-size: 13px !important;
+  cursor: pointer !important;
+}

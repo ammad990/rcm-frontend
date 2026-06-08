@@ -1,0 +1,36 @@
+.border-bottom {
+  border-bottom: 1px solid #edf1f7 !important;
+  padding: 20px 10px 20px 30px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 24px;
+  color: #222b45;
+  cursor: pointer;
+  transition: all 0.5s;
+  position: relative;
+
+  &:hover {
+    background-color: #eff1f7;
+  }
+}
+.popupContainer p {
+  margin: 10px;
+  font-size: 15px;
+}
+.popupContainer .heading {
+  font-size: 18px;
+}
+.popupContainer ul li {
+  font-size: 15px;
+}
+.popupWidth {
+  max-width: 400px;
+}
+.pr-5 {
+  padding-right: 5px !important;
+}
+.help-icon {
+  margin-top: 3px;
+  cursor: pointer;
+}

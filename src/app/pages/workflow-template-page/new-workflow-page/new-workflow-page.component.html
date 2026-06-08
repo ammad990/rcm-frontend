@@ -1,0 +1,45 @@
+<nb-card class="mb-0 newWorkflowPage arPageZoomNewWorkflow no-overflow">
+  <nb-card-header>
+      <a nbButton status="primary" outline size="medium" class="new-workflow-link" [routerLink]="['/pages/workflows-templates']" >
+        <nb-icon icon="chevron-left-outline" pack="eva"></nb-icon>
+        Back to Workflows
+      </a>
+    </nb-card-header>
+  <nb-card-body>
+    <div class="header">
+      <div class="title">
+        <h1 class="mr-5">What type of  <br> Workflow is this?</h1>
+      </div>
+      <div class="list">
+        <p>Choose what to associate your Workflow with. This depends on the purpose of the Workflow.</p>
+        <ul>
+          <li>For example, if the Workflow will comprise Tasks associated with Balances (e.g. Medicaid Aging Workflow), then choose “Balance-based.”  If it will comprise Tasks associated with Patients (e.g. Admission Workflow), then choose Patient-based.”</li>
+          <li>The Workflow Type is set once at the creation of the Workflow Template. It cannot be changed.  Therefore, if you want to change it later, delete the existing Workflow and create a new one.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="workflow-builder">
+      <div class="card-list-container" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+        <ngx-card-list (selectOption)="selectOptionEvent($event)" [cardList]="cardList"></ngx-card-list>
+      </div>
+      <div class="form-builder">
+        <!-- FIRST-STEP -->
+        <ngx-form-balance (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'balance'"></ngx-form-balance>
+        <ngx-form-bucket  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'bucket'" (selectBucketOption)="bucketOptions($event)"></ngx-form-bucket>
+        <ngx-form-company  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'company'"></ngx-form-company>
+        <ngx-form-facility  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'facility'"></ngx-form-facility>
+        <ngx-form-payer  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'payer'"></ngx-form-payer>
+        <ngx-form-payer-type  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'PayerType'"></ngx-form-payer-type>
+        <ngx-form-resident  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'resident'"></ngx-form-resident>
+        <ngx-form-staff  (onNextStep)="nextStep($event)" *ngIf="optionSelectedSlug === 'employee'"></ngx-form-staff>
+
+        <!-- SECOND-STEP -->
+        <ngx-form-select-type  *ngIf="optionSelectedSlug === 'second-fase-empty'"></ngx-form-select-type>
+        <ngx-form-automatic-trigger  *ngIf="optionSelectedSlug === 'automatic-trigger'" ></ngx-form-automatic-trigger>
+        <ngx-form-by-report  *ngIf="optionSelectedSlug === 'activity-emr-software'" (selectReportOption)="selectReport($event)"></ngx-form-by-report>
+        <ngx-form-activity-ar-proactive  *ngIf="optionSelectedSlug === 'activity-ar-proactive'"></ngx-form-activity-ar-proactive>
+        <ngx-form-scheduled-trigger  (onChangeSettings)="getScheduledSettings" [workflow_builder] = 1 *ngIf="optionSelectedSlug === 'scheduled-trigger'"></ngx-form-scheduled-trigger>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

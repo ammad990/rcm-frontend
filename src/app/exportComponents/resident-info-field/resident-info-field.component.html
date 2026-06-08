@@ -1,0 +1,29 @@
+<div class="residentInfo">
+  <div class="justify-content-between pointer residentInfoText p-1 pr-4 mb-3" [ngClass]="!showTextarea ? 'd-flex' : 'd-none'" (click)="showTextarea = true">
+    <p class="mb-0" style="max-width: 400px;" [innerHTML]="replaceSpaceToBr(description)"></p>
+    <nb-icon pack="eva" icon="edit-outline" class="residentInfoText_editIcon"></nb-icon>
+  </div>
+ <div class="flex-column justify-content-end align-items-end" [ngClass]="!showTextarea ? 'd-none' : 'd-flex'">
+    <textarea
+      nbInput fullWidth class="mb-1 p-1" #infoInput
+      [(ngModel)]="description"
+      (keydown.control.enter)="onEdit()"></textarea>
+    <div class="d-flex justify-content-end ">
+      <button
+        nbButton size="tiny" outline status="danger"
+        (click)="description = this.residentDescription?.summary;
+        showTextarea = false" class="mr-2 p-1 cancelButtonInfoText">
+        <nb-icon pac="eva" icon="close-outline"></nb-icon>
+      </button>
+      <button nbButton size="tiny" outline status="primary" class="p-1 successButtonInfoText" (click)="onEdit()" [disabled]="saveEnable">
+        <nb-icon pac="eva" icon="checkmark-outline"></nb-icon>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+

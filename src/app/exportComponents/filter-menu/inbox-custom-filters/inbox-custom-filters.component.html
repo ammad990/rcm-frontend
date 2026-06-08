@@ -1,0 +1,140 @@
+<div class="d-flex justify-content-between item border-0" cdkOverlayOrigin #customFilterTrigger="cdkOverlayOrigin"
+  (click)="toggleCustomFilter(customFilterTrigger)">
+  <div class="d-flex">
+    <div class="checkmark">
+    </div>
+    <img src="assets/icons/custom-filter.svg" class="mr-1" alt="">
+    <span>Custom filter</span>
+  </div>
+  <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+</div>
+
+<ng-template
+  #overlayTemplate
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="customFilterTrigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+>
+  <nb-card class="shadow column-filter-card">
+    <nb-card-header class="mb-0 p-1 border-0">
+      <p class="mb-1 p-3">
+        <span class="title">Show AR amounts from these payers</span>
+        <span>
+          <nb-icon pack="eva" icon="question-mark-circle-outline" class="ml-1 help-icon" [nbPopover]="inboxCustomFilterPopover"
+          nbPopoverClass="inbox-custom-popover" nbPopoverTrigger="hover" nbPopoverPlacement="right">
+          </nb-icon>
+        </span>
+      </p>
+    </nb-card-header>
+    <nb-card-body>
+      <div class="form-group row">
+        <label for="payerType" class="col-sm-4 pr-0 col-form-label lbl-payer">Payer type</label>
+        <div  cdkOverlayOrigin class="col-sm-8 filter-button-overlay" #triggerPayerType="cdkOverlayOrigin" (click)="togglePopoverOpen(0)">
+          <button class="w-100 text-left border-0 btnPayerType" [nbSpinner]="loadPayerType" nbSpinnerStatus="primary">{{labelPayerType ? labelPayerType : 'select payer type'}}</button>
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="payerName" class="col-sm-4 pr-0 col-form-label lbl-payer">Payer name</label>
+        <div  cdkOverlayOrigin class="col-sm-8 filter-button-overlay" #triggerPayerName="cdkOverlayOrigin" (click)="togglePopoverOpen(1)">
+          <button class="w-100 text-left border-0 btnPayerName" [nbSpinner]="loadPayers" nbSpinnerStatus="primary">{{labelPayerName ? labelPayerName :'select payers'}}</button>
+        </div>
+      </div>
+    </nb-card-body>
+    <nb-card-footer class="d-flex justify-content-between">
+      <button nbButton class="clear-all-filter bg-white border-white pl-1" (click)="btnOnClearFilter(0,false)" [disabled]="disableClearFilterBtnPayerType && disableClearFilterBtnPayerName">Clear filter</button>
+      <button nbButton status="primary" (click)="btnApplyFilter()">Apply Filter</button>
+    </nb-card-footer>
+  </nb-card>
+  <ng-template #inboxCustomFilterPopover>
+    <nb-card class="mb-0">
+      <nb-card-body class="mb-0 py-2 px-3">
+        <span class="my-3 d-block title">Show AR amounts from these payers</span>
+        <ul class="pl-3">
+          <li>This feature is helpful for Tasks associated with a Patient. (Tasks associated with a Balance or a Bucket are already associated with a particular Payer and Payer type.)</li>
+          <li>Use this feature to understand which Payers contribute to the AR dollars that are associated with Tasks.</li>
+          <li>These amounts are repeated on each row for the Patient. Therefore, to see AR dollars for a particular workflow,
+             filter for a single Task in the workflow (so the amounts are not duplicated).
+          </li>
+        </ul>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <!-- Payer Type -->
+  <ng-template
+  cdkConnectedOverlay cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true" [cdkConnectedOverlayOrigin]="triggerPayerType"
+  [cdkConnectedOverlayOpen]="overlayStates[0]" [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayWidth]="triggerPayerType.elementRef.nativeElement.offsetWidth + 'px'"
+  (detach)="overlayStates[0] = false" (backdropClick)="onBackDropFilterClick(0)">
+  <nb-card class="shadow column-filter-card w-100">
+    <nb-card-body class="p-0 m-0">
+      <!-- Start Filtering -->
+      <ngx-filter>
+        <div class="filter">
+          <ngx-choice-filter [autoApply]="autoFilter"
+            [choiceElements]="payerTypes" [selectedChoiceElement]="selectedChoicesPayerType"
+            (onChecked)="onCheckedChoiceFilter($event,0)">
+          </ngx-choice-filter>
+          <ng-content select=".filter"></ng-content>
+        </div>
+      </ngx-filter>
+    </nb-card-body>
+    <nb-card-footer class="bottom-buttons">
+      <div class="d-flex justify-content-between">
+        <div>
+          <button size="small" class="clear-filter" (click)="btnOnClearFilter(0)" nbButton [disabled]="disableClearFilterBtnPayerType">
+            Clear filter
+          </button>
+        </div>
+        <div>
+          <button size="small" nbButton (click)="btnOnCancel(0)">Cancel</button>
+          <button size="small" nbButton (click)="btnOkEvent(0)" status="primary">Ok</button>
+        </div>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+  </ng-template>
+  <!--  -->
+
+  <!-- Payer Name -->
+  <ng-template
+  cdkConnectedOverlay cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true" [cdkConnectedOverlayOrigin]="triggerPayerName"
+  [cdkConnectedOverlayOpen]="overlayStates[1]" [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayWidth]="triggerPayerName.elementRef.nativeElement.offsetWidth + 'px'"
+  (detach)="overlayStates[1] = false" (backdropClick)="onBackDropFilterClick(1)">
+  <nb-card class="shadow column-filter-card w-100">
+    <nb-card-body class="p-0 m-0">
+      <!-- Start Filtering -->
+      <ngx-filter>
+        <div class="filter">
+          <ngx-choice-filter [autoApply]="autoFilter"
+            [choiceElements]="payerNames" [selectedChoiceElement]="selectedChoicesPayerName"
+            (onChecked)="onCheckedChoiceFilter($event,1)">
+          </ngx-choice-filter>
+          <ng-content select=".filter"></ng-content>
+        </div>
+      </ngx-filter>
+    </nb-card-body>
+    <nb-card-footer class="bottom-buttons">
+      <div class="d-flex justify-content-between">
+        <div>
+          <button size="small" class="clear-filter" (click)="btnOnClearFilter(1)" nbButton [disabled]="disableClearFilterBtnPayerName">
+            Clear filter
+          </button>
+        </div>
+        <div>
+          <button size="small" nbButton (click)="btnOnCancel(1)">Cancel</button>
+          <button size="small" nbButton (click)="btnOkEvent(1)" status="primary">Ok</button>
+        </div>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+  </ng-template>
+  <!--  -->
+</ng-template>

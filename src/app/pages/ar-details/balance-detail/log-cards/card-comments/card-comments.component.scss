@@ -1,0 +1,28 @@
+.mentionNoteDiv {
+  min-height: 128px;
+  margin-bottom: 8px;
+  max-width: 798px;
+}
+::ng-deep {
+  .log-message {
+    img {
+      cursor: pointer;
+    }
+  }
+}
+.width-95 {
+  width: 95% !important;
+}
+.break-word {
+  word-break: break-word;
+}
+.highlightedNote {
+  border: 2px solid #ffc94d !important;
+  background: var(--transparent-warning-8, rgba(255, 170, 0, 0.08)) !important;
+}
+
+.content {
+  p {
+    white-space: pre-wrap;
+  }
+}

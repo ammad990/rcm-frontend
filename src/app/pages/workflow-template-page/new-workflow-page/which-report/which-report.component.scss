@@ -1,0 +1,97 @@
+.header {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.container-next-step-button {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+::ng-deep {
+
+  .report-options {
+    nb-radio {
+      border: 1px solid #3366ff;
+      padding-left: 0;
+      border-radius: 4px;
+      background: #ffffff;
+
+      .outer-circle, .inner-circle {
+        left: 1.5rem !important;
+      }
+
+      .text {
+        padding-left: 1rem !important;
+      }
+      &:hover,
+      &.active {
+        background: #f2f6ff;
+        box-shadow:
+          0 -8px 24px 0 rgba(34, 43, 69, 0.16),
+          0 8px 24px 0 rgba(34, 43, 69, 0.16);
+      }
+    }
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .report-option {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      grid-template-rows: 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 1rem;
+      align-items: center;
+      min-height: 100px;
+      border-radius: 4px;
+      cursor: pointer;
+
+      ul {
+        margin: 0;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .report-options {
+    label {
+      width: 100%;
+    }
+  }
+}
+nb-card-footer {
+  background: #f2f6ff;
+}
+.newWorkflowPage {
+  overflow-y: auto;
+}
+.disclaimer {
+  padding: 1rem;
+  margin: 1.5rem auto 108px;
+  display: flex;
+  border: 1px solid #3366ff;
+  background: #f7f9fc;
+  width: 650px;
+  align-items: center;
+  gap: 3.5rem;
+
+  img {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+  }
+
+  p {
+    color: #1a34b8;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+}
+.reports_footer {
+  height: calc(100vh - 330px);
+  overflow: auto !important;
+}

@@ -1,0 +1,14 @@
+<nb-card class="mb-0">
+  <nb-card-header>
+    <h1 class="mb-0">Workflow Templates</h1>
+  </nb-card-header>
+  <nb-card-body class="p-1">
+    <div *ngIf="templateData">
+      <iframe
+        *ngIf="templateData.workflow_templates_link"
+        style="width: 100%; height: calc(100vh - 220px);"
+        [src]="templateData.workflow_templates_link | safe"
+      ></iframe>
+    </div>
+  </nb-card-body>
+</nb-card>

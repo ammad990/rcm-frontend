@@ -1,0 +1,60 @@
+<h5 class="mb-3">Bucket Color Labels: remove the color label (change it to no color)</h5>
+
+<div class="row mb-3">
+  <div class="offset-1 col-9">
+    <p class="font-18"><b>when a Bucket is paid</b> ($0.00) <b>or has a credit balance</b> (less than $0.00)</p>
+  </div>
+  <div class="col-2">
+    <nb-toggle [(checked)]="state1" (change)="switchChange(state1, 'state1')"></nb-toggle>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="offset-1 col-9">
+    <p class="font-18"><b>when a Bucket is paid</b> ($0.00) but <b>not</b> when it has a credit balance (less
+      than $0.00)</p>
+  </div>
+
+  <div class="col-2">
+    <nb-toggle [(checked)]="state2" (change)="switchChange(state2, 'state2')"></nb-toggle>
+  </div>
+</div>
+
+<div class="row">
+  <div class="offset-1 col-8">
+    <ul class="ml-n4 text-secondary fw-light">
+      <li>
+        With this setting turned on, the system will automatically change Bucket Color Labels to white (no color) when
+        <br>
+        the bucket is paid ($0.00 or credit balance). This helps keep your AR Aging clean and focused.
+      </li>
+      <li>
+        Leave this setting off, if you’re prefer to manually set Color Labels to white.
+      </li>
+      <li>
+        Background: when Users add a Color Label to a bucket (current, 30, 60 etc.) it will appear on your AR Aging
+        page.
+      </li>
+    </ul>
+  </div>
+  <div class="col-3 d-flex justify-content-center">
+    <div class="setting-gif-box">
+      <p class="text-uppercase text-center font-weight-bold mb-0">
+        How the color label will behave
+      </p>
+      <div class="text-center">
+        <img *ngIf="!state1 && !state2" class="" src="assets/gif/settings/color-label/both-switches-off.gif" alt="">
+        <img *ngIf="state1" class="" src="assets/gif/settings/color-label/top-switch-on.gif" alt="">
+        <img *ngIf="state2" class="" src="assets/gif/settings/color-label/bottom-switch-on.gif" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="offset-1 col-10">
+    <div class="text-center">
+      <button nbButton size="giant" [disabled]="!isChange" (click)="btnSaveNoteCounter()" status="primary">Save</button>
+    </div>
+  </div>
+</div>

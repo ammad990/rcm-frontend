@@ -1,0 +1,54 @@
+.myModal {
+  position: absolute;
+  top: 50%;
+  left: 36%;
+  margin-top: -50px;
+  margin-left: -50px;
+  width: 500px;
+  height: 200px;
+  background-color: #d9d9d9;
+}
+
+.modal-content {
+  background-color: #d9d9d9;
+  margin: auto;
+  padding: 20px;
+  border: 1px #d9d9d9;
+  color: #000000;
+  font-family: Open Sans, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.modalIsActive {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.btn-warning {
+  background-color: #ff708d;
+  border-color: #ff708d;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #3366ff;
+  color: #fff;
+  border-color: #3366ff;
+}
+
+.btn-primary:hover {
+  color: #fff;
+  background-color: #3366ff;
+  border-color: #3366ff;
+  opacity: 0.7;
+}
+
+.btn-warning:hover {
+  color: #fff;
+  background-color: #ff708d;
+  border-color: #ff708d;
+  opacity: 0.7;
+}

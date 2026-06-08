@@ -1,0 +1,19 @@
+<nb-icon icon="question-mark-circle-outline" [nbPopover]="templateRef" nbPopoverTrigger="hover"
+         nbPopoverAdjustment="clockwise" nbPopoverPlacement="bottom" class="help-icon"></nb-icon>
+
+<ng-template #templateRef>
+  <div class="p-2">
+    <p><b>Associated with</b></p>
+    <ul>
+      <li>This column tells you <b>what the Task is<br />
+          associated with</b>. A Task can associated with a<br />
+          Patient, Balance, Bucket (or other objects).</li><br />
+      <li>For Tasks associated with Balances or Buckets,<br />
+          the <b>dollar amount of the Balance or Bucket<br />
+          is highlighted with a grey shadow border</b>.<br />
+          So you know which amount the Task is<br />
+          associated with. (Scroll to the right to see the<br />
+          full AR Aging buckets for this Task.)</li>
+    </ul>
+  </div>
+</ng-template>

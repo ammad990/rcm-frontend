@@ -1,0 +1,57 @@
+<div class="status-picker-color-option-editing" [class.d-none]="draggable && color.readonly">
+  <div status="control" nbTooltip="Drag to re-order the colors. This only affects you view." class="status-picker-drag-handle position-relative"
+       *ngIf="draggable && !color.readonly">
+    <nb-icon icon="more-vertical-outline"></nb-icon>
+  </div>
+  <div class="status-picker-color-input-wrapper" [nbTooltip]="(disabledText) ? disabledText : '' " [nbTooltipTrigger]="(disabledText) ? 'hover' : 'noop'">
+    <button *ngIf="!draggable" [disabled]="color.readonly" nbButton size="tiny" [style]="{'background': color.hex_color }" class="icon"
+            [nbPopover]="colorPalette" nbPopoverPlacement="bottom" nbPopoverTrigger="click">
+      <i [ngClass]="{'icon-bucket': colorService.hexIsDask(color.hex_color), 'icon-bucket--dark': !colorService.hexIsDask(color.hex_color)}"></i>
+    </button>
+    <button *ngIf="draggable" [class.d-none]="draggable && color.readonly" nbButton size="tiny" [style]="{'background': color.hex_color }" class="icon">
+      <i [ngClass]="{'icon-bucket': colorService.hexIsDask(color.hex_color), 'icon-bucket--dark': !colorService.hexIsDask(color.hex_color)}"></i>
+    </button>
+    <input type="text" [disabled]="draggable || color.readonly" [class.d-none]="draggable && color.readonly" [(ngModel)]="color.label" (change)="inputLabelChange()">
+  </div>
+  <div class="status-picker-color-delete" *ngIf="!draggable">
+    <button nbButton size="tiny"
+            *ngIf="!color.readonly"
+            [nbTooltip]="color.total_uses ? 'You can\'t delete a label while in use' : ''"
+            [nbTooltipTrigger]="color.total_uses ? 'hover' : 'noop'"
+            status="seconday"
+            (click)="btnOnDeleteColorAction(color)">
+      <nb-icon icon="close-outline"></nb-icon>
+    </button>
+  </div>
+</div>
+
+<ng-template #colorPalette>
+    <nb-card class="mb-0 ">
+      <nb-card-body class="mb-0 p-2 w-340">
+        <div class="px-1 py-2 border-bottom border-light">
+          <div *ngFor="let base of colorPickerList" class="d-flex flex-wrap">
+            <div *ngFor="let pickerColor of base" class="colorPickerItem m-1"
+                 [nbTooltip]="(pickerColor.used) ? pickerColor.label : ''"
+                 [nbTooltipTrigger]="(pickerColor.used) ? 'hover' : 'noop'"
+                 nbButton status="primary"
+                 [ngStyle]="{'background': pickerColor.hex_color }"
+                 [ngClass]="{
+                 'disabled--dark': pickerColor.used && !colorService.hexIsDask(pickerColor.hex_color),
+                 'disabled': pickerColor.used && colorService.hexIsDask(pickerColor.hex_color),
+                 'checked--dark': pickerColor.hex_color === color.hex_color && !colorService.hexIsDask(color.hex_color),
+                 'checked': pickerColor.hex_color === color.hex_color && colorService.hexIsDask(color.hex_color)
+                 }"
+                 (click)="onChangeBucketColor(pickerColor)">
+            </div>
+          </div>
+        </div>
+      </nb-card-body>
+      <nb-card-footer class="p-0 color-label-footer border-0 d-block" *ngIf="colorList">
+        <div class="d-inline-block float-right">
+          <button nbButton size="tiny" class="px-0 pr-2 bg-transparent border-0">
+            Cancel
+          </button> 
+        </div>
+      </nb-card-footer>
+    </nb-card>
+</ng-template>

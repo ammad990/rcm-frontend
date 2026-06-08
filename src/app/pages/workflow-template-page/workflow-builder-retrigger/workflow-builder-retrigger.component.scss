@@ -1,0 +1,56 @@
+.radio-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.radio-input {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.radio-label {
+  font-size: 16px;
+}
+.trigger-disclaimer {
+  color: #db2c66;
+  font-size:12px;
+}
+.retrigger-help {
+  width: 455px;
+  margin: 5px;
+}
+.retrigger-help p {
+  font-size:15px;
+  margin:10px;
+}
+.retrigger-help ul li {
+  font-size:13px;
+}
+.retrigger-help a {
+  color: #4176dd;
+  font-weight:bold;
+  cursor: pointer;
+  text-decoration:none;
+}
+.custom-padding {
+  padding-left:17px;
+}
+.report-link {
+  cursor:pointer;
+  color:#3366ff;
+  text-decoration:none;
+}
+.customTop {
+  margin-top: -23px;
+}
+.custom-top-margin {
+  margin-top:-8px;
+}
+.margin-left-10 {
+  margin-left: 10px;
+}
+.help-icon {
+  cursor:pointer;
+}

@@ -1,0 +1,144 @@
+<nb-card class="p-0 mb-0 dashboardMainCard fullHeight" *ngIf="pageShow">
+  <nb-card-header class="d-flex flex-row align-items-center justify-content-between">
+    <div class="d-flex flex-row align-items-center">
+      <div class="d-flex align-items-center">
+        <h1 class="mr-4">Dashboard</h1>
+      </div>
+      <ngx-choose-facility
+        *ngIf="facilityList"
+        [facilities]="facilityList"
+        (onChecked)="onFacilityChecked($event)"
+        [checkedFacilities]="facilities" class="mr-5">
+      </ngx-choose-facility>
+    </div>
+    <div>
+      <button nbButton status="primary" [nbPopover]="subscribeByEmail" nbPopoverPlacement="bottom" nbPopoverTrigger="click"> <nb-icon icon="email-outline" pack="eva" style="font-size: 30px;"></nb-icon> Subscribe by email</button>
+    </div>
+  </nb-card-header>
+  <nb-card-body style="background-color: #ecf0f6;">
+    <div class="container-fluid">
+      <div class="row mb-4">
+        <div class="col-12"><ngx-ar-due-workflows></ngx-ar-due-workflows></div>
+      </div>
+
+      <div class="row mb-4" *ngIf="externalReports.length > 0">
+        <div class="col-12">
+          <div class="row">
+            <div [class]="colReport" class="pr-0" [nbSpinner]="isLoading"  nbSpinnerSize="giant" nbSpinnerStatus="primary">
+              <powerbi-report
+                #reportEmbed1
+                [embedConfig]="reportEmbedConfig"
+                cssClassName="reportClass"
+                [phasedEmbedding]="false"
+                [eventHandlers]="reportEventHandlers">
+              </powerbi-report>
+            </div>
+            <div [class]="colFilter" class="p-0 bg-white border border-secondary border-right-0 border-bottom-0">
+              <ngx-dashboard-filters *ngIf="facilityList && isReportLoaded" [glCodes]="glCodes" [facilityList]="facilityList" [choiceElementsPayerType]="payerTypes" [choiceElementsPayerName]="payerNames" (toggleFilterViewEmitter)="toggleFilterView()" (onSelectedSubFilters)="onSelectedSubFilters($event)"></ngx-dashboard-filters>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+       <div class="col-12">
+          <div class="row">
+            <div class="col-12 pr-0" [nbSpinner]="isLoading"  nbSpinnerSize="giant" nbSpinnerStatus="primary">
+              <powerbi-report
+                #reportEmbed2
+                [embedConfig]="taskCountReportEmbedConfig"
+                cssClassName="reportClass"
+                [phasedEmbedding]="false"
+                [eventHandlers]="taskCountReportEventHandlers">
+              </powerbi-report>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-6"><ngx-ar-per-workflow [defaultMassage]="defaultMessage" (onFeedback)="onFeedback($event)"></ngx-ar-per-workflow></div> <!-- 2 -->
+        <div class="col-6"><ngx-ar-buckets-workflow [defaultMassage]="defaultMessage" (onFeedback)="onFeedback($event)"></ngx-ar-buckets-workflow></div><!-- 4 -->
+        <div class="col-6"><ngx-ar-per-facility [defaultMassage]="defaultMessage" (onFeedback)="onFeedback($event)"></ngx-ar-per-facility></div><!-- 3 -->
+        <div class="col-6"><ngx-ar-facility-dashboard [defaultMassage]="defaultMessage" (onFeedback)="onFeedback($event)"></ngx-ar-facility-dashboard></div><!-- 6 -->
+        <div class="col-12"><ngx-ar-per-staff [defaultMassage2]="defaultMessage" ></ngx-ar-per-staff></div>
+        <div class="col-12 completeTaskTabs mb-4">
+          <nb-tabset>
+            <nb-tab tabTitle="Completed Tasks per Week (count)">
+              <ngx-completed-task-per-week [period]='"week"'></ngx-completed-task-per-week>
+            </nb-tab>
+            <nb-tab tabTitle="Completed Tasks per Month (count)">
+              <ngx-completed-task-per-week [period]='"month"'></ngx-completed-task-per-week>
+            </nb-tab>
+          </nb-tabset>
+        </div>
+        <!-- 5 -->
+        <div class="col-6"><ngx-ar-per-payer [defaultMassage]="defaultMessage" (onFeedback)="onFeedback($event)"></ngx-ar-per-payer></div><!-- 7 -->
+        <div class="col-6"><ngx-ar-per-task [defaultMassage]="defaultMessage" (onFeedback)="onFeedback($event)"></ngx-ar-per-task></div> <!-- 1 -->
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+<ng-template #supportWindow let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-header class="d-flex justify-content-between align-items-center">
+      <h1>Support</h1>
+      <button nbButton status="control" size="small" (click) = "ref.close()"><nb-icon pack="eva" icon="close"></nb-icon></button>
+    </nb-card-header>
+    <nb-card-body>
+      <ngx-support (onBackButton)="ref.close()"></ngx-support>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #subscribeByEmail>
+  <nb-card class="p-2 mb-0">
+    <nb-card-header class="p-0 mb-0">
+      <p class="mb-1"><b>Send this Dashboard to my email</b></p>
+    </nb-card-header>
+    <nb-card-body class="px-0 mb-0">
+      <div class="d-flex">
+        <div class="text-center mr-2" style="min-width: 40px;">
+          <nb-icon icon="email-outline" status="primary" pack="eva" style="font-size: 30px;"></nb-icon>
+        </div>
+        <div>
+          <div>
+            <nb-checkbox
+              (checkedChange)="commonService.currentUser.statistics_subscription = 1;
+             sendSubscription($event)" [checked]="commonService.currentUser.statistics_subscription === 1">
+              Everyday (6am CST)</nb-checkbox></div>
+          <div><nb-checkbox
+            (checkedChange)="commonService.currentUser.statistics_subscription = 2;
+             sendSubscription($event)" [checked]="commonService.currentUser.statistics_subscription === 2">
+            Weekly (Monday 6am CST)</nb-checkbox></div>
+          <div><nb-checkbox
+            (checkedChange)="commonService.currentUser.statistics_subscription = 3;
+             sendSubscription($event)" [checked]="commonService.currentUser.statistics_subscription === 3">
+            Monthly (last day of the month 6am CST)</nb-checkbox>
+          </div>
+        </div>
+      </div>
+    </nb-card-body>
+    <nb-card-footer class="px-0 mb-0">
+      <div class="d-flex">
+        <div class="mr-2 text-center" style="min-width: 40px;">
+          <nb-icon icon="info" status="primary" pack="eva" style="font-size: 30px;"></nb-icon>
+        </div>
+        <div>
+          <p>
+            This Dashboard will be emailed to your address: <br> {{commonService.currentUser.email}}.
+          </p>
+          <p>
+            To Update your email address: go to <a [routerLink]="['/pages/users']" class="text-primary text-decoration-none font-weight-bold">Users</a>
+            or <br> contact your Main Admin {{commonService.getUserName(commonService.mainAdmin.first_name, commonService.mainAdmin.last_name)}},
+            <br>
+            <a href="mailto:{{commonService.mainAdmin.parent_emails.length
+            > 0 ? commonService.mainAdmin.parent_emails[0]
+            : commonService.mainAdmin.email}}" class="text-primary text-decoration-none font-weight-bold">{{commonService.mainAdmin.parent_emails.length
+            > 0 ? commonService.mainAdmin.parent_emails[0]
+              : commonService.mainAdmin.email}}</a>
+          </p>
+        </div>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

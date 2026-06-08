@@ -1,0 +1,310 @@
+<nb-card class="vh-height create-task-popup mb-0">
+  <nb-card-header>
+    <div class="userHeader">
+      <h2>Create task</h2>
+    </div>
+  </nb-card-header>
+  <nb-card-body class="formScroll" [nbSpinner]="loading" nbSpinnerStatus="primary">
+    <form action="" [formGroup]="form" (ngSubmit)="onSubmit(form.value)" class="w-960">
+      <div class="row rowMargin">
+        <div class="col-6 pl-0">
+          <label class="d-block">
+            <b>What is this Task associated with? <span class="text-danger">*</span></b>
+            <img src="./assets/images/question-mark-circle-outline.svg" class="associationInfo" [nbPopover]="associationInfo" nbPopoverTrigger="hover" nbPopoverPlacement="right">
+          </label>
+          <div>
+            <nb-select placeholder="Select an option" formControlName="association" class="w-100 mw-100 mg-1 border" (selectedChange)="onAssociationChange()">
+              <nb-option value="resident">Patient</nb-option>
+              <nb-option value="balance">Balance</nb-option>
+              <nb-option value="bucket">Bucket</nb-option>
+              <nb-option value="facility" class="border-top">Facility</nb-option>
+              <nb-option value="payer">Payer</nb-option>
+              <nb-option value="payer_type">Payer Type</nb-option>
+              <nb-option value="company">Company</nb-option>
+              <nb-option value="employee">Employee</nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <div class="col-6 pr-0" *ngIf="displayResident()">
+          <label>
+            <b> Patient name <span class="text-danger">*</span></b>
+          </label>
+          <div *ngIf="!disabledResident; else residentInfo">
+            <div *ngIf="residentList">
+              <input #autoInputResidentData formControlName="residentData" nbInput type="text" (input)="onChangeResidentData()" placeholder="Start typing the name to search" [nbAutocomplete]="auto" class="w-100 mw-100 border" />
+              <nb-autocomplete #auto (selectedChange)="onSelectionChangeResidentData($event)" [handleDisplayFn]="viewHandle">
+                <nb-option *ngFor="let option of filteredOptions" [value]="{
+                    id: option.id,
+                    resident_id: option.resident_id,
+                    val:
+                      commonFunctions.getUserName(option.last_name, option.first_name, true) +
+                      (option.resident_id ? ' ' + option.resident_id + '' : '')
+                  }" [class.selected]="option.id === form.get('resident_id').value">
+                  <b>{{ commonFunctions.getUserName(option.last_name, option.first_name, true) }}</b>
+                  <span class="residentStyle">{{ (option.resident_id ? ' ' + option.resident_id + '' : '') }}</span>
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+            <div *ngIf="!residentList">
+              <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="mw-100 mb-0 input_spinner w-100">
+                <input nbInput disabled type="text" placeholder="Start typing the name to search" class="mw-100 w-100 h-42" />
+              </label>
+            </div>
+          </div>
+          <ng-template #residentInfo>
+            <div [nbSpinner]="residentTextLoaded" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="residentWrap">
+              <p *ngIf="residentList && checkedTaskName" class="residentText">{{ checkedTaskName }}</p>
+            </div>
+          </ng-template>
+        </div>
+        <div class="col-6 pl-0" *ngIf="displayBalance()">
+          <label class="d-block">
+            <b>Balance <span class="text-danger">*</span></b>
+          </label>
+          <div *ngIf="!isLoadingBalance">
+            <nb-select placeholder="Balance" formControlName="balance_id" class="w-100 mw-100 border" (selectedChange)="onBalanceChange($event)">
+              <nb-select-label *ngIf="selectedBalance">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ selectedBalance.payer.desc }}</div>
+                  <div class="balancePayerType">{{ selectedBalance.payer.type }}</div>
+                  <div class="balanceTotal">{{ transformNumber(selectedBalance.total, true) }}</div>
+                </div>
+              </nb-select-label>
+              <nb-option *ngFor="let balance of balanceList" [value]="balance.id">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ balance.payer.desc }}</div>
+                  <div class="balancePayerType">{{ balance.payer.type }}</div>
+                  <div class="balanceTotal">{{ transformNumber(balance.total, true) }}</div>
+                </div>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="isLoadingBalance">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="mw-100 mb-0 input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Balance" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <div class="col-6 pr-0" *ngIf="displayBucket()">
+          <label class="d-block">
+            <b>Bucket <span class="text-danger">*</span></b>
+          </label>
+          <div>
+            <nb-select placeholder="Bucket" formControlName="bucket_name" class="w-100 mw-100 border" (selectedChange)="onBucketChange($event)">
+              <nb-select-label *ngIf="selectedBucket">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ selectedBucket.desc }}</div>
+                  <div class="balanceTotal">{{ transformNumber(selectedBucket.total, true) }}</div>
+                </div>
+              </nb-select-label>
+              <nb-option *ngFor="let bucket of bucketList" [value]="bucket.name">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ bucket.desc }}</div>
+                  <div class="balanceTotal">{{ transformNumber(bucket.total, true) }}</div>
+                </div>
+              </nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <div class="col-6 pr-0" *ngIf="displayFacility()">
+          <label class="d-block">
+            <b>Facility name <span class="text-danger">*</span></b>
+          </label>
+          <div *ngIf="facilityList">
+            <nb-select placeholder="Select a facility" formControlName="facility_id" class="w-100 mw-100 border" (selectedChange)="onFacilityChange($event)">
+              <nb-option *ngFor="let facility of facilityList" [value]="facility.id">
+                <b>{{ facility.name }}</b>
+                <span class="residentStyle"> ({{ facility.code }})</span>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!facilityList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="mw-100 mb-0 input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select a facility" class="mw-100 h-42 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <div class="col-6 pr-0" *ngIf="displayPayer()">
+          <label class="d-block">
+            <b>Payer name <span class="text-danger">*</span></b>
+          </label>
+          <div *ngIf="payerList">
+            <nb-select placeholder="Select a payer" formControlName="payer_id" class="w-100 mw-100 border" (selectedChange)="onPayerChange($event)">
+              <nb-option *ngFor="let payer of payerList" [value]="payer.id">
+                <b>{{ payer.desc }}</b>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!payerList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="mw-100 mb-0 input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select a payer" class="mw-100 h-42 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <div class="col-6 pr-0" *ngIf="displayPayerType()">
+          <label class="d-block">
+            <b>Payer type <span class="text-danger">*</span></b>
+          </label>
+          <div *ngIf="payerTypeList">
+            <nb-select placeholder="Select a payer type" formControlName="payer_type_id" class="w-100 mw-100 border" (selectedChange)="onPayerTypeChange($event)">
+              <nb-option *ngFor="let payerType of payerTypeList" [value]="payerType.id">
+                <b>{{ payerType.name }}</b>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!payerTypeList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="mw-100 mb-0 input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select a payer type" class="mw-100 h-42 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <div class="col-6 colPadding" *ngIf="displayCompany()">
+          <div class="company-text">
+            <b>{{ user.company.name }}</b>
+            <input type="hidden" formControlName="company_id">
+          </div>
+        </div>
+        <div class="col-6 pr-0" *ngIf="displayEmployee()">
+          <label class="d-block">
+            <b>Employee <span class="text-danger">*</span></b>
+          </label>
+          <div *ngIf="staffList">
+            <nb-select placeholder="Select an Employee" formControlName="staff_id" class="w-100 mw-100 border" (selectedChange)="onEmployeeChange($event)">
+              <nb-option *ngFor="let staff of staffList" [value]="staff.id">
+                <b>
+                  {{ commonFunctions.getUserName(staff.first_name, staff.last_name) }}
+                </b>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!staffList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="mw-100 mb-0 input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select an Employee" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="row rowGap">
+        <div class="col-12 pr-0">
+          <label for="taskName">
+            <b>Task name <span class="text-danger">*</span></b>
+          </label>
+          <div>
+            <input #taskNameField id="taskName" nbInput formControlName="name" type="text" class="w-100 fullWidth border" maxlength="255" placeholder="What needs to be done" />
+          </div>
+        </div>
+      </div>
+      <div class="row rowGap">
+        <div class="col-12 pr-0">
+          <label for="taskDescription">
+            <b>Task description</b>
+            <span class="optional">
+              (optional)
+            </span>
+          </label>
+          <div>
+            <ngx-mention-note
+              [showTextEditor]="showTextEditor"
+              [parent]="this"
+              [width]="'852px'"
+              height="120px"
+              [initHTML]=""
+              (input)="onNoteChange(mentionNote.value)"
+              (htmlChange)="onNoteChange($event || mentionNote.value)"
+              (keydownControlEnter)="saveNote(mentionNote.value)"
+              formControlName="description"
+              #mentionNote
+              placeholder="Give detail about how it should be done.
+You can list steps or paste images, for example.
+Type @ to mention and notify someone."
+            ></ngx-mention-note>
+          </div>
+        </div>
+      </div>
+      <div class="row rowMargin mt-5">
+        <div class="col-auto pl-0">
+          <label>
+            <b>Assign to <span class="text-danger">*</span></b>
+          </label>
+          <div class="d-flex">
+            <input nbInput formControlName="position" type="hidden" class="w-100 " maxlength="30" />
+            <ngx-assign-to *ngIf="showAssignComponent" [facilityId]="selectedFacilityId" [positions]="positionList" [searchTerm]="searchTerm" (onUserSelect)="userSelect($event)"></ngx-assign-to>
+            <div disabled="true" class="d-flex pr-2 rounded border-1 justify-content-between select-button border" *ngIf="!showAssignComponent">
+              <span class="assign_text"> Who should do this Task?</span>
+              <nb-icon icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+            </div>
+
+            <nb-icon pack="eva" icon="question-mark-circle-outline"
+              [nbPopover]="assignToInfo" nbPopoverTrigger="hover"
+              nbPopoverPlacement="right" class="question-icon assign-to-info">
+            </nb-icon>
+          </div>
+          <!-- show file upload section -->
+
+          <div *ngIf="logsList && logsList.length > 0" class="mt-5">
+            <div *ngFor="let log of logsList; let index = index">
+                <ngx-attach-file-list *ngIf="log['category'] === 'Attach File'" [log]="log" class="mb-1" [currentUserId]="commonFunctions.currentUser.id" [uploadType]="log.type ?? fileUploadType" (onFail)="onTaskFileAttachFail()" (onFinish)="onTaskFileAttachFinish()" (onReplace)="onTaskFileAttach($event)" (onCancel)="onTaskFileAttachCancel()" (onDelete)="onTaskFileAttachDelete()" (logChange)="logsList[index] = $event" [page]="'task'"></ngx-attach-file-list>
+              </div>
+          </div>
+          <!-- file upload section-->
+        </div>
+        <div class="col-auto pl-0">
+          <div class="mb-3">
+            <label for="dueDate">
+              <b>Due date <span class="text-danger">*</span></b>
+            </label>
+            <div>
+              <input nbInput placeholder="Pick a Due Date" [nbDatepicker]="dueDatePiker" id="dueDate" formControlName="due_date" autocomplete="off" class="w-100 border" (input)="formatDate($event)" maxlength="10" />
+              <nb-datepicker #dueDatePiker [min]="today" [format]="config.dateFormat"></nb-datepicker>
+            </div>
+          </div>
+        </div>
+        <!-- Recurring Task -->
+        <ngx-recur-task *ngIf="form"
+          [form]="form"
+          [(isRecurringTask)]="isRecurringTask"
+          (isRecurringChange)="onRecurringChange($event)">
+        </ngx-recur-task>
+        <!--  -->
+        <div class="col-auto px-0">
+          <label for="inputZip" class="invisible">Label</label>
+          <ngx-attach-file currentType="Task" [disabled]="isAttachingFile" (onAttachFile)="sendNewFile($event)" [tooltip]="'Upload a file to attach to this Task (max. file size is 20MB)'"></ngx-attach-file>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-3">
+          <div class="d-flex mb-4">
+            <button nbButton class="mr-4 createButton" type="submit" status="success" [nbSpinner]="buttonSubmit" [disabled]="form.invalid || buttonSubmit"> Create task <nb-icon icon="plus-outline"></nb-icon>
+            </button>
+          </div>
+        </div>
+        <div class="col-9 pl-0 assignedInfo">
+          <div class="d-flex mb-4">
+            <p class="mb-0 taskInfo"> What happens next? This Task will appear in {{ your_prefix }} Task Inbox. {{ you_prefix }} will also be sent an email about this Task. Email reminders will sent 3 days before the Due date, and the day of the Due date, if the Task is still in progress. </p>
+          </div>
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+</nb-card>
+<ng-template #associationInfo>
+  <div class="associationInfoPopup">
+    <div class="font-weight-bold">Associated with</div>
+    <ul class="associationPoints">
+      <li> A Task can be <span class="font-weight-bold"> associated with a Patient, Balance, Bucket (or other objects). </span> Select which type of object you want the Task to be associated with. </li>
+      <li> For example, if you want to associate your Task with a particular Bucket, select "Bucket". Then select which Patient, which Balance and finally which particular Bucket to associate the Task with. </li>
+      <li> On the Task Inbox and Workflows page, the user will be able to see what the Task is associated with. </li>
+    </ul>
+  </div>
+</ng-template>
+<ng-template #assignToInfo>
+  <div class="associationInfoPopup">
+    <div class="font-weight-bold">Assign to</div>
+    <ul class="associationPoints">
+      <li> A Task can be assigned to only one user at a time. (After it's assigned it is possible to re-assign it to a different user if needed. For example, if the Task becomes the responsibility of another user.) </li>
+      <li> Search by name or by company position for the user you want to assign the task to. (Company positions are assigned to users on the <a class="no-decoration pointer" (click)="commonFunctions.redirectPage('/pages/users', true);onRedirect.emit(true)"> Users page <nb-icon class="bottom" icon="external-link-outline"></nb-icon>
+        </a>. </li>
+      <li> If you select a company position, then the task will be assigned to the least busy user who has that company position (meaning, the user with the lowest number of incomplete tasks.). This is very helpful if you don't know which specific user in that position to assign the Task to. </li>
+    </ul>
+  </div>
+</ng-template>

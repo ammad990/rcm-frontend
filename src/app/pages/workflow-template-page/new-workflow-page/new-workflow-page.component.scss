@@ -1,0 +1,41 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 1rem;
+  padding-right: 1rem;
+
+  .title {
+    min-width: 440px;
+  }
+  .list {
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      p {
+        font-weight: bold;
+      }
+    }
+  }
+}
+nb-card-body {
+  padding-right: 0;
+}
+.workflow-builder {
+  display: flex;
+
+  .card-list-container {
+    max-width: 440px;
+    min-width: 440px;
+  }
+  .form-builder {
+    padding: 1.5rem 3rem;
+    background-color: #f2f6ff;
+    padding-bottom: 1rem;
+    overflow: auto;
+    flex: 1;
+  }
+}
+nb-card-body {
+  padding-bottom: 0;
+}

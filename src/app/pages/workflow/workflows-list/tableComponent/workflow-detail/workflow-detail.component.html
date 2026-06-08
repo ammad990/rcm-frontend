@@ -1,0 +1,16 @@
+<div  class="width-238">
+  <div class="d-flex justify-content-between align-items-center break-word">
+  <p *ngIf="(rowData.description)" [nbPopover]="workflowDescription" nbPopoverTrigger="click" class="mb-0 size-13 twoLineColText pointer detail">
+    <span [innerHTML]="rowData.description | newTab"></span>
+  </p>
+  </div>
+</div>
+<ng-template #workflowDescription>
+  <nb-card class="mb-0 workflow-description">
+    <nb-card-body>
+      <p>
+        <span [innerHTML]="rowData.description | newTab"></span>
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

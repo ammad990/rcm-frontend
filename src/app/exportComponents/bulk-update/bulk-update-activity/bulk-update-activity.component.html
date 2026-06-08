@@ -1,0 +1,81 @@
+<div class="start-bulk-update border p-3" *ngIf="!editMode">
+  <span class="font-weight-bold d-block lbl-bulk-update">You are about to bulk update:</span>
+  <span class="d-block text-subtitle selection mt-3" *ngIf="!bucketColor && !mentionNoteText && !selectedWorkflowName">Nothing selected yet. Select a Color label, Note or Workflow above.</span>
+  <!-- Color Label -->
+  <div class="row m-0 mt-3" *ngIf="bucketColor">
+    <div class="col-4 p-0 py-2">
+      <span class="text-subtitle">Color Label:</span>                  
+    </div>
+    <div class="col-6 p-0">   
+      <div [ngStyle]="{'background': bucketColor }" [ngClass]="{'border border-dark': bucketColor === '#ffffff'}" class="rounded">
+        <div class="text-center selectedColorLabel" [ngClass]="colorLabelService.hexIsDask(bucketColor) ? 'text-white' :'text-dark' ">
+          <span [nbTooltip]="selectedColorLabel" status="primary" [innerHTML]="selectedColorLabel | ngxSummary | ngxHighlight: search"></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-2 cancel-selection">
+      <nb-icon
+        pack="eva" icon="close-circle-outline" class="text-danger"
+        nbTooltip = "Remove from Bulk update"
+        (click)="removeColorLabel.emit({hex_color: null , label: null})"
+      ></nb-icon>
+    </div>    
+  </div> 
+
+  <!-- Notes -->
+  <div class="row m-0 mt-3" *ngIf="mentionNoteText">
+    <div class="col-4 p-0 py-2">
+      <span class="text-subtitle">Note to be added:</span>                  
+    </div>
+    <div class="col-6 p-0 py-1">   
+      <p [innerHTML]="mentionNoteText" class="note-text m-0 pr-1"></p>
+    </div>
+    <div class="col-2 cancel-selection">
+      <nb-icon
+        pack="eva" icon="close-circle-outline" class="text-danger"
+        nbTooltip = "Remove from Bulk update"
+        (click)="removeNote.emit(null)"
+      ></nb-icon>
+    </div>
+  </div>
+  <!-- Worfklow -->
+  <div class="row m-0 mt-3" *ngIf="selectedWorkflowName">
+    <div class="col-4 p-0 py-0">
+      <span class="text-subtitle">Workflow:</span>                  
+    </div>
+    <div class="col-6 p-0 py-0">   
+      <p class="worfklow-text m-0 pr-1">{{selectedWorkflowName}} <span *ngIf="selectedWorkflowAttachedTo">({{selectedWorkflowAttachedTo}} Associated)</span></p>
+    </div>
+    <div class="col-2 cancel-selection lh-unset">
+      <nb-icon
+        pack="eva" icon="close-circle-outline" class="text-danger"
+        nbTooltip = "Remove from Bulk update"
+        (click)="removeWorkflow.emit(null)"
+      ></nb-icon>
+    </div>
+  </div>
+  <!-- Notes Read Status -->
+  <div class="row m-0 mt-3" *ngIf="noteReadStatus">
+    <div class="col-10 p-0 py-0">
+      <span class="text-subtitle">Make note counter be red color (mark it as un-read)</span>
+    </div>
+    <div class="col-2 cancel-selection lh-unset">
+      <nb-icon
+        pack="eva" icon="close-circle-outline" class="text-danger"
+        nbTooltip = "Remove notes unread status"
+        (click)="removeReadStatus.emit(null)"
+      ></nb-icon>
+    </div>
+  </div>
+  <!-- Footer text -->
+  <div class="row m-0 mt-2">
+    <span class="d-block text-subtitle mt-2" *ngIf="activeTab =='color label' && !bucketColor && (mentionNoteText || selectedWorkflowName)">To bulk update with a Color label at the same time, select a Color label above.</span>
+    <span class="d-block text-subtitle mt-2" *ngIf="activeTab =='note' && !mentionNoteText && (bucketColor || selectedWorkflowName)">To bulk update with a Note at the same time, select Note above.</span>
+    <span class="d-block text-subtitle mt-2" *ngIf="activeTab =='workflows' && !selectedWorkflowName && (bucketColor || mentionNoteText)">To bulk update with a Workflow at the same time, Trigger a Workflow above.</span>
+  </div>
+  <div class="d-flex justify-content-center">
+    <button nbButton size="medium" [disabled]="!bucketColor && !mentionNoteText && !selectedWorkflowName" (click)="setBulkUpdating.emit()" [ngClass]="(bucketColor || mentionNoteText || selectedWorkflowName) ? 'btn-bulk-update': 'btn-bulk-update-disabled'" class="bg-transparent mt-4 text-uppercase" >
+      {{isBulkUpdating ? 'Start' :'Stop'}} bulk updating
+    </button>
+  </div>
+</div>

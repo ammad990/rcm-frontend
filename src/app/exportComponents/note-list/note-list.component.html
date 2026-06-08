@@ -1,0 +1,263 @@
+<div class="row" nbSpinnerStatus="primary">
+  <div class="col-md-6 log-filters d-flex mb-3">
+    <button nbButton status="primary" (click)="newNote.show = true"
+      [disabled]="isAttachingFile"
+      nbTooltip="Create a note on this Bucket"
+      class="mr-0 pl-2"><nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> NOTE
+    </button>
+    <button nbButton status="primary" class="ml-2 pl-2"
+        (click)="onCreateTaskEmit()"
+        nbTooltip="Create a task on this Bucket"
+        [disabled]="isAttachingFile"><nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> TASK
+    </button>
+    <ngx-attach-file
+      *ngIf="attachAllowed"
+      currentType="Bucket"
+      [disabled]="isAttachingFile"
+      (onAttachFile)="sendNewFile($event)"
+    ></ngx-attach-file>
+    <ng-content></ng-content>
+  </div>
+  <div class="col-md-6 d-flex mb-3">
+    <label class="mb-0 w-285">
+      <nb-form-field>
+        <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+        <input
+          #textSearch
+          nbInput
+          fullWidth
+          [formControl]="searchControl"
+          class="form-control show-input-border search-field-m"
+          placeholder="Search notes ..." type="text"
+        >
+        <button *ngIf="searchControl.value && searchControl.value !== ''" nbSuffix nbButton ghost
+                (click)="toggleShowPassword()" class="p-0">
+          <nb-icon icon="close" pack="eva"></nb-icon>
+        </button>
+      </nb-form-field>
+    </label>
+    <nb-select
+      placeholder="Activity filter"
+      multiple
+      class="activitySelect pl-3 w-285"
+      [(selected)]="selectedItem"
+      (selectedChange)="onActivityFilter()" *ngIf="showFilter">
+      <nb-select-label>
+        Select Activity
+      </nb-select-label>
+      <div *ngFor="let note of noteService.notesStatuses;">
+        <nb-option [value]="note.value" *ngIf="note.isShow">
+          <hr *ngIf=" note.value === 'Task logs'">
+          <p class="d-flex justify-content-between w-100 mb-0">
+            {{note.title}}
+            <nb-icon
+              [pack]="note.icon.pack"
+              [icon]="note.icon.icon"
+              [ngStyle]="{'color': note.icon.color}"
+            ></nb-icon>
+          </p>
+        </nb-option>
+      </div>
+    </nb-select>
+
+    <nb-select
+      id="nbSelect"
+      placeholder="Activity filter"
+      multiple
+      class="pl-3 w-285"
+      *ngIf="singleBucket"
+      [(selected)]="selectedItem"
+      (selectedChange)="onBucketFilter()">
+      <nb-select-label>
+        Select Activity
+      </nb-select-label>
+      <nb-option *ngFor="let note of noteService.notesStatuses" [value]="note.isShow ? note.value : null"
+                 [ngClass]="{'d-none': !note.isShow,'topDivider': note.value === 'Bucket logs'}"  class="nb-option-detail">
+        <p class="d-flex justify-content-between w-100 mb-0" *ngIf="note.isShow">
+          <span>
+            {{note.title}}
+            <nb-icon
+              [nbPopover]="tooltips[note.value]"
+              nbPopoverTrigger="hint"
+              pack="eva"
+              icon="question-mark-circle-outline"
+              class="help-icon">
+          </nb-icon>
+          </span>
+
+          <nb-icon
+            [pack]="note.icon.pack"
+            [icon]="note.icon.icon"
+            [ngStyle]="{'color': note.icon.color}">
+          </nb-icon>
+        </p>
+      </nb-option>
+    </nb-select>
+  </div>
+  <div class="col-12">
+    <ngx-add-note
+      [showTextEditor] = "showTextEditor"
+      [facilityDetails]="facilityDetails"
+      [noteType]="'Bucket Notes'"
+      [isShow]="newNote.show"
+      [notePlaceholder]="notePlaceholder"
+      (onCancel)="newNote.show = false"
+      (onSubmit)="sendNewNote($event)"
+      (onCreateTask)="onTaskCreate.emit($event)"
+      [loading]="newNote.loading"
+      (noteChanged)="noteChanged.emit($event)"
+      [send]="newNote.send"
+    ></ngx-add-note>
+  </div>
+  <div class="col-12 notesListContainer">
+    <div *ngIf="logsList && logsList.length > 0; else emptyLogs" class="notesListBlock">
+      <div *ngFor="let log of logsList; let index = index;">
+        <ngx-attach-file-list *ngIf="log['category'] === 'Attach File'" [log]="log" class="mb-1"
+                         [currentUserId]="commonService.currentUser.id"
+                         [uploadType]="log.type ?? fileUploadType"
+                         (onFail)="onAttachFail()" (onFinish)="onAttachFinish()"
+                         (onReplace)="onBucketFileAttach.emit($event)"
+                         (onCancel)="onAttachCancel()" (onDelete)="onAttachDelete()"
+                         (logChange)="logsList[index] = $event"></ngx-attach-file-list>
+        <ngx-bucket-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Bucket Notes'" [log]="log" class="mb-1"
+                         [highlightNoteId]="focusNoteId"
+                         [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                         (logChange)="logsList[index] = $event" (createTask)="onTaskCreate.emit($event)" (loadNoteDetail)="loadBucketDetail.emit($event)"></ngx-bucket-note>
+        <ngx-balance-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Balance Notes'" [log]="log" class="mb-1"
+                          [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                          (logChange)="logsList[index] = $event" (createTask)="onTaskCreate.emit($event)" (loadNoteDetail)="loadBucketDetail.emit($event)"></ngx-balance-note>
+        <ngx-cart-resident-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Resident Notes'" [log]="log" class="mb-1"
+                                [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                                (logChange)="logsList[index] = $event" (createTask)="onTaskCreate.emit($event)" (loadNoteDetail)="loadBucketDetail.emit($event)"></ngx-cart-resident-note>
+        <ngx-card-note (noteChanged)="noteChanged.emit($event)" *ngIf="log['category'] === 'EMR Notes'" [log]="log" [isActivity]="true" class="mb-1"
+                       [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                       (logChange)="logsList[index] = $event"></ngx-card-note>
+        <ngx-card-task [importData]="importData" *ngIf="log['category'] === 'Task logs'" [log]="log" [statusList]="statusList"
+                       (onTaskOpen)="onTaskRedirect.emit($event)" class="mb-1"></ngx-card-task>
+        <ngx-card-comments (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Task Notes'" [log]="log"
+                           (onTaskOpen)="onTaskRedirect.emit($event)" class="mb-1"
+                           [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                           (logChange)="logsList[index] = $event" (createTask)="onTaskCreate.emit($event)" (loadNoteDetail)="loadBucketDetail.emit($event)"></ngx-card-comments>
+        <ngx-card-workflow *ngIf="log['category'] === 'Workflow logs'" [log]="log" class="mb-1"></ngx-card-workflow>
+        <ngx-bucket-log *ngIf="log['category'] === 'Bucket logs'" [log]="log" class="mb-1"></ngx-bucket-log>
+      </div>
+    </div>
+    <ng-template #emptyLogs>
+      <div class="my-4 col-12">
+        <p class="text-center">{{emptyLogsText}}</p>
+      </div>
+    </ng-template>
+  </div>
+  <div class="py-2">
+    <p *ngIf="hasDeleteNote" class="text-muted mx-3 mb-0 small"> There are deleted Notes associated with this Balance
+      that are no longer visible.</p>
+  </div>
+</div>
+<ng-template #confirmSaveNote let-data let-ref="dialogRef">
+  <ngx-edit-confirm-dialog (onClose)="ref.close()" [newMessage]="editingNote.message"
+                           (onSave)="editingNote.type && editingNote.type === 'bucket' ? editBucketNote($event, ref) : onEditNoteEvent( $event, ref)"></ngx-edit-confirm-dialog>
+</ng-template>
+
+<ng-template #balanceNotePopover>
+  <div class="p-3">
+    <p>See the notes entered on this Balance</p>
+    <ul>
+      <li>To see notes on <b>another</b> Balance, open that Balance Detail.</li>
+      <li>To see notes on <b>all</b> Balances, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketNotePopover>
+  <div class="p-3">
+    <p>See the notes entered on this Bucket.</p>
+    <ul>
+      <li>To see notes on <b>other</b> Buckets, open that Bucket Detail.</li>
+      <li>To see notes all on all Buckets, open the Patient page</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #residentNotePopover>
+  <div class="p-3">
+    <p>See the Patient-level notes on this Patient.</p>
+    <ul>
+      <li>To see <b>all</b> note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #emrNotePopover>
+  <div class="p-3">
+    <p>See the notes on this Balance that have been imported from your EMR software.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #taskNotePopover>
+  <div class="p-3">
+    <p> See the notes entered on Tasks associated with this Patient.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for this Bucket (e.g. changes in color label).</p>
+
+    <ul>
+      <li>
+        To see notes on <b>other</b> Buckets, open that Bucket Detail.
+      </li>
+      <li>
+        To see all logs for a Patient, open the Patient page.
+      </li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #taskLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Tasks (e.g. changes in task status or owner) associated with this Bucket.</p>
+
+    <ul>
+      <li>To see all logs for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #workflowLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Workflows (e.g. when it was triggered) associated with this Patient.</p>
+
+    <ul>
+      <li>To see all logs for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Bucket.</p>
+
+    <ul>
+      <li>To see file attachments on other Buckets, open that Bucket Detail.</li>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #balanceAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Balance.</p>
+
+    <ul>
+      <li>To see file attachments on other Balances, open that Balance Detail.</li>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>

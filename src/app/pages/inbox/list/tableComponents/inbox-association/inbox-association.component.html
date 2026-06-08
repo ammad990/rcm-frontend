@@ -1,0 +1,31 @@
+<div class="association-table-cell">
+  <p
+    class="mb-0 d-flex justify-content-center"
+    style="width: 138px"
+    *ngIf="!isBalanceOrBucket() || !isValid()"
+  >
+    {{ getAssociationName() }}
+  </p>
+  <p
+    class="mb-0 d-flex justify-content-center"
+    style="width: 138px"
+    *ngIf="isBalanceOrBucket() && isValid()"
+    [nbPopover]="balanceBucketPopup"
+    nbPopoverTrigger="hover"
+    nbPopoverPlacement="bottom"
+  >
+    {{ getAssociationName() }}
+  </p>
+</div>
+<ng-template #balanceBucketPopup>
+  <div class="p-2">
+    <div>
+      <b>{{ getValue() }}</b>
+    </div>
+    <div class="mt-2 balanceBucketText">
+      <a [routerLink]="" (click)="openBalanceOrBucket()">Click here</a> to open the {{ getBalanceOrBucket() }} detail.<br />
+      Or click the highlighted {{ getBalanceOrBucket() }} amount to<br />
+      the right.
+    </div>
+  </div>
+</ng-template>

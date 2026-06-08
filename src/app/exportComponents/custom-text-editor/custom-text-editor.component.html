@@ -1,0 +1,94 @@
+<div class="text-editor-toolbar">
+  <div class="text-editor-content">
+  <span >
+    <button class="toolbar-button {{ divId }}-toolbar-button-link"
+    nbTooltip="Insert link"
+    (mousedown)="$event.preventDefault();"
+    (click)="$event.preventDefault();addLink()"
+    >
+    <nb-icon icon="link-outline"></nb-icon>
+    </button>
+  </span>
+  <button  class="toolbar-button {{ divId }}-toolbar-button-bold"
+  (mousedown)="$event.preventDefault();"
+   (click)="$event.preventDefault();applyFormatting('bold')"
+   (mouseover)="focusArea(divId)" 
+    nbTooltip="Bold"
+    ><i class="fa-sharp fas fa-bold"></i>
+  </button>
+
+  <button class="toolbar-button {{ divId }}-toolbar-button-italic"
+  (mousedown)="$event.preventDefault();"
+   (click)="$event.preventDefault();applyFormatting('italic')"
+   nbTooltip="Italic"
+    ><i class="fas fa-italic"></i>
+  </button>
+
+  <button  class="toolbar-button {{ divId }}-toolbar-button-underline"
+  (mousedown)="$event.preventDefault();"
+   (click)="$event.preventDefault();applyFormatting('underline')"
+   nbTooltip="Underline"
+   ><i class="fas fa-underline"></i>
+ </button>
+
+ <button class="toolbar-button {{ divId }}-toolbar-button-ordered-list"
+  nbTooltip="Numbered list"
+  (click)="$event.preventDefault();applyFormatting('insertOrderedList')">
+    <i class="fas fa-list-ol"></i>
+  </button>
+
+  <button class="toolbar-button {{ divId }}-toolbar-button-unordered-list"
+  nbTooltip="Bullet list"
+  (click)="$event.preventDefault();applyFormatting('insertUnorderedList')"
+  >
+  <i class="fas fa-list"></i>
+  </button>
+</div>  
+</div>
+<ng-template #addLinkPopup >
+  <nb-card class="mb-0 link-width" (click)="$event.stopPropagation()">
+    <nb-card-header class="card_header">
+    <div class="d-flex justify-content-end">
+    <span
+          nbTooltip="Close"
+          nbButton size="small" status="basic" class="close-bg m-t" (click) = "$event.preventDefault();closeDialog()"><nb-icon pack="eva" icon="close" class="close-color"></nb-icon></span>
+    </div>
+    
+  </nb-card-header>
+    <nb-card-body class="p-2">
+      <div class="add-link-dialog">
+        <h5 class="switch_heading">
+      Edit Link
+    </h5>
+    <form [formGroup]="addLinkForm" class="link-form">
+        <div class="form-group">
+            <label for="link_text" class="form-label">Text to display:</label>
+            <input id="link_text" type="text" formControlName="text" class="form-input">
+        </div>
+        <div class="form-group mb-0">
+            <label for="link_url" class="form-label"><b>To what URL should this link go?</b></label>
+            <input id="link_url" type="text" formControlName="url" class="form-input" >
+            <span class="link_area"><a class="test_link" (click)="$event.preventDefault();testLink()">Test this link</a></span>
+        </div>
+        
+        <p class="link_detail">
+          <b>Not sure what to put in the box?</b> First, find the page on the web that you want to link to. (A search engine might be useful.) Then, copy the web address from the box in your browser's address bar, and paste it into the box above.
+        </p>
+        <div class="form-actions">
+            <button class="btn" (click)="$event.stopPropagation();$event.preventDefault();closeDialog()">Cancel</button>
+            <button id="select-link-btn" class="btn" (click)="$event.stopPropagation();$event.preventDefault();addLinkToEditor()"
+            [ngClass]="{ 'btn-secondary': addLinkForm.invalid, 'btn-primary': !addLinkForm.invalid }"
+            [disabled]="addLinkForm.invalid"
+            >OK</button>
+        </div>
+    </form>
+</div>
+</nb-card-body>
+</nb-card>
+</ng-template>
+
+
+
+
+
+

@@ -1,0 +1,17 @@
+<div class="d-flex justify-content-end">
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [columnName]="column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    (onSorting)="onSort($event.type)"
+    [showDateFilter]="showDateFilter"
+    [selectedDateFilter]="dateFilter"
+    [choiceDates]="availableDueDates"
+    [selectedChoiceDate]="selectedDueDates"
+    [previousChoiceDates]="selectedDueDates"
+    (onDateFilterEmit)="onDateFilter($event)"
+    (onClearFilter)="onClearFilter($event)"
+  >
+  </ngx-column-filter>
+</div>

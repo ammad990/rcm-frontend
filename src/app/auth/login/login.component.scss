@@ -1,0 +1,57 @@
+.tips-container {
+  border-left: 2px solid #f6f6f6;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 15px;
+}
+.logo {
+  background-color: #1a34b8;
+  border-radius: 10px;
+}
+.text-gray {
+  color: gray;
+}
+.chooseCompanyDialog {
+  min-height: 300px;
+  min-width: 700px;
+  margin-bottom: 0;
+  .chooseCompanyItem {
+    &:hover {
+      background-color: #2f4482 !important;
+      color: #ffffff !important;
+    }
+  }
+}
+::ng-deep .nb-theme-corporate nb-auth-block {
+  max-width: 90%;
+  //margin-top: 0!important;
+}
+form {
+  max-width: 400px;
+  margin: 0 auto;
+}
+::ng-deep .nb-theme-corporate nb-auth {
+
+  .text-gray {
+    color: gray;
+  }
+  .back-link {
+    display: none !important;
+  }
+  nb-layout-column {
+    padding: 0!important;
+    nb-card {
+      height: 100vh!important;
+    }
+  }
+}
+.error-message {
+  color: red;
+  font-size: 12px;
+  position: absolute;
+  top: 65px;
+  left: 0;
+  margin-bottom: 0;
+}

@@ -1,0 +1,10 @@
+<h2>Balance associated</h2>
+<ul>
+  <li>Select this option if the Tasks in the <b>Workflow should be associated with Balances.</b> A Balance is a row on the  <a [routerLink]="['/pages/ar-aging']" target="_blank">AR Aging page</a>.  It is the dollar amount owed by a Payer, for a particular Patient, for all DOS (dates of service).</li>
+  <li>For example, a <b>Medicaid Aging workflow or Medicare Aging workflow</b>, which are associated with Balances.</li>
+  <li>Select this option if the Tasks in the Workflow are <b>related to a whole Balance (and relevant to all the Buckets in that Balance)</b>.  If you want the workflow to be associated with a <b>particular Bucket</b> (say, the 90-day bucket) of a Balance (rather than on the total Balance which is the sum of all the Buckets e.g. Current, 30-day, 60-day, 90-day etc), then select Bucket-based workflow.</li>
+</ul>
+<button nbButton status="primary" size="medium" class="next-step" (click)="nextStep()">
+  Next step
+  <nb-icon icon="chevron-right-outline" pack="eva"></nb-icon>
+</button>

@@ -1,0 +1,57 @@
+<nb-card class="mb-0">
+  <nb-card-header class="p-0 border-0">
+    <h2 class="mb-3">Bulk add Notes 
+      <span>
+        <nb-icon pack="eva" icon="question-mark-circle-outline" class="help-icon" [nbPopover]="bulkNotesPopover"
+      nbPopoverClass="multi-bucket-popover" nbPopoverTrigger="hover" nbPopoverPlacement="right">
+      </nb-icon>
+      </span>
+    </h2> 
+  </nb-card-header>
+  <nb-card-body class="px-1 py-2 overflow-hidden">
+    <div class="row">
+      <div class="col-12">
+        <ngx-mention-note
+          [showTextEditor]="showTextEditor"
+          [placeholder]="notePlaceholder"          
+          [height]="'85px'"
+          (input)="onNoteChange(mentionNoteCreate.value)"
+          (htmlChange)="onNoteChange($event || mentionNoteCreate.value)" 
+          [bulkAddNote]= "true"
+          [initHTML]="existingNoteInput"  
+          #mentionNoteCreate
+        ></ngx-mention-note>
+      </div>
+    </div>
+    <div class="row" (click)="$event.stopPropagation()">
+      <div class="col-12">
+        <label class="red-checkbox">
+          <nb-checkbox status="basic" [checked]="existingNoteReadStatus" (checkedChange)="changeReadStatus($event)">
+            <span class="read-text">
+          Make note counter be red color (mark it as un-read)
+          Like this <span class="badge badge-red">1</span>
+          ,instead of this <span class="badge badge-white">1</span>
+        </span>
+        </nb-checkbox>
+      </label>
+      </div>
+    </div>
+</nb-card-body>
+</nb-card>     
+
+<ng-template #bulkNotesPopover>
+  <nb-card class="mb-0">
+    <nb-card-body class="mb-0 py-2 px-3 multi-bucket-font">
+      <span class="d-block">Select what to bulk update on Balances and Buckets.  (You can select to bulk add Color labels and Notes at the same time.) </span>
+      <span class="my-3 d-block"><b>To add notes to multiple amounts: </b></span>
+      <ol class="pl-3">
+        <li><b>Type a Note</b> below.</li>
+        <li>Click <b>START BULK UPDATING</b> below</li>
+        <li><b>Click on Bucket amounts</b> on the AR Aging to add the note text.</li>
+        <li><b>Stop adding notes</b> by clicking the <b>Stop bulk updating</b> below (or <b>press Escape</b> on your
+          keyboard).
+        </li>
+      </ol>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

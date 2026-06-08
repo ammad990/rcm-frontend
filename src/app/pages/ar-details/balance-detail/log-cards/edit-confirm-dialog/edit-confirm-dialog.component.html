@@ -1,0 +1,15 @@
+<nb-card style="width: 500px;">
+  <nb-card-body class="mb-0  pt-4">
+    <div class="d-flex justify-content-end position-absolute" style="top: 5px; right: 5px; z-index: 100;">
+      <button
+        nbTooltip="Close and mark Notes as read. (To leave the Notes as un-read, click anywhere outside of this popup.)"
+        nbButton size="tiny" status="basic" (click) = "onClose.emit(true)"><nb-icon pack="eva" icon="close"></nb-icon></button>
+    </div>
+    <h4> <b> {{message === '' ? 'Are you sure you want to delete this note?' : 'Confirm edit note to:'}}</b></h4>
+    <p *ngIf="message">{{message}}</p>
+  </nb-card-body>
+  <nb-card-footer class="d-flex justify-content-between">
+    <button nbButton status="basic" size="small" (click)="onClose.emit(true)">Cancel</button>
+    <button nbButton [nbSpinner]="isLoading" class="confirm-button" nbSpinnerStatus="primary" [status]="message === '' ? 'danger': 'primary'"  size="small" (click)="onSaveClick(message)" [disabled]="(buttonDisabled)">{{message === '' ? 'Delete': 'Save'}}</button>
+  </nb-card-footer>
+</nb-card>

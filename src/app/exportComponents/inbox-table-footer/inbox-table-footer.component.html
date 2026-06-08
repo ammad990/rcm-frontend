@@ -1,0 +1,116 @@
+<table
+  *ngIf="inboxPageData"
+  class="inbox-table d-block customTable customtableFooter"
+  [ngClass]="hideColumns"
+>
+  <thead >
+    <tr *ngFor="let item of inboxPageData?.customTotal" class="footer-inbox">
+      <!-- Dynamic leading columns -->
+
+        <ng-container
+          *ngFor="let col of footerCols; trackBy: trackByColId"
+        >
+          <!-- all footer cols except the last visible one -->
+          <th
+            *ngIf="col.id !== lastVisibleFooterId"
+            class="angular2-smart-th {{ col.id }} {{ col.id }}-table-head no-border"
+          ></th>
+
+          <!-- the last footer-visible col shows the Subtotal Title text -->
+          <th
+            *ngIf="col.id === lastVisibleFooterId"
+            class="angular2-smart-th {{ col.id }} {{ col.id }}-table-head text-break"
+          >
+            {{ item.row_title }}
+            <span style="font-weight: normal">{{ item.row_subtitle }}</span>
+          </th>
+        </ng-container>
+
+
+      <!-- total -->
+      <th
+        class="angular2-smart-th total ar-table-head"
+        [nbPopover]="customTotalPopup"
+        nbPopoverPlacement="right"
+        nbPopoverAdjustment="clockwise"
+        [nbPopoverContext]="{ title: item.row_title }"
+        nbPopoverTrigger="hover"
+        [ngClass]="{ darkgrey: item.row_title === 'Subtotal' }"
+      >
+        <p class="px-3 mb-0 text-right">
+          <span class="d-block">{{ setCustomItem(item.balance) }}</span>
+        </p>
+      </th>
+
+      <!-- current -->
+      <th
+        class="angular2-smart-th current text-center ar-table-head"
+        [ngClass]="{ darkgrey: item.row_title === 'Subtotal' }"
+      >
+        <p class="px-3 mb-0 text-right">
+          <span class="d-block">{{ setCustomItem(item.current) }}</span>
+        </p>
+      </th>
+
+      <!-- BASE BUCKETS: up to 360 -->
+      <ng-container *ngFor="let bucket of baseBuckets">
+        <th
+          class="angular2-smart-th ar-table-head right-align bucket_{{ bucket }} col-bucket_{{ bucket }}"
+          [ngClass]="{ darkgrey: item.row_title === 'Subtotal' }"
+        >
+          <p class="px-3 mb-0 text-right">
+            <span class="d-block">{{ setCustomItem(item['bucket_' + bucket]) }}</span>
+          </p>
+        </th>
+      </ng-container>
+
+      <!-- EXTRA BUCKETS: only when is24BucketCompany() -->
+      <ng-container *ngIf="commonService.is24BucketCompany()">
+        <ng-container *ngFor="let bucket of extraBuckets">
+          <th
+            class="angular2-smart-th ar-table-head right-align bucket_{{ bucket }} col-bucket_{{ bucket }}"
+            [ngClass]="{ darkgrey: item.row_title === 'Subtotal' }"
+          >
+            <p class="px-3 mb-0 text-right">
+              <span class="d-block">{{ setCustomItem(item['bucket_' + bucket]) }}</span>
+            </p>
+          </th>
+        </ng-container>
+      </ng-container>
+
+    </tr>
+  </thead>
+</table>
+
+<!-- popover template unchanged -->
+<ng-template #customTotalPopup let-data>
+  <nb-card class="mb-0 width-400">
+    <nb-card-body class="p-2">
+      <div class="customTotalPopup" *ngIf="data.title == 'Total'">
+        <p class="heading"><b>{{ data.title }}</b></p>
+        <p></p>
+        <p>The Total row shows <b>the sum of the amounts in each column for all results (rows) on all pages.</b></p>
+        <br />
+        <p>Note: if an amount appears on multiple rows, it will be added multiple times to this Total.</p>
+        <br />
+        <p>The Total will <b>update</b> if you:</p>
+        <ul class="pl-4">
+          <li><b>Update your filter or search criteria</b> in the column headings. For example, if you select a different Payer Type.</li>
+        </ul>
+      </div>
+      <div class="customTotalPopup" *ngIf="data.title == 'Subtotal'">
+        <p class="heading"><b>{{ data.title }}</b></p>
+        <p></p>
+        <p>The Subtotal row shows <b>the sum of the amounts in each column for all results (rows) currently displayed on this page.</b></p>
+        <br />
+        <p>Note: if an amount appears on multiple rows, it will be added multiple times to this Subtotal.</p>
+        <br />
+        <p>The Subtotal will <b>update</b> if you:</p>
+        <ul class="pl-4">
+          <li>Go to a <b>different page of results</b></li>
+          <li><b>Update your filter or search criteria</b> in the column headings. For example, if you select a different Payer Type.</li>
+        </ul>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

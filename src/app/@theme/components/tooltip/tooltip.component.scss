@@ -1,0 +1,89 @@
+.custom-tooltip {
+  position: fixed;
+  background-color: #151a30;
+  border-radius: 4px;
+  color: #ffffff;
+  padding: 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0;
+  z-index: 999999;
+
+  &::before {
+    content: '';
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  &--visible {
+    opacity: 1;
+    transition: opacity 300ms;
+  }
+
+  &--warning {
+    background-color: #ffaa00;
+    color: black;
+
+    &::before {
+      border: 10px solid #ffaa00;
+    }
+  }
+
+  &--default {
+    background-color: #151a30;
+    color: white;
+
+    &::before {
+      border: 10px solid #151a30;
+    }
+  }
+
+  &--bottom {
+    transform: translateX(-50%);
+    margin-top: 7px;
+
+    &::before {
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-top: none;
+      left: calc(50% - 5px);
+      top: -8px;
+    }
+  }
+
+  &--top {
+    transform: translate(-50%, -100%);
+    margin-bottom: 7px;
+
+    &::before {
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-bottom: none;
+      left: calc(50% - 8px);
+      bottom: -9px;
+    }
+  }
+
+  &--left {
+    transform: translate(-100%, -50%);
+    margin-right: 7px;
+    white-space: nowrap;
+
+    &::before {
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      border-right: none;
+      right: -8px;
+      top: calc(50% - 9px);
+    }
+  }
+
+  &--dynamic {
+    margin-left: 20px;
+
+    &::before {
+      display: none;
+    }
+  }
+}

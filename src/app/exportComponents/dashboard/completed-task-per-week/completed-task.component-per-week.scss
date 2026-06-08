@@ -1,0 +1,71 @@
+::ng-deep {
+  .completedTasks {
+    min-height: 120px;
+    .cT-roleSelect {
+      min-width: 150px;
+    }
+    .cT-searchInput {
+      min-width: 200px;
+      border: 1px solid #e4e9f2;
+    }
+  }
+  angular2-smart-table.completeTaskTable table tr.angular2-smart-titles th {
+    max-width: 110px;
+    min-width: 110px;
+    text-align: center;
+
+    &.totalColumn {
+      max-width: 100px;
+      min-width: 100px;
+      white-space: break-spaces;
+      padding: 5px 15px 5px 5px!important;
+      a {
+        padding: 0 !important;
+        &::after {
+          right: 5px!important;
+        }
+      }
+    }
+    &.name {
+      max-width: 140px;
+      min-width: 140px;
+    }
+    a:hover {
+      text-decoration: none;
+    }
+  }
+  angular2-smart-table-pager {
+    margin-top: 50px;
+    min-height: 44px;
+  }
+  .ct-tablePosition {
+    position: absolute;
+    left: 0;
+    bottom: 63px;
+  }
+  .ct-totalTable {
+    width: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+    .name {
+      width: 143.5px;
+      min-width: 143.5px;
+    }
+    .total {
+      width: 100px;
+      min-width: 100px;
+    }
+    .chart {
+      padding: 0 1px;
+    }
+    td {
+      padding: 0 5px;
+      text-align: right;
+      width: 110px;
+      min-width: 110px;
+      border: 1px solid #edf1f7;
+      font-weight: bold;
+      font-size: 13px;
+    }
+  }
+}

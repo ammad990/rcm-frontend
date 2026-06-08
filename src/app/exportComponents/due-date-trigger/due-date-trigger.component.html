@@ -1,0 +1,44 @@
+<ng-container (click)="$event.stopPropagation()" *ngIf="items.due_date || !disabled">
+  <nb-card class="select-trigger-card m-0">
+    <nb-card-body class="card-container">
+      <div class="container-selectors">
+          <div class="container-days-selector">
+            <div class="container-input"
+             [ngClass]="{ 'error-border': items.due_date === null && !disabled }"
+             ngxTooltip="Enter the number of days. Can be any number from 1 to 2,000.">
+              <input
+                [disabled]="disabled"
+                class="number_input"
+                type="number"
+                [(ngModel)]="items.due_date"
+                (blur)="onChangeTriggerDays(items.due_date)"
+                min="1"
+                max="2000"
+              />
+              <div class="arrows" (click)="$event.stopPropagation()">
+                <nb-icon class="custom-arrow" icon="chevron-up-outline" (click)="$event.stopPropagation();plusNumberDays(items.due_date)"></nb-icon>
+                <nb-icon class="custom-arrow" icon="chevron-down-outline" (click)="$event.stopPropagation();minusNumberDays(items.due_date)"></nb-icon>
+              </div>
+            </div>
+            <span class="description">days from when</span>
+          </div>
+          <div class="container-days-selector">
+            <span class="description">this</span>
+            <nb-select placeholder="Select a trigger"
+             size="tiny"
+             class="task_type"
+            [(selected)]="items.due_date_type"
+            (selectedChange)="onSelectChange($event)"
+            [disabled]="disabled"
+            >
+        <nb-option value="task" (click)="$event.stopPropagation()">Task</nb-option>
+        <nb-option value="workflow" (click)="$event.stopPropagation()">Workflow</nb-option>
+      </nb-select>
+            <span class="description">triggers</span>
+          </div>
+        </div>
+    </nb-card-body>
+  </nb-card>
+</ng-container>
+<ng-container (click)="$event.stopPropagation()" *ngIf="!items?.due_date && disabled">
+</ng-container>

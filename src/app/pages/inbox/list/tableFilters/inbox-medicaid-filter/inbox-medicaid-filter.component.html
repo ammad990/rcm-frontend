@@ -1,0 +1,15 @@
+<div class="d-flex justify-content-between" style="width: 207px">
+  <div class="text-center px-3 filter-summery">
+    {{column.title}}
+  </div>
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    [choiceElements]="choiceElements"
+    [selectedChoiceElement]="checkedChoiceElements"
+    (onChoiceChecked)="onSelectionChange($event)"
+    (onSorting)="onSortSet($event.type)"
+    [pageName]="'inbox'"
+  ></ngx-column-filter>
+</div>

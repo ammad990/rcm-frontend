@@ -1,0 +1,15 @@
+<nb-form-field>
+  <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+  <input
+    #textSearch
+    nbInput
+    fullWidth
+    [ngClass]="inputClass"
+    [formControl]="inputControl"
+    class="form-control filter-{{column.title}}"
+    [placeholder]="column.title"
+    type="text">
+  <button *ngIf="inputControl.value && inputControl.value !== ''" nbSuffix nbButton ghost (click)="toggleShowPassword()" class="p-0">
+    <nb-icon [icon]="'close'" pack="eva"></nb-icon>
+  </button>
+</nb-form-field>

@@ -1,0 +1,204 @@
+@import '../mention-note/mention-note-span';
+
+.bell-icon {
+  width: auto;
+  height: 40px;
+}
+
+::ng-deep {
+  .notification-window {
+    position: fixed !important;
+    right: 0;
+    top: 0;
+    width: 600px;
+    height: 100%;
+    box-shadow: -12px 0 8px -4px rgba(31, 73, 125, 0.2);
+
+    nb-spinner {
+      background-color: transparent !important;
+      height: 90vh;
+    }
+
+    nb-card {
+      width: 600px;
+      height: 100%;
+
+      .notification-header {
+        height: 48px;
+        color: #ffffff;
+        background: #3366ff;
+        font-family: Open Sans;
+        font-size: 16px;
+        font-weight: 700;
+
+        .notification-close {
+          position: absolute;
+          right: 5px;
+        }
+      }
+
+      .notification-message {
+        height: 70px;
+        word-wrap: break-word;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+      }
+    }
+  }
+
+  .notification-filter {
+    ::ng-deep {
+      nb-card {
+        width: 350px;
+        position: absolute;
+        left: -40px;
+        top: -10px;
+        border: 1px solid #e4e9f2 !important;
+      }
+      .arrow {
+        display: none;
+      }
+      .mention-symbol {
+        color: #3366ff;
+      }
+      .filter-info {
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list */
+        position: initial;
+        width: 1em;
+        transform: none;
+        line-height: 0.75;
+        font-size: 1.4em;
+      }
+    }
+  }
+
+  .notification-action {
+    ::ng-deep {
+      nb-card {
+        width: 250px;
+        position: absolute;
+        left: -45px;
+        top: -10px;
+        border: 1px solid #e4e9f2 !important;
+      }
+      .arrow {
+        display: none;
+      }
+    }
+  }
+
+
+  .overlay-backdrop:has(+ div > div.notification-window) {
+    background: none !important;
+  }
+}
+
+.contentWrapper {
+  min-height: 75vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.mark-section {
+  background: #edf1f7;
+  height: 52px;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+}
+
+.mark-read {
+  text-decoration: none;
+  color: #274bdb !important;
+  cursor: pointer;
+}
+
+.unread {
+  background-color: #ffffff;
+  font-weight: 700;
+}
+
+.read {
+  background-color: #f7f9fc;
+}
+
+.notification-icon {
+  width: 50px;
+}
+
+.task-note {
+  font-size: 40px;
+  color: #0095ff;
+}
+
+.balance-note {
+  font-size: 40px;
+  color: #d24343;
+}
+
+.task-mention {
+  font-size: 40px;
+  color: #4f43d2;
+}
+
+.bucket-note {
+  font-size: 40px;
+  color: #3366ff;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.external-link {
+  font-size: 80%;
+  font-weight: 400;
+}
+
+.notification-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+.notification-heading {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 32px;
+  text-align: center;
+  color: #8f9bb3;
+}
+
+.notification-content {
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  color: #8f9bb3;
+  margin-top: 40px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  padding: 12px 15px;
+  border-bottom: 3px solid #dee2e6;
+  & .action-buttons {
+    background: #f7f9fc;
+    border: 1px solid #a6c1ff;
+    color: #3366ff;
+    border-radius: 2px;
+    padding: 5px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 10px;
+    &:focus {
+      outline: none;
+    }
+  }
+}

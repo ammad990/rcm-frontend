@@ -1,0 +1,25 @@
+::ng-deep {
+  .checkboxSearch {
+    border-color: #8f9bb3!important;
+  }
+  .chooseUserBtn {
+    min-width: 200px;
+  }
+
+  .chooseBlock {
+    max-height: 500px;
+    overflow-y: scroll;
+    width: 350px;
+    ::-webkit-scrollbar {
+      width: 10px!important;
+    }
+    ::-webkit-scrollbar-track {
+      width: 10px!important;
+    }
+    ::-webkit-scrollbar-thumb {
+      width: 10px!important;
+      border-radius: 10px!important;
+    }
+
+  }
+}

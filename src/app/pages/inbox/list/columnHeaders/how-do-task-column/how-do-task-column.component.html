@@ -1,0 +1,25 @@
+<div class="howToDoInfo">
+  <img src="./assets/images/question-mark-circle-outline.svg" width="24" height="24" alt="How To Do Task Icon"
+       [nbPopover]="templateRef" nbPopoverTrigger="hover" nbPopoverAdjustment="clockwise" nbPopoverPlacement="bottom"/>
+  <ng-template #templateRef>
+    <div class="content">
+      <p><b>How to do this Task</b></p>
+      <p>This column shows more detailed instructions how to do this Task.</p>
+      <ul>
+        <li>
+          If the <b>Task is part of a Workflow</b>,
+          you can see all the Workflow Tasks and their How To's on the
+          <a class="text-primary" id="workflowTemplateNav">
+            Workflow Templates</a> page.
+          (You can see if it’s part of a Workflow, by looking at the far left
+          column labelled "Workflow".)
+        </li>
+        <li>
+          How To's can be added or edited by your Main Admin(s): {{ mainUserName }}
+          ({{ mainUserPhone }}),
+          <a class="text-primary" href="mailto:{{ mainUserEmail }}">{{ mainUserEmail }}</a>
+        </li>
+      </ul>
+    </div>
+  </ng-template>
+</div>

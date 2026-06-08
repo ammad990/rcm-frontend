@@ -1,0 +1,46 @@
+<div class="w-100">
+   <div class="editor-container">
+    <div
+      id="{{ editorId }}"
+      contenteditable="true"
+      nbInput
+      type="text"
+      fullWidth
+      [class.imageResizeble]="imageResizeble"
+      class="ng-pristine ng-valid input-full-width size-medium status-basic shape-rectangle nb-transition ng-touched isResizable imageSpan imageNoteDiv editor"
+      reflect-full-width
+      ng-reflect-is-disabled="false"
+      (input)="updateText($event.target.innerHTML)"
+      (keyup)="updateText($event.target.innerHTML)"
+      (keydown.Tab)="false"
+      (click)="clickMentionDiv($event)"
+      (keydown.control.enter)="pressControlEnter($event)"
+      [attr.data-ph]="placeholder"
+      [style.width]="width"
+      (paste)="onPaste($event)"
+      [style.height]="height"
+      (click)="showEditor(editorId)"
+      (keyup)="saveCursorPosition()"
+      #imageNoteDiv
+    ><ng-content></ng-content>
+    </div>
+  </div>
+    <div class="text-editor-toolbar" *ngIf="showTextEditor">
+      <ngx-custom-text-editor
+      [eventPress]="eventPress"
+      [divClass]="editorClass"
+      [divId]="editorId"
+      [savedRange] = "savedRange"
+      >
+      </ngx-custom-text-editor>
+  </div>
+</div>
+
+<ng-image-fullscreen-view
+    [images]="imageObject"
+    [show]="showFullScren"
+    (close)="closeEventHandler()">
+  </ng-image-fullscreen-view>
+<a [href]="urlDownloadImage | safe" *ngIf="showFullScren" download="my-image.jpg" class="download-image-button">
+  <nb-icon icon="cloud-download-outline"></nb-icon>
+</a>

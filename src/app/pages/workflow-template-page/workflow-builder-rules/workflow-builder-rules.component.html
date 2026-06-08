@@ -1,0 +1,25 @@
+<div>
+  <div *ngIf="type =='workflow'">
+  <p class="heading">Trigger my workflow on any {{commonFunctions.getAttachedTo(workflowData.attached_to)}}
+  <span *ngIf="reportName">that’s in the {{reportName}} report when</span>
+  </p>
+  <hr>
+  </div>
+  <div class="column-filter-card">
+    <ul class="">
+        <li *ngFor="let item of filters">
+          <ngx-group-items
+          [item]="item"
+          ></ngx-group-items>
+        </li>
+      </ul>
+  </div>
+  <br>
+  <section  *ngIf="filters && filters[0].items.length ==0">
+  <div class="message_wrap">
+    <p>No trigger conditions exist yet.</p>
+    <p>Click <span>Add a condition</span> to get started.</p>
+  </div>
+</section>
+</div>
+

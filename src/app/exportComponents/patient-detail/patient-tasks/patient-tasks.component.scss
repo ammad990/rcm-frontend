@@ -1,0 +1,595 @@
+::ng-deep {
+
+  angular2-smart-table {
+    th.facility {
+      min-width: 250px;
+      max-width: 250px;
+    }
+  }
+}
+
+.inboxTableComponent {
+  margin-bottom: 24px;
+
+  .inboxHeader {
+    border-bottom: 1px solid #edf1f7;
+  }
+
+  align-items: center;
+
+  ::ng-deep {
+    nb-spinner {
+      align-items: center;
+    }
+  }
+}
+
+.inbox-table {
+  &.hideColumn {
+    @for $i from 1 through 50 {
+      &-#{$i} {
+        ::ng-deep {
+          td:nth-child(#{$i}),th:nth-child(#{$i}) {
+            & {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+  ::ng-deep {
+    .inboxWorkflowCell {
+      width: 165px;
+      font-size: 11px !important;
+      display: flex;
+
+      .ellipsis {
+        max-width: 120px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+    }
+
+    th.owner-table-head {
+      width: 131px !important;
+      min-width: 131px !important;
+      max-width: 131px !important;
+    }
+
+    th.workflow-table-head .angular2-smart-title,
+    th.owner-table-head .angular2-smart-title,
+    th.inboxDetailColumn .angular2-smart-title,
+    th.due_date-table-head .angular2-smart-title,
+    th.create_date-table-head .angular2-smart-title,
+    th.association-table-head .angular2-smart-title,
+    th.createdby-table-head .angular2-smart-title,
+    th.howToDoColumn .angular2-smart-title,
+    th.one-time-task .angular2-smart-title {
+      display: flex;
+      justify-content: center;
+
+      .workflowInfo,
+      .ownerInfo,
+      .detailInfo,
+      .dueDateInfo,
+      .statusInfo,
+      .createDateInfo,
+      .createdbyInfo,
+      .associationInfo,
+      .howToDoInfo,
+      .oneTimeTaskFirst {
+        cursor: pointer;
+        margin-left: 10px;
+        color: #000;
+        font-size: 15px;
+        display: flex;
+        text-align: left;
+
+        img {
+          width: 18px;
+        }
+      }
+    }
+
+    table tr.angular2-smart-titles th {
+      padding: 15px !important;
+      font-size: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+      background-color: #edf1f7 !important;
+      border: 1px solid #dadee4;
+
+      &.workflows-task-title, &.inbox_bulkUpdate {
+        font-size: 13px;
+        padding: 5px !important;
+
+        span.angular2-smart-sort.ng-star-inserted {
+          display: block;
+          max-width: 200px;
+          width: 100%;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+          font-weight: bold;
+          text-align: center;
+        }
+      }
+    }
+
+    tr td {
+      position:relative;
+
+      angular2-smart-table-cell {
+        p,
+        div.ng-star-inserted:not(.user-picture) {
+          width: 100%;
+          font-size: 13px !important;
+          line-height: 1.25 !important;
+          border-radius: 3px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+
+        p {
+          max-width: 350px;
+          padding: 5px !important;
+        }
+
+        div.ng-star-inserted {
+          max-width: 200px;
+          padding: 0 !important;
+        }
+      }
+    }
+
+    nb-user {
+      justify-content: center;
+      cursor: pointer;
+
+      .user-container {
+        display: block;
+      }
+
+      .initials {
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: bold;
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    tr.angular2-smart-filters {
+      padding: 0;
+      position: sticky !important;
+      .angular2-smart-th {
+        padding: 0 1px;
+        //border: none;
+        background-color: #f7f9fc;
+
+        &:nth-of-type(1) {
+          padding-left: 0 !important;
+        }
+
+        input {
+          background-color: #f7f9fc;
+          border-color: #e4e9f2;
+          border-radius: 3px;
+          height: 31px;
+          font-size: 13px;
+          -webkit-transition: background-color 0.4s;
+          -moz-transition: background-color 0.4s;
+          -ms-transition: background-color 0.4s;
+          -o-transition: background-color 0.4s;
+          transition: background-color 0.4s;
+
+          &:hover {
+            background-color: #edf1f7;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+:host ::ng-deep angular2-smart-table tr td {
+  padding: 0 !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+:host ::ng-deep angular2-st-tbody-custom a.angular2-smart-action.angular2-smart-action-custom-custom {
+  display: inline-block;
+  width: 50px;
+  text-align: center;
+}
+
+:host ::ng-deep td.angular2-smart-actions.ng-star-inserted {
+  height: 100%;
+  border: none;
+  width: 70px;
+  max-width: 70px;
+  text-align: center;
+  vertical-align: inherit;
+}
+
+
+.unfocus {
+  background-color: white;
+  border-color: #ffffff;
+  outline: none;
+}
+
+.focus {
+  background-color: #e5f4ff;
+  border-color: #e5f4ff;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+:host ::ng-deep angular2-smart-table.inbox-table {
+  max-height: 30vh !important;
+  tr {
+    td {
+      background-color: #ffffff;
+    }
+
+    &.due-date-danger td {
+      background-color: #ffe7ee;
+    }
+
+    &.due-date-warning td {
+      background-color: #fff5e0;
+    }
+
+    th {
+      a {
+        font-weight: bold !important;
+        color: #4176dd !important;
+        text-decoration: underline;
+      }
+
+      &.max-70 {
+        min-width: 70px;
+        max-width: 70px;
+        padding: 0 !important;
+        text-align: center;
+      }
+
+      &.text-break {
+        .angular2-smart-title .angular2-smart-sort {
+          white-space: normal !important;
+        }
+      }
+    }
+
+    td:has(ngx-inbox-status) {
+      background-color: #ffffff !important;
+    }
+
+    &:hover {
+      td {
+       background-color: #f4f8ff !important;
+      }
+    }
+
+    &.selected-item {
+      td {
+        background: #bfd8ff !important;
+      }
+    }
+    td {
+      &.selected-item {
+        border: 1px solid #3366ff !important;
+      }
+    }
+    td:has(p.highlightBalance), td:has(p.highlightBucket) {
+      box-shadow: 0 2px 4px 0 #00000066;
+      z-index: 2 !important;
+    }
+  }
+
+  .ar-table-head, .owner-table-head, .createdby-table-head,
+  .facility-table-head, .association-table-head,
+  .resident-table-head, .workflow-table-head, .status-table-head,
+  .task-table-head, .due_date-table-head, .create_date-table-head,
+  .admit-date-table-head, .dc-date-table-head, .medicaid-id-table-head, .mbi-table-head {
+    padding: 0 !important;
+    text-align: center;
+  }
+
+  .sellTitle {
+    margin-bottom: 0;
+    padding: 5px;
+    font-size: 13px;
+    cursor: pointer;
+
+    span {
+      font-size: 11px;
+    }
+  }
+
+  .angular2-smart-actions {
+    width: 50px !important;
+    max-width: 50px !important;
+
+  }
+
+  td {
+    border-right: none !important;
+    border-left: none !important;
+  }
+
+  .ar-table-head, .ar-table-cell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 100px;
+    min-width: 100px;
+    width: 100px;
+  }
+
+  .facility-table-head, .facility-table-cell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 250px;
+    min-width: 250px;
+    width: 250px !important;
+  }
+
+  .workflow-table-head, .workflow-table-cell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 212px;
+    min-width: 212px;
+    width: 212px !important;
+  }
+
+  .createdby-table-head, .createdby-table-cell, .owner-table-head, .owner-table-cell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 130px;
+    min-width: 130px;
+    width: 130px !important;
+  }
+
+  .resident-table-head, .resident-table-cell, .howToDoColumnCell, .howToDoColumn {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 210px;
+    min-width: 210px;
+    width: 210px !important;
+  }
+
+  .inboxDetailColumnCell, .inboxDetailColumn, .association-table-head,
+  .association-table-cell, .due_date-table-cell, .due_date-table-head {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 150px;
+    min-width: 150px;
+    width: 150px;
+  }
+
+  .task-table-cell, .task-table-head {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 350px;
+    min-width: 350px;
+    width: 350px;
+  }
+
+  .status-table-head, .status-table-cell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 130px;
+    min-width: 130px;
+    width: 130px;
+  }
+
+  .inbox_bulkUpdate, .inbox_bulkUpdateCell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 75px;
+    min-width: 75px;
+    width: 75px !important;
+  }
+
+  .create_date-table-head, .create_date-table-cell {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 115px;
+    min-width: 115px;
+    width: 115px;
+  }
+
+  .inbox-medicaid_id, .inbox-medicare_beneficiary_id,
+  .col-inbox-medicare_beneficiary_id, .col-inbox-medicaid_id ,
+  .col-inbox-discharged_date, .inbox-discharge-date,
+  .col-inbox-admit_date, .inbox-admit_date {
+    padding: 2px 6px !important;
+    border-right: 1px solid #edf1f7;
+    max-width: 160px;
+    min-width: 160px;
+    width: 160px;
+  }
+}
+
+
+
+::ng-deep {
+
+  .workflowInfoPopoverBlock,
+  .ownerInfoPopoverBlock,
+  .detailInfoPopoverBlock,
+  .dueDateInfoPopoverBlock,
+  .createDateInfoPopoverBlock,
+  .createdbyInfoPopoverBlock,
+  .associationInfoPopoverBlock,
+  .howToDoPopoverBlock,
+  .oneTimeTaskFirstBlock {
+    border: 1px solid #d2d2d2;
+    box-shadow: 0 0 30px -9px #2d2d2d;
+    background-color: #fdfdfd;
+    padding: 10px;
+    border-radius: 5px;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 10000;
+    width: 400px;
+    white-space: normal;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid #fff;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &.show {
+      display: block;
+    }
+  }
+
+  .workflowInfoPopoverBlock {
+    width: 470px;
+  }
+
+  .dueDateInfoPopoverBlock {
+    width: 590px;
+  }
+
+  .createdbyInfoPopoverBlock {
+    width: 420px;
+  }
+
+  .associationInfoPopoverBlock {
+    width: 390px;
+  }
+  .mxw-300 {
+    max-width: 300px;
+  }
+}
+
+
+.position-relative {
+  position: relative;
+}
+
+
+
+.btn-clear-filter {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.5s;
+  border: none;
+  padding: 0.6875rem 1.125rem;
+
+  &:hover {
+    color: #3366ff;
+  }
+}
+.sort-column-button {
+  position: relative;
+}
+.inbox-column-filter-card {
+  .filter-block {
+    min-width: 312px;
+    border: 1px solid #e4e9f2ff;
+    border-bottom: none;
+    .filter-items {
+      &:last-child {
+        border-bottom: none;
+      }
+      .item {
+        padding: 15px 10px 15px 30px;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 15px;
+        color: #222b45;
+        border-bottom: none;
+        cursor: pointer;
+        transition: all 0.5s;
+        position: relative;
+
+        &:hover {
+          background-color: #eff1f7;
+        }
+
+        &:last-child {
+          border-top:1px solid #edf1f7 !important;
+          border-color: transparent !important;
+        }
+        &.active {
+          background-color: #f2f6ff;
+        }
+      }
+    }
+  }
+  .bottom-border {
+    border-bottom: 1px solid #edf1f7 !important;
+  }
+}
+.clear-filter {
+  height: 64px;
+  padding-top: 20px;
+  padding-left: 28px;
+  border: 1px solid #e4e9f2ff;
+  border-top: 1px solid #8f9bb3ff;
+}
+.item-info {
+  padding:20px 10px 13px 7px !important;
+  color:#8f9bb3ff !important;
+  width:387px !important;
+  font-size: 12px !important;
+  border-bottom: 1px solid #8f9bb3ff !important;
+  &:hover {
+  background-color: transparent !important;
+  }
+  .left-info {
+    margin-left: 6px;
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.inboxTableContainer {
+  max-height: 91vh;
+}
+
+.icon-height-1 {
+  height: 1rem !important;
+}
+.closeBtnAlign {
+  right: 48px !important;
+}
+.clear-filter-btn {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none !important;
+}
+.tt-none {
+  text-transform: none !important;
+}
+.top-60 {
+  top: 60px !important;
+}
+.modal-mxw-1120 {
+  max-width: 1120px;
+}

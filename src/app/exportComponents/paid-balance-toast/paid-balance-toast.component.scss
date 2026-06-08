@@ -1,0 +1,27 @@
+.notification-toast {
+    position: absolute;
+    width: 100%;
+    background-color: #fff9ef;
+    color: #212b46;
+    padding: 10px 20px;
+    text-align: left;
+    font-size: 14px;
+    border:1px solid #ffc94d;
+    font-weight: bold;
+    padding-left: 20px;
+}
+.notification-toast.top {
+    top: 0;
+    left: 0;
+}
+.notification-toast.bottom {
+    bottom: 0;
+    left: 0;
+}
+.parent-container {
+    position: relative;
+}
+.radius {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}

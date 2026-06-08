@@ -1,0 +1,16 @@
+<div class="d-flex justify-content-end" [ngStyle]="{'width.px': isTaskColumn() ? 208 : 'auto'}">
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    (onSorting)="onSort($event.type)"
+    [choiceElements]="choiceElements"
+    [selectedChoiceElement]="selectedChoiceElement"
+    [searchString]="searchString"
+    [showTextSearch]="showTextSearch"
+    (onChoiceChecked)="onSelectionChange($event)"
+    (onTextSearch)="onTextSearch($event)"
+    [autoTriggered] = "false"
+  >
+  </ngx-column-filter>
+</div>

@@ -1,0 +1,144 @@
+<nb-card *ngIf="log && page !='task' else taskFiles;" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center p-0 w-100">
+    <div class="log-icon d-block pl-2" style="width: 50px;">
+      <img src="./assets/images/attach_file_progress.svg" *ngIf="log.progress">
+      <img src="./assets/images/attach_file.svg" *ngIf="!log.progress" nbTooltip="Attachment">
+    </div>
+    <div class="log-content w-100 p-2">
+      <div class="content w-100 mb-2 noteMessage">
+        <p class="mb-0" style="white-space: pre-line" *ngIf="!showNoteEdit else editNoteView;">
+          <span class="download-link" href="javascript:void(0)" (click)="downloadFile($event)">
+            <b class="text-small" [ngxColorize]="log.note" [class.text-progress]="log.progress">{{ log.file_name }}</b>
+          </span>
+          &nbsp;<span class="download-image" (click)="downloadFile($event)"></span>
+          &nbsp;<img src="./assets/images/copy_link.svg"
+                     role="button"
+                     (click)="copyLink($event)"
+                     [nbPopover]="copyLinkRef"
+                     nbPopoverTrigger="hover"
+                     nbPopoverClass="copylink-popover"
+                     nbPopoverPlacement="top">
+          <ng-template #copyLinkRef>
+            <nb-card class="mb-0">
+              <nb-card-body>
+                <ul class="pl-4 mb-0">
+                  <li>Copy a link to this file to your clipboard.</li>
+                  <li>Then paste to share it with a teammate.</li>
+                  <li>Your teammate either needs permission to this Facility,<br/>or must be an Admin user (with access
+                    to all Facilities).
+                  </li>
+                </ul>
+              </nb-card-body>
+            </nb-card>
+          </ng-template>
+          <a id="download"></a>
+        </p>
+      </div>
+      <div class="d-flex flex-row justify-content-between align-items-center" *ngIf="!log.progress">
+        <p class="mb-0" *ngIf="log.type === 'bucket'">
+          <span class="text-muted" style="font-size: 12px">{{ log.payer_desc ? log.payer_desc : '' }} &nbsp;</span>
+          <span class="dot-before text-muted small"
+                nbTooltip="The Bucket date with which this Bucket note is associated."
+                nbTooltipPlacement="bottom">
+            <span *ngIf="log.notable_date">{{ log.notable_date | date : "MMM ''YY" }}</span>
+            <span *ngIf="!log.notable_date">Unknown bucket date</span>
+          </span>
+          <span class="dot-before text-muted small" *ngIf="log.notable_balance && log.notable_balance !== null"
+                nbTooltip="The Bucket amount when this Bucket note was entered."
+                nbTooltipPlacement="bottom"
+          >
+            {{ log.notable_balance| currency: 'USD' :'symbol':'1.2-2' }}
+          </span>
+        </p>
+        <p class="mb-0 balance-type" *ngIf="log.type === 'balance'">
+          Type: <span class="balance-attachment">Balance Attachments</span>
+        </p>
+        <div class="author d-flex align-items-end justify-content-end text-right w-100">
+          <ngx-attach-file
+            [disabled]="false"
+            [replaceId]="log.id"
+            [currentType]="uploadType | titlecase"
+            (onAttachFile)="replaceFile($event)"
+            *ngIf="(log.user.id && currentUserId) && ( currentUserId === log.user.id)"
+          ></ngx-attach-file>
+          <span class="text-muted mx-2 small pointer text-decoration-underline" nbTooltip="Delete file"
+                (click)="confirmDelete(dialog)"
+                *ngIf="(log.user.id && currentUserId) && ( currentUserId === log.user.id)">Delete</span>
+          <span class="text-muted mx-3 small timestamp attach-file"
+                [nbTooltip]="dateUpdate.time + '. This is when the file was uploaded'"
+                [ngClass]="log.type ? {
+                  'balance-attachment': log.type === 'balance',
+                  'bucket-attachment': log.type === 'bucket',
+                  'task-attachment': log.type === 'task'
+                } : ''"
+                >
+            {{ dateUpdate.ago | dateAgo }}
+          </span>
+          <b>{{ commonFunctions.getUserName(log.user.first_name, log.user.last_name) }}</b>
+        </div>
+      </div>
+      <div *ngIf="log.progress" class="mt-4">
+        <div class="text-progress">
+          {{ uploadType | titlecase }} attachment
+        </div>
+        <nb-card class="mb-0 w-100">
+          <nb-card-body class="d-flex flex-row justify-content-between align-items-center px-0 py-2">
+            <nb-progress-bar [value]="attachFileService.uploadProgress" status="success"></nb-progress-bar>
+            <span class="ms-3">
+              <span class="px-2 text-loaded font-weight-bold">{{ attachFileService.uploadProgress }}% Loaded</span>
+              <span class="pl-1 pr-2 h-100"><img class="image-loaded" src="./assets/images/close_circle.svg"
+                                                 (click)="attachFileService.cancelUpload()"></span>
+            </span>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #taskFiles>
+<!-- TASK POPUP UPLOAD AREA -->
+    <div class="pl-0" *ngIf="log && page =='task'">
+      <div class="content w-100 mb-2" *ngIf="!log.progress">
+        <p class="mb-0" style="white-space: pre-line" *ngIf="!showNoteEdit else editNoteView;">
+          <span (click)="downloadFile($event)">
+            <nb-icon pack="eva" icon="attach-outline" class="attach-icon"></nb-icon>
+          </span>
+          <a class="download-link file-heading" [href]="log.url" target="_blank" (click)="downloadFile($event)">
+            <b class="font-small" [ngxColorize]="log.note" [class.text-progress]="log.progress">{{ log.file_name }}</b>
+          </a>
+          <span class="text-muted mx-2 small pointer text-decoration-underline top" nbTooltip="Delete file" (click)="confirmDelete(dialog)" *ngIf="(log && log.user.id && currentUserId) && ( currentUserId === log.user.id)">
+            <img class="image-loaded" src="./assets/images/close_circle.svg">
+          </span>
+        </p>
+      </div>
+      <div *ngIf="log.progress" class="mt-4">
+        <div class="text-progress">
+          {{ uploadType | titlecase }} attachment
+        </div>
+        <nb-card class="mb-0 w-100">
+          <nb-card-body class="d-flex flex-row justify-content-between align-items-center px-0 py-2">
+            <nb-progress-bar [value]="attachFileService.uploadProgress" status="success"></nb-progress-bar>
+            <span class="ms-3">
+              <span class="px-2 text-loaded font-weight-bold">{{ attachFileService.uploadProgress }}% Loaded</span>
+              <span class="pl-1 pr-2 h-100">
+                <img class="image-loaded" src="./assets/images/close_circle.svg" (click)="attachFileService.cancelUpload()">
+              </span>
+            </span>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </ng-template>
+
+<!-- TASK POPUP UPLOAD AREA -->
+
+<ng-template #dialog let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>{{ data }}</nb-card-body>
+    <nb-card-footer class="d-flex justify-content-between">
+      <button nbButton (click)="ref.close()" status="basic" class="mr-3 whiteButton">Cancel</button>
+      <button nbButton (click)="deleteFile(ref)" status="danger">Delete</button>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

@@ -1,0 +1,232 @@
+.export-button-wrapper {
+  position: relative;
+
+  .backdrop {
+    background: #0000004a;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 1040;
+    display: none;
+
+    &.show {
+      display: block;
+    }
+  }
+
+  .export-popover {
+    position: absolute;
+    left: -778px;
+    top: -15px;
+    z-index: 1040;
+    display: none;
+
+    &.show {
+      display: block;
+    }
+
+    &::before {
+      content: '';
+      border: 12px solid;
+      border-color: #ffffff #ffffff transparent transparent;
+      transform-origin: 0 0;
+      transform: rotate(45deg);
+      position: absolute;
+      top: 17px;
+      right: -20px;
+      z-index: 999;
+      box-shadow: 4px -3px 3px 0 #00000029;
+    }
+  }
+}
+
+
+.export-popover {
+  margin-bottom: 5px;
+
+  p {
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .header {
+    padding: 20px 24px 6px;
+
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+  }
+
+  .bar {
+    width: 100%;
+    height: 1px;
+    background-color: #edf1f7;
+  }
+
+  .form-item {
+    padding: 16px 12px 16px 24px;
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+}
+
+::ng-deep {
+  .arrow-right {
+    &::after {
+      position: absolute;
+      right: -20px;
+      top: 46px;
+      content: '';
+      border: 10px solid;
+      border-color: transparent transparent #ffffff #ffffff;
+      transform-origin: 0 0;
+      transform: rotate(224deg);
+      box-shadow: -2px 3px 2px 0 rgb(0 0 0 / 14%);
+    }
+  }
+
+  .arrow-left {
+    &::after {
+      position: absolute;
+      left: 0;
+      top: 45px;
+      content: '';
+      border: 10px solid;
+      border-color: #ffffff #ffffff transparent transparent;
+      transform-origin: 0 0;
+      transform: rotate(225deg);
+      box-shadow: 4px -2px 2px 0 rgba(0, 0, 0, 0.14);
+    }
+  }
+
+}
+
+.shadow-custom {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+
+}
+
+
+.icon-group {
+  position: relative;
+
+  &:hover {
+    .float-content {
+      display: block;
+    }
+  }
+
+  .icon-btn {
+    font-size: 24px;
+    color: #8f9bb3;
+    margin-left: 5px;
+  }
+
+
+  .float-content {
+    position: absolute;
+    left: -362px;
+    z-index: 9;
+    top: -166px;
+    box-shadow: 0 -8px 24px 0 rgba(34, 43, 69, 0.16), 0 8px 24px 0 rgba(34, 43, 69, 0.16);
+    display: none;
+    transition: all 0.5s;
+
+    &.show {
+      display: block;
+    }
+
+    .card {
+      border: none;
+      padding: 13px;
+
+      ul {
+        margin-left: -18px;
+      }
+
+      p, ul > li {
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 13px;
+      }
+    }
+
+    &::before {
+      content: '';
+      border: 12px solid;
+      border-color: #ffffff #ffffff transparent transparent;
+      transform-origin: 0 0;
+      transform: rotate(45deg);
+      position: absolute;
+      top: calc(50% + -7px);
+      right: -20px;
+      z-index: 999;
+      box-shadow: 4px -3px 3px 0 #00000029;
+    }
+  }
+}
+
+.empty-space {
+  width: 30px;
+}
+
+
+.ml-10 {
+	margin-left: 10px;
+}
+.datepicker-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .to-text {
+    font-weight: bold;
+  }
+}
+
+.datepicker-item {
+  flex: 1;
+  max-width: 140px;
+
+  .nb-form-field-limited-width {
+    width: 140px;
+  }
+
+  .to-text {
+    width: 40px;
+    align-items: center;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  input {
+    padding-left: 18px !important;
+  }
+
+  input::placeholder {
+    font-family: Open Sans;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    color: #222b45;
+    opacity: 1;
+  }
+
+}
+.webkit-fill {
+	width: -webkit-fill-available !important;
+}
+

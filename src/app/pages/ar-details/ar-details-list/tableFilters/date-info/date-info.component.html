@@ -1,0 +1,6 @@
+<div *ngIf="showDate">
+  <p class="mb-0 text-center" style="font-size: 11px; color: #848484;">
+    {{showDate | date: "MMM ’yy" }}
+    <span *ngIf="showPlus">+</span>
+  </p>
+</div>

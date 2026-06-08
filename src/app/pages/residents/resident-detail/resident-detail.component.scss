@@ -1,0 +1,492 @@
+:host ::ng-deep {
+
+  thead, tbody {
+    display: table;
+  }
+
+  .resident-balance-table {
+
+    table {
+      border-collapse: separate!important;
+      thead {
+        width: 100%;
+      }
+
+      td {
+        &.selected {
+          border: 1px solid #3366ff !important;
+        }
+      }
+    }
+  }
+
+  .residentActiveTabset {
+    padding-right: 1.5rem;
+    z-index: 0;
+    position: relative !important;
+    nb-tabset {
+      nb-tab {
+        border: 2px solid #598bfc;
+      }
+      .tab {
+        &.active {
+          .tab-link {
+            border: 2px solid #598bfc;
+            background-color: #598bfc;
+            color: #ffffff;
+            border-radius: 3px 3px 0 0;
+            &::before {
+              height: 0;
+            }
+          }
+        }
+      }
+      .tab-link {
+        font-size: 18px;
+        &:hover {
+          &::before {
+            height: 0;
+          }
+        }
+      }
+    }
+
+  }
+  nb-card.single-resident-page {
+    padding: 0;
+    nb-card-header {
+      .resident-table {
+        border-radius: 5px;
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.1);
+        padding: 20px 32px;
+      }
+    }
+    nb-card-body {
+      padding-right: 0;
+      .resident-table {
+        max-width: 100%;
+        min-width: 100%;
+        width: fit-content;
+        border-radius: 5px;
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.1);
+        angular2-smart-table {
+          .angular2-smart-row td {
+            border: 1px solid #edf1f7;
+          }
+          .width-120 {
+            max-width: 120px;
+            min-width: 120px;
+            text-align: center;
+          }
+          .width-150 {
+            max-width: 150px;
+            min-width: 150px;
+            text-align: center;
+          }
+          .width-200 {
+            max-width: 200px;
+            min-width: 200px;
+            text-align: center;
+          }
+          .width-250 {
+            max-width: 250px;
+            min-width: 250px;
+            text-align: center;
+          }
+          .width-350 {
+            max-width: 350px;
+            min-width: 350px;
+            text-align: center;
+          }
+          .statusRow {
+            width: 100%;
+            height: 20px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            .done {
+              background-color: #00d68f;
+            }
+            .working {
+              background-color: #ffaa00;
+            }
+            .stuck {
+              background-color: #ff3d71;
+            }
+          }
+        }
+        angular2-st-tbody-custom a.angular2-smart-action.angular2-smart-action-custom-custom {
+          display: inline-block;
+          width: 50px;
+          text-align: center;
+        }
+        td.angular2-smart-actions.ng-star-inserted {
+          height: 100%;
+          border: none;
+          width: 70px;
+          max-width: 70px;
+          text-align: center;
+          vertical-align: inherit;
+          i {
+            &::before {
+              color: black;
+              font-size: 20px;
+            }
+          }
+        }
+        th.angular2-smart-actions.ng-star-inserted {
+          width: 50px;
+          max-width: 50px;
+          padding-left: 5px !important;
+          padding-right: 5px !important;
+          text-align: center;
+        }
+        td.ng-star-inserted {
+          padding: 5px !important;
+        }
+      }
+    }
+  }
+}
+.width-1200 {
+  max-width: 1200px;
+}
+
+::ng-deep .option-list {
+  max-height: 345px !important;
+}
+::ng-deep {
+  .single-resident-page {
+      angular2-smart-table {
+        tbody {
+          &.empty {
+            tr td { padding: 0; }
+          }
+          &:not(.empty) {
+            height: 100%;
+            max-height: calc(100vh - (4.5rem + 271px));
+            overflow:auto;
+            overflow-y: scroll;
+            position: relative;
+            &.auto {
+              overflow-y: auto;
+            }
+            &::-webkit-scrollbar {
+              height: 15px;
+            }
+            &::-webkit-scrollbar-track {
+              background: #eeeeee;
+            }
+            &::-webkit-scrollbar-thumb {
+              background-color: #6a6e71;
+              border-radius: 20px;
+              border: 2px solid #eeeeee;
+              margin: 2px;
+              transition: 0.3s ease-in-out;
+              &:hover {
+                transition: 0.3s ease-in-out;
+                background-color: #595a5f;
+              }
+            }
+            tr {
+              direction: ltr;
+            }
+          }
+        }
+
+        thead, tbody tr {
+          display:table;
+          table-layout:fixed;
+        }
+        thead {
+          direction: ltr;
+          position: sticky;
+          top: 0;
+          z-index: 3;
+        }
+      }
+  }
+
+  .single-resident-page {
+    .resident-balance-table {
+      angular2-smart-table {
+        & tr {
+          td, th {
+            @for $i from 6 through 20 {
+              &:nth-child(#{$i}) {
+                z-index: 25 - $i;
+              }
+            }
+            & {
+              width: 152px !important;
+              min-width: 152px !important;
+              max-width: 152px !important;
+            }
+            &:first-child {
+              width: 250px !important;
+              min-width: 250px !important;
+              max-width: 250px !important;
+            }
+
+            &:nth-child(2) {
+              width: 211px !important;
+              min-width: 211px !important;
+              max-width: 211px !important;
+            }
+
+            &:nth-child(3) {
+              width: 200px !important;
+              min-width: 200px !important;
+              max-width: 200px !important;
+            }
+
+            &:nth-child(4) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+
+            &:nth-child(5) {
+              width: 210px !important;
+              min-width: 210px !important;
+              max-width: 210px !important;
+            }
+
+            &:nth-child(6) {
+              width: 170px !important;
+              min-width: 170px !important;
+              max-width: 170px !important;
+            }
+          }
+        }
+      }
+    }
+
+    .workflows-table {
+      angular2-smart-table {
+        & tr {
+          td, th {
+            & {
+              width: 220px !important;
+              min-width: 220px !important;
+              max-width: 220px !important;
+            }
+            &:first-child {
+              width: 170px !important;
+              min-width: 170px !important;
+              max-width: 170px !important;
+            }
+
+            &:nth-child(2) {
+              width: 250px !important;
+              min-width: 250px !important;
+              max-width: 250px !important;
+            }
+
+            &:nth-child(3) {
+              width: 260px !important;
+              min-width: 260px !important;
+              max-width: 260px !important;
+            }
+
+            &:nth-child(4) {
+              width: 250px !important;
+              min-width: 250px !important;
+              max-width: 250px !important;
+            }
+
+            &:nth-child(5) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+          }
+        }
+      }
+    }
+
+    .tasks-table {
+      angular2-smart-table {
+        & tr {
+          td, th {
+            & {
+              width: 90px !important;
+              min-width: 90px !important;
+              max-width: 90px !important;
+            }
+            &:first-child {
+              width: 250px !important;
+              min-width: 250px !important;
+              max-width: 250px !important;
+            }
+
+            &:nth-child(2) {
+              width: 210px !important;
+              min-width: 210px !important;
+              max-width: 210px !important;
+            }
+
+            &:nth-child(3) {
+              width: 130px !important;
+              min-width: 130px !important;
+              max-width: 130px !important;
+            }
+
+            &:nth-child(4) {
+              width: 140px !important;
+              min-width: 140px !important;
+              max-width: 140px !important;
+            }
+
+            &:nth-child(5) {
+              width: 210px !important;
+              min-width: 210px !important;
+              max-width: 210px !important;
+            }
+
+            &:nth-child(6) {
+              width: 160px !important;
+              min-width: 180px !important;
+              max-width: 180px !important;
+            }
+
+            &:nth-child(7) {
+              width: 350px !important;
+              min-width: 180px !important;
+              max-width: 180px !important;
+            }
+
+            &:nth-child(8) {
+              width: 210px !important;
+              min-width: 210px !important;
+              max-width: 210px !important;
+            }
+
+            &:nth-child(9) {
+              width: 130px !important;
+              min-width: 130px !important;
+              max-width: 130px !important;
+            }
+
+            &:nth-child(10) {
+              width: 145px !important;
+              min-width: 145px !important;
+              max-width: 145px !important;
+            }
+
+            &:nth-child(11) {
+              width: 145px !important;
+              min-width: 145px !important;
+              max-width: 145px !important;
+            }
+
+            &:nth-child(12) {
+              width: 210px !important;
+              min-width: 210px !important;
+              max-width: 210px !important;
+            }
+
+            &:nth-child(13) {
+              width: 140px !important;
+              min-width: 140px !important;
+              max-width: 140px !important;
+            }
+            &:nth-child(14) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+            &:nth-child(15) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+            &:nth-child(16) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+            &:nth-child(17) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+            &:nth-child(18) {
+              width: 150px !important;
+              min-width: 150px !important;
+              max-width: 150px !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+}
+::ng-deep {
+  .single-resident-page {
+    .inboxTableComponent, .fullHeight {
+      height: auto !important;
+    }
+  }
+  .sticky-header {
+    position: sticky;
+    top: 77px;
+    z-index: 10;
+    background: var(--background-basic-color-1);
+  }
+  nb-spinner.status-primary {
+    background-color: var(--background-basic-color-1);
+  }
+  .loadingMinHeight {
+    min-height: 100px;
+  }
+  angular2-smart-table-tags-list {
+    display: none !important;
+  }
+  .activitySection {
+    min-height: 10vh;
+    max-height: 60vh;
+  }
+  .header {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+  }
+}
+.icon-height-1 {
+  height: 1rem !important;
+}
+.search-field-m {
+  height: auto;
+}
+.ar-aging-table {
+  max-height: 30vh;
+}
+.info-header {
+  width: 150px;
+  font-weight: bold;
+}
+.mw-150 {
+  min-width: 150px;
+}
+.mw-320 {
+  min-width: 320px;
+}
+.dialog-body {
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+.mh-90 {
+  min-height: 90px;
+}
+.patient-detail-section {
+  width: 100%;
+  border-radius: 5px;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.1);
+  padding: 25px 32px 0;
+}
+.w-160 {
+  width: 160px;
+}

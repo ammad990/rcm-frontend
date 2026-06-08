@@ -1,0 +1,268 @@
+:host ::ng-deep {
+
+  thead, tbody {
+    display: table;
+  }
+
+  .patient-araging-table {
+    table {
+      border-collapse: separate!important;
+      thead {
+        width: 100%;
+      }
+
+      td {
+        &.selected {
+          border: 1px solid #3366ff !important;
+        }
+      }
+    }
+  }
+
+}
+
+::ng-deep .option-list {
+  max-height: 345px !important;
+}
+
+::ng-deep {
+  .sticky-header {
+    position: sticky;
+    top: 77px;
+    z-index: 10;
+    background: var(--background-basic-color-1);
+  }
+  nb-spinner.status-primary {
+    background-color: var(--background-basic-color-1);
+  }
+  .loadingMinHeight {
+    min-height: 100px;
+  }
+  angular2-smart-table-tags-list {
+    display: none !important;
+  }
+  .activitySection {
+    min-height: 10vh;
+    max-height: 60vh;
+  }
+  .header {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+  }
+  .ar-aging-table {
+    &.hideColumn {
+      @for $i from 1 through 50 {
+        &-#{$i} {
+          td:nth-child(#{$i}),th:nth-child(#{$i}) {
+            & {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .ar-aging-table {
+      thead, tbody tr {
+        display:table;
+      }
+      thead {
+        direction: ltr;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        th.facility {
+          width: 185px !important;
+        }
+      }
+      tbody tr td, thead tr th {
+        &.col- {
+          &resident {
+            width: 194px !important;
+            max-width: 194px !important;
+            min-width: 194px !important;
+          }
+          &payer_desc {
+            width: 160px !important;
+            max-width: 160px !important;
+            min-width: 160px !important;
+          }
+          &workflow {
+            width: 209px !important;
+            max-width: 209px !important;
+            min-width: 209px !important;
+          }
+          &payer_type {
+            width: 133px !important;
+            max-width: 133px !important;
+            min-width: 133px !important;
+          }
+          &insurance {
+            width: 161px !important;
+            max-width: 161px !important;
+            min-width: 161px !important;
+          }
+          &workflow_status {
+            width: 160px !important;
+            max-width: 160px !important;
+            min-width: 160px !important;
+          }
+          &total {
+            width: 116px !important;
+            max-width: 116px !important;
+            min-width: 116px !important;
+            text-align: left;
+          }
+          &admit_date {
+            width: 150px !important;
+            max-width: 150px !important;
+            min-width: 150px !important;
+          }
+          &discharged_date {
+            width: 120px !important;
+            max-width: 120px !important;
+            min-width: 120px !important;
+          }
+          &current {
+            width: 116px !important;
+            max-width: 116px !important;
+            min-width: 116px !important;
+            text-align: left;
+          }
+          $bucket-width: 100px !important;
+          $bucket-count: 24;
+
+          @for $i from 30 through 690 {
+            &bucket_#{$i} {
+              padding-left: 25px !important;
+              width: $bucket-width;
+              max-width: $bucket-width;
+              min-width: $bucket-width;
+            }
+          }
+        }
+      }
+  }
+
+  .col-payer_desc {
+    max-width: 118px !important;
+    min-width: 118px !important;
+    text-align: left !important;
+    padding: 0 !important;
+  }
+  .col-payer_type {
+    max-width: 145px !important;
+    min-width: 145px !important;
+    text-align: left !important;
+    padding: 0 !important;
+  }
+
+  tr td angular2-smart-table-cell {
+    p, div.ng-star-inserted {
+      &.statusItem {
+        width: 100%;
+        font-size: 13px!important;
+        line-height: 1.25!important;
+        border-radius: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        &:first-child {
+          border-radius: 3px 0 0 3px;
+        }
+        &:last-child {
+          border-radius: 0 3px 3px 0;
+        }
+      }
+    }
+    p {
+      max-width: 350px;
+      padding: 5px!important;
+    }
+    div.ng-star-inserted {
+      max-width: 200px;
+      padding: 0!important;
+    }
+  }
+
+  .facilityColWidth {
+    width: 189px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+
+  .insurance-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 161px !important;
+    display: block;
+  }
+
+  .payerColWidth {
+    width: 160px !important;
+  }
+
+  .payerTypeColWidth {
+    width: 129px !important;
+  }
+}
+
+.icon-height-1 {
+  height: 1rem !important;
+}
+.search-field-m {
+  height: auto;
+}
+.ar-aging-table {
+  max-height: 30vh;
+}
+.info-header {
+  width: 150px;
+  font-weight: bold;
+}
+.mw-150 {
+  min-width: 150px;
+}
+.mw-320 {
+  min-width: 320px;
+}
+.dialog-body {
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+:host {
+  .ar-details-list-resident-column {
+    .w-150 {
+      width: 150px !important;
+    }
+    .mn-w-150 {
+      min-width: 150px !important;
+    }
+    .ar-resident-col {
+      float: right;
+      width: 200px !important;
+    }
+    .resident-popover-body {
+      min-width: 450px !important;
+      width: 380px !important;
+    }
+  }
+}
+
+::ng-deep {
+
+  nb-card-body table tr.angular2-smart-titles th {
+    @for $i from 30 through 690 {
+      &.bucket_#{$i} {
+        padding-left: 25px !important;
+      }
+    }
+  }
+
+}

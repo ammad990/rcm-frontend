@@ -1,0 +1,106 @@
+<div style="width: 198px;">
+  <ng-container *ngIf="currentUser.roles[0] === 'admin' || currentUser.trigger_workflow_balance; else roleStaff"  >
+    <button
+      nbButton
+      type="button"
+      size="tiny"
+      fullWidth
+      status="primary"
+      class="ar-workflow-col" [nbPopover]="workflowPopover"
+      style="cursor: pointer; text-transform: inherit; font-size: 12px;"
+      nbPopoverTrigger="noop"
+      (click)="popover.show()">
+    <span *ngIf="rowData.workflow.name; else nameElse">
+      <b *ngIf="rowData.workflow.due_date; else withoutTooltip" nbTooltip="Due {{ rowData.workflow.due_date | dateAgo | lowercase }} ({{rowData.workflow.due_date}})">{{rowData.workflow.name}}</b>
+      <ng-template #withoutTooltip>
+        <b>{{rowData.workflow.name}}</b>
+      </ng-template>
+    </span>
+      <ng-template #nameElse>
+        <span class="mb-0 " > -- none -- </span>
+      </ng-template>
+    </button>
+  </ng-container>
+
+  <ng-template #roleStaff>
+    <p
+      class="ar-workflow-col mb-0 text-center pointer">
+      <b *ngIf="rowData.workflow.name; else nameElse">{{rowData.workflow.name}}</b>
+      <ng-template #nameElse>
+        <span class="mb-0" style="font-size: 12px;"> -- none -- </span>
+      </ng-template>
+    </p>
+  </ng-template>
+  <ng-template #workflowPopover>
+    <nb-card style="padding: 20px; max-width: 500px;" class="mb-0">
+      <nb-card-header class="p-1 border-0">
+        <div class="d-flex justify-content-between" >
+          <p class="mb-0 f-20"><strong>Trigger a Workflow for this Balance</strong> </p>
+          <nb-icon pack="eva" icon="close" style="cursor: pointer;" (click)="popover.hide()"></nb-icon>
+        </div>
+      </nb-card-header>
+      <nb-card-body class="p-1 f-13" >
+        <div class="mb-3 mt-3" >
+          <nb-select fullWidth style="min-width: 200px;" class="f-13" placeholder="Select a Workflow to trigger" *ngIf="workflowList" [(selected)]="selectedItem">
+            <nb-option *ngFor="let item of workflowList" [value]="item">{{item}}</nb-option>
+          </nb-select>
+          <div  class="mb-3 mt-3" >
+            <div class="mb-2">
+              <p class="mb-0"><b>Workflow description</b></p>
+              <div style="width: 450px;">
+                <p class="mb-0" style="font-size: 12px; color: #787878;">
+                  This optional description will appear in an info icon <nb-icon pack="eva" icon="info"></nb-icon>
+                  next to the Patient's name (on the Task Inbox and Workflows pages).
+                  For example, you can write the SOC date for a Therapy auth, or new payer details for a Payer Change.
+                </p>
+              </div>
+            </div>
+            <div>
+              <ngx-workflow-text-area
+              [width]="'320px'"
+              [height]="'88px'"
+              [maxWidth]="'400'"
+              #workflowTextArea>
+              </ngx-workflow-text-area>
+            </div>
+          </div>
+          <div class="my-2 f-13">
+            <button
+              nbButton
+              status="primary"
+              size="small"
+              fullWidth
+              type="button"
+              (click)="onTriggerWorkflowFoo()"
+              [nbSpinner]="buttonSubmit"
+              nbSpinnerStatus="info"
+              [disabled]="buttonSubmit"
+            >Save and trigger Workflow for staff</button>
+          </div>
+        </div>
+
+        <div style="">
+          <p class="f-13 border-bottom border-dark mb-3 pb-3">
+            To trigger a Workflow for this Balance, select above.
+            (If there's an existing Workflow, the previous one will be removed from this balance.)
+            Staff members will be notified they have new Tasks.
+          </p>
+          <p class="f-13 border-bottom border-dark mb-0 pb-3">
+            Go to the <a href="javascript:void(0)" (click)="gotoWorkflowsTemplates()">Workflow Templates page</a> to see (and edit) the Tasks, Owners and Due Date inside each Workflow.
+          </p>
+        </div>
+      </nb-card-body>
+      <nb-card-footer class="p-1 border-0">
+        <p class="mb-0 f-13">
+          Think a new Workflow should be created?
+        </p>
+        <p class="mb-0 f-13">
+          Contact {{commonFunctions.getUserName(commonFunctions.mainAdmin.first_name, commonFunctions.mainAdmin.last_name)}}
+          <a href="mailto:{{commonFunctions.mainAdmin.parent_emails ? commonFunctions.mainAdmin.parent_emails[0] : commonFunctions.mainAdmin.email}}">
+            {{commonFunctions.mainAdmin.parent_emails ? commonFunctions.mainAdmin.parent_emails[0] : commonFunctions.mainAdmin.email}}</a> or <a href="mailto:workflows@arproactive.com">workflows&#64;arproactive.com</a> to create a new one.
+        </p>
+        <!--      <button nbButton size="small" status="success" type="button" (click)="onCreateWorkflow.emit(true)">Create a new Workflow</button>-->
+      </nb-card-footer>
+    </nb-card>
+  </ng-template>
+</div>

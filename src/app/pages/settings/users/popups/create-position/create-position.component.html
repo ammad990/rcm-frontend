@@ -1,0 +1,82 @@
+<nb-card class="nb-card-medium-width">
+    <nb-card-header>
+        <h4> {{ companyPositionModel.id ? 'Edit' : 'Add new'}} Company Position </h4>    </nb-card-header>
+    <nb-card-body>
+
+        <div class="form-control-group">
+            <input
+              nbInput
+              fullWidth
+              placeholder="New company position"
+              [(ngModel)]="companyPositionModel.name"
+              [status]="companyPositionAlreadyExist?'danger':''"
+              [attr.aria-invalid]="companyPositionAlreadyExist? true : null"
+            >
+            <p class="error-message p-2 text-danger text-xs" *ngIf="companyPositionAlreadyExist">
+                <small><nb-icon
+                  pack="eva"
+                  icon="flash-outline"
+                  status="danger"
+                ></nb-icon> Oops! A Company Position with that name already exists. Please choose another name </small>
+              </p>
+        </div>
+        <p class="py-2 mt-3">How many Users can be assigned this company position per Facility? </p>
+        <div class="mt-2 d-flex flex-column">
+          <nb-radio-group [(value)]="onePerFacility">
+            <nb-radio value="0" [value]="'0'">
+                <span class="mr-5"><b>Multiple Users</b> per Facility can be this role.</span>
+                <nb-icon
+                  pack="eva"
+                  icon="question-mark-circle-outline"
+                  [nbPopover]="infoMultipleUsers"
+                  nbPopoverTrigger="hover"
+                  nbPopoverPlacement="right"
+                ></nb-icon>
+            </nb-radio>
+            <br>
+            <nb-radio value="1" [value]="'1'">
+                <span class="mr-5">Only <b>one User per Facility</b> can be this role.</span>
+                <nb-icon
+                  pack="eva"
+                  icon="question-mark-circle-outline"
+                  [nbPopover]="infoSingleUser"
+                  nbPopoverTrigger="hover"
+                  nbPopoverPlacement="right"
+                ></nb-icon>
+            </nb-radio>
+          </nb-radio-group>
+          </div>
+    </nb-card-body>
+    <nb-card-footer>
+      <div class="d-flex justify-content-end">
+        <button nbButton (click)='onCancel.emit(true)' status='outline-primary' class='mr-3 btn-outline-primary'>GO BACK</button>
+        <button nbButton [disabled]="isDisabled" (click)='onSaveCompanyPosition()' status='primary' class='mr-3'>{{ companyPositionModel.id ? 'Save' : 'Add '}} COMPANY POSITION</button>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+
+  <ng-template #infoMultipleUsers>
+    <nb-card class="mb-0 p-1 card-info" >
+      <nb-card-body class="mb-0 p-1">
+          <ul class="d-flex flex-column">
+            <li>On the <a [routerLink]="['/pages/users']">Users </a> page, you can <b>assign more than one user to have this Company Position.</b> </li>
+            <li>For example, there are usually multiple “Billers” per Facility, so you would this option.  </li>
+            <li>Pick this option if you're not sure which one is correct.  This option will give you more flexibility. </li>
+          </ul>
+
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #infoSingleUser>
+    <nb-card class="mb-0 p-1 card-info" >
+      <nb-card-body class="mb-0 p-1">
+          <ul class="d-flex flex-column">
+            <li>On the <a [routerLink]="['/pages/users']">Users</a> page, you can <b>assign only one user to have this Company Position</b> </li>
+            <li>For example, there is usually only one "Director of Facility" per Facility, so you would pick this option.</li>
+            <li>Selecting this option will prevent you from making the mistake of making more than one user be the  "Director of Facility", for example. </li>
+          </ul>
+
+      </nb-card-body>
+    </nb-card>
+  </ng-template>

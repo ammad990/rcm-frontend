@@ -1,0 +1,11 @@
+<div *ngIf="showToast">
+    <div class="notification-toast top radius">
+    This {{type | titlecase}} has been paid. Therefore, this {{type | titlecase}} no longer appears on the AR Aging. You can still see all the activity below on the
+    <a class="text-decoration-none pointer external-link"
+    (click)="redirectResident()"
+    >
+        Patient detail page <img src="./assets/images/external_link.svg">
+    </a>
+</div>
+<br><br>
+</div>

@@ -1,0 +1,31 @@
+<nb-icon icon="question-mark-circle-outline" [nbPopover]="templateRef" nbPopoverTrigger="hover"
+         nbPopoverAdjustment="clockwise" nbPopoverPlacement="bottom" class="help-icon"></nb-icon>
+
+<ng-template #templateRef>
+
+  <div class="p-2">
+    <p><b>Detail</b></p>
+    <ul>
+      <li>This column contains extra details related<br/>
+        to the Workflow that the Task belongs to.
+      </li>
+      <br/>
+      <li>If the Workflow was triggered<br/>
+        automatically, then the detail is pulled from<br/>
+        the particular report from your third-party<br/>
+        software that triggered this workflow. (To<br/>
+        pull different details from the report, edit on<br/>
+        the
+        <a target="_blank" href="/pages/workflows-templates">
+          Workflow Templates page <img src="./assets/images/link_new.svg"></a>.
+      </li>
+      <br/>
+      <li>If the workflow was triggered manually by<br/>
+        a user, then the User entered these details<br/>
+        when they triggered.
+      </li>
+    </ul>
+  </div>
+
+
+</ng-template>

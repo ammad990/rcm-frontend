@@ -1,0 +1,237 @@
+<nb-card class="mb-0 no-overflow" id="userListPage">
+  <nb-card-header>
+    <div class='userHeader'>
+      <h1 class="mr-4"> Users</h1>
+      <button *ngIf="userPermissions"
+              class="mr-4"
+              nbButton status='primary' (click)='onEditRow()'>Add user</button>
+      <button
+        nbButton status="basic" (click)='openCompanyPositions()'>Company Positions</button>
+      <button nbButton status="basic" type="button" class="ml-4"
+              [nbPopover]="downloadReport"
+              nbPopoverTrigger="click"
+              nbPopoverPlacement="right"
+              [disabled]="downloadLoading"
+              [nbSpinner]="downloadLoading"
+      >Download company positions</button>
+      <ng-template #downloadReport>
+        <nb-card class="mb-0" style="width: 100px;">
+          <nb-card-body class="mb-0 p-2">
+            <button nbButton size="tiny" status="info" fullWidth class="mb-2" (click)="reportDownload('xlsx')"
+                    [nbPopover]="downloadNotif" nbPopoverTrigger="click">Excel</button>
+            <button nbButton size="tiny" status="info" fullWidth (click)="reportDownload('csv')"
+                    [nbPopover]="downloadNotif" nbPopoverTrigger="click">CSV</button>
+          </nb-card-body>
+        </nb-card>
+      </ng-template>
+      <a class="d-none" #downloadZipLink></a>
+    </div>
+  </nb-card-header>
+  <nb-card-body class="pr-0 pb-0">
+    <div class="d-flex flex-row mb-3" *ngIf="isAdmin">
+      <p class='text-danger pr-3 mb-3' style="white-space: nowrap;" *ngIf="(absentBiller && absentBiller.length > 0) || (absentFacilities && absentFacilities.length > 0)"><b>Heads up!</b></p>
+      <div class="w-100" *ngIf='absentFacilities && absentFacilities.length > 0' style="max-width: 800px;">
+        <div style="height:{{errorHeight+'px'}}; overflow: hidden;" #absentFacilitiesEl>
+          <p class='text-danger mb-1' *ngFor="let position of absentFacilities" >
+            <b>
+              There's no {{position.position.name}} assigned to these Facilities:
+              <span *ngFor="let item of position.facilities; let i = index">{{item.name}}<i *ngIf="i === (absentFacilities.length - 1); else coma">. </i>
+            <ng-template #coma>
+              <i>,</i>
+            </ng-template>
+            </span>
+            </b>
+          </p>
+        </div>
+        <p *ngIf="errorShowMoreBtn" class="mb-3 pointer text-primary font-weight-bold" (click)="openCompanyPositions()" >
+          Show more...
+        </p>
+      </div>
+    </div>
+    <div [nbSpinner]='loading' nbSpinnerStatus='primary' class='bottomScrollDark usersFullHeight arPageZoom' [style.max-height]="userTableHeight" [style.min-height]="userTableHeight" nbSpinnerSize="giant">
+      <angular2-smart-table
+       *ngIf="tableVisible"
+        [settings]='userTableService.settings'
+        [source]='userTableService.source'
+        (userRowSelect)="onRowClick($event)"
+        (deleteConfirm)='onDeleteConfirm($event)'
+        class="userList-table"
+        #userListTableView
+      >
+      </angular2-smart-table>
+      <ngx-pagination
+        *ngIf="userList"
+        [per_page_length]="[25,50]"
+        [per_page]="paginationData.per_page"
+        [current_page]="paginationData.current_page"
+        [total]="paginationTotal"
+        (onSetPerPage)="setPerPage($event); "
+        (onPageChange)="pageChange($event); "
+        id="usersList"
+        class="detail-pagination"
+      >
+      </ngx-pagination>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #contentTemplate let-data let-ref='dialogRef'>
+  <nb-card>
+    <nb-card-body>
+      <div class='d-flex justify-content-end'>
+        <button nbButton status='control' size='small' (click) = 'onFormClose(ref)'>
+          <nb-icon pack='eva' icon='close'></nb-icon>
+        </button>
+      </div>
+      <ngx-create-export
+        [userId]='checkedUser && checkedUser.id'
+        (formSubmit) = 'onFormSubmit($event)'
+        (closeForm)='onFormClose(ref)'
+        [userPositions]="userPositions"
+        [userPermissions]="userPermissions"
+        [userPermissionsCount]="userPermissionsCount"
+        (onChangePermissions)="onChangePermissions($event)"
+      >
+      </ngx-create-export>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #deleteMainAdmin let-data let-ref='dialogRef'>
+  <nb-card accent="danger" style="max-width: 900px;" >
+    <nb-card-header class="py-3">
+      <p class="mb-0"><b>Heads up! It looks like you're deleting the Main Admin user.</b></p>
+    </nb-card-header>
+    <nb-card-body>
+      <div>
+        <p>The system always needs to have one Main Admin.</p>
+        <p>
+          Please click
+          <a class="text-primary" style="cursor: pointer;"  (click)="openSupportWindow()">Help</a>
+          or email <a class="text-primary" style="text-decoration: none;" href="mailto:workflows@arproactive.com">workflows&#64;arproactive.com</a>.
+          Then we can change the Main Admin, and delete this User.
+        </p>
+        <div class="d-flex justify-content-end">
+          <button nbButton status="primary" (click) = 'onFormClose(ref)'>Dismiss</button>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #companyPositionsRef let-data let-ref='dialogRef'>
+  <nb-card accent="danger" class="position-relative companyPositionModal" >
+    <nb-card-header class="py-3">
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)= "ref.close()"><nb-icon pack="eva" icon="close"></nb-icon></button>
+      </div>
+      <div class="d-flex">
+        <h2 class="mb-0"><b>Company Positions</b></h2>
+        <button nbButton status="basic" type="button" class="ml-4"
+                [nbPopover]="downloadReport"
+                nbPopoverTrigger="click"
+                nbPopoverPlacement="right"
+                [disabled]="downloadLoading"
+                [nbSpinner]="downloadLoading"
+        >Download company positions</button>
+        <button nbButton status="primary" type="button" class="ml-4" (click)="openSettingsPage()">
+          Edit Company Positions
+        </button>
+    
+        <ng-template #downloadReport>
+          <nb-card class="mb-0" style="width: 100px;">
+            <nb-card-body class="mb-0 p-2">
+              <button nbButton size="tiny" status="info" fullWidth class="mb-2" (click)="reportDownload('xlsx')"
+                      [nbPopover]="downloadNotif" nbPopoverTrigger="click">Excel</button>
+              <button nbButton size="tiny" status="info" fullWidth (click)="reportDownload('csv')"
+                      [nbPopover]="downloadNotif" nbPopoverTrigger="click">CSV</button>
+            </nb-card-body>
+          </nb-card>
+        </ng-template>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <ngx-company-position-dialog
+        *ngIf="companyPositionsSettings"
+        [isAdmin]="isAdmin"
+        [companyPositionsSettings]="companyPositionsSettings"
+        [companyPositionsSource]="companyPositionsSource"
+        (onSaveData)="onCompanyPositionsSave($event, ref)"
+        (onRedirect)="ref.close()"
+        [mainUser]="mainAdmin"
+      ></ngx-company-position-dialog>
+      <div [nbSpinner]="!companyPositionsSettings" class="spinnerList" nbSpinnerStatus="primary"></div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<div class="onDeleteLoading" [nbSpinner]='onDeleteLoading' *ngIf="onDeleteLoading" nbSpinnerSize="giant" nbSpinnerStatus='primary'></div>
+<ng-template #deleteUser let-data let-ref='dialogRef'>
+  <nb-card accent="danger" *ngIf="deletedUser" style="max-width: 900px;">
+    <nb-card-header class="py-3">
+      <p class="mb-0"><b>Heads up! You're about to deactivate {{commonFunctions.getUserName(deletedUser.first_name, deletedUser.last_name)}}.</b></p>
+    </nb-card-header>
+    <nb-card-body style="max-height: 70vh;" class="bottomScrollDark">
+      <div *ngIf=" deletedUser && deletedUser.userPosition; else confirmQuestionBeforeDelete">
+        <p>They are the
+          <span *ngFor=" let position of deletedUser.userPosition"><b>{{position.position_name}}</b>
+            for <span *ngFor=" let facility of position.facility; let i = index"><b>{{facility.name}}</b>
+              <i *ngIf="i !== (position.facility.length -1)">, </i></span>. </span>
+        </p>
+        <div>
+          <p><b>Therefore:</b></p>
+          <ol>
+            <li>Go ahead and delete this User.</li>
+            <li>Then be sure to assign another User to the role of
+              <span *ngFor=" let position of deletedUser.userPosition"><b>{{position.position_name}}</b>
+            for <span *ngFor=" let facility of position.facility; let i = index"><b>{{facility.name}}</b>
+              <i *ngIf="i !== (position.facility.length -1)">, </i></span>. </span>
+              This will ensure that new Tasks get correctly assigned, and are not left ownerless.</li>
+          </ol>
+        </div>
+      </div>
+      <ng-template #confirmQuestionBeforeDelete>
+        <p> Are you sure you want to deactivate? </p>
+      </ng-template>
+
+    </nb-card-body>
+    <nb-card-footer>
+      <p>Questions? Click <a class="text-primary" style="cursor: pointer;" (click)="openSupportWindow()">Help</a> or email
+        <a class="text-primary" style="text-decoration: none;" href="mailto:workflows@arproactive.com">workflows&#64;arproactive.com</a></p>
+      <div class="d-flex justify-content-center align-items-center">
+        <button nbButton status="danger" (click)= 'onDeleteUser(deletedUser.id, ref)'
+                [nbSpinner]="confirmButtonLoading"
+                [disabled]="confirmButtonLoading"
+                class="mr-5"
+        > Deactivate this User</button>
+        <button nbButton status="primary" (click) = 'onFormClose(ref)'>Cancel</button>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>
+
+<ng-template #supportWindow let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-header class="d-flex justify-content-between align-items-center">
+      <h1>Support</h1>
+      <button nbButton status="control" size="small" (click) = "ref.close()"><nb-icon pack="eva" icon="close"></nb-icon></button>
+    </nb-card-header>
+    <nb-card-body>
+      <ngx-support (onBackButton)="ref.close()"></ngx-support>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #downloadNotif>
+  <nb-card style="width: 400px;" class="mb-0">
+    <nb-card-header>
+      <p class="mb-0"><b>Download Started</b></p>
+    </nb-card-header>
+    <nb-card-body>
+      <p>
+        Your file should download automatically.  It will appear in your Browser’s download tray (at the bottom of
+        the screen) or in the downloads folder.
+      </p>
+      <p>
+        Meantime, you can carry on working (and even navigate to another page), or commence thumb twiddling.
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

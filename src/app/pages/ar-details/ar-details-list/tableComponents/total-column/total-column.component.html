@@ -1,0 +1,67 @@
+<div class="text-right ar-total-col cell-mgn ar-balance-col"
+    [ngClass]="setCellClass()" [nbSpinner]="rowSpinner" nbSpinnerStatus="basic" nbSpinnerSize="tiny"
+    [nbPopover]="!!rowData.strikeOutRow ? strikeOutPopover : null"
+    [nbPopoverTrigger]="!!rowData.strikeOutRow ? 'hover' : 'noop'"
+    nbPopoverPlacement="top"
+    nbPopoverClass="custom-popover-strike-out">
+  <p class="mb-0"
+     *ngIf="rowData"
+     (click)="onCellClick($event)"
+     [style]="!rowData?.strikeOutRow ? {fontWeight: '900', background: rowData.balance_color} : ''"
+     [class.lineThrough]="rowData.strikeOutRow">
+    <span
+    class="d-block"
+    [nbTooltip]="!rowData.strikeOutRow ? tooltip : null"
+    [nbTooltipTrigger]="rowData?.balance_color_label && !rowData?.strikeOutRow ? 'hover' : 'noop'"
+    [ngClass]="{
+    'creditAmountClass': isCreditAmount,
+    'text-light': (rowData.balance_color || rowData.balance_color !== '#ffffff') && hexIsDark(rowData.balance_color) && !rowData?.strikeOutRow
+    }">{{renderValue}}</span>
+    <nb-badge
+      *ngIf="rowData.badge.total !== 0 && rowData.notes && rowData.notes.length > 0 && !rowData.strikeOutRow"
+      [text]="rowData.notes.length || rowData.badge.total"
+      [status]="badgeStatus"
+      [nbPopover]="totalBadge"
+      nbPopoverTrigger="hover"
+      nbPopoverPlacement="bottom"
+      style="z-index: 0"
+      class="top-0"
+      (click)="onBadgeClick($event, !markAsRead)"
+      position="top right"
+    >
+    </nb-badge>
+  </p>
+</div>
+<ngx-workflow-bucket-attachment *ngIf="rowData.workflow" [value]="{bucketName:'balance',workflow:rowData.workflow}"
+                                (balancePop)="openBalance()" [rowData]="rowData"
+></ngx-workflow-bucket-attachment>
+<ng-template #totalBadge>
+  <div class="badge-div">
+    <nb-card class="mb-0" *ngFor="let note of rowData.notes" (click)="balanceDetail.emit(rowData.id)">
+      <nb-card-body class="badge-card-body">
+        <div class="fa-w-300 d-flex justify-content-between">
+          <p class="noteText" [innerHTML]="note.text"></p>
+          <p class="noteDate" *ngIf="note.created_at_iso; else createdAtBlock">{{ note.created_at_iso | dateAgo}}</p>
+          <ng-template #createdAtBlock>
+            <p class="noteDate">{{ note.created_at | dateAgo}}</p>
+          </ng-template>
+          <p class="noteOwner">{{note.noteOwner}}</p>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+</ng-template>
+<ng-template #strikeOutPopover>
+  <div>
+    <nb-card class="mb-0">
+      <nb-card-body class="p-3" >
+        <div>
+          <p class="strikeOutPopover-text">This Payer's amount is currently being filtered out. So you only see the subtotal of the selected Payers.</p>
+          <p (click)="closePatientPopup.emit(true)" class="text-decoration-underline cursor-pointer strikeOutPopover-link m-0">Update or clear my filter</p>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</ng-template>
+

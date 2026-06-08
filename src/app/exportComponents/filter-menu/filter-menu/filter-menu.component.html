@@ -1,0 +1,75 @@
+<div cdkOverlayOrigin #trigger="cdkOverlayOrigin"
+     class="filter-menu active"
+     [ngClass]="{'active': isCustomFiltered()}"
+     (click)="toggleFilterMenu()"
+     [nbTooltip]="getTooltip()"
+     [nbTooltipTrigger]="isCustomFiltered() ? 'hover' : 'noop'"
+     [nbTooltipClass]="filterType==='inbox' ? 'filter-inbox-tooltip' : ''"
+>
+  <nb-icon icon="funnel-outline"></nb-icon>
+  <span>Filter</span>
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (detach)="isOpen = false" (backdropClick)="onBackDropClick()">
+
+  <nb-card class="shadow column-filter-card" [nbSpinner]="loader" nbSpinnerStatus="primary" nbSpinnerSize="large">
+    <nb-card-body class="p-0 m-0">
+      <div class="filter-block">
+        <div class="filter-items">
+          <ngx-inbox-filters *ngIf="filterType=='inbox'" (onFilterTaskItemsEmit)="onFilterTaskItems($event)"></ngx-inbox-filters>
+          <ngx-custom-filter [colorList]="colorList" *ngIf="filterType=='ar-aging'" [workflows]="workflows" (onApplyFilter)="onApplyCustomFilter($event)" ></ngx-custom-filter>
+          <div *ngIf="filterType=='inbox' || filterType=='ar-aging'">
+          <ngx-save-filter
+          [filterType]="filterType" (onSave)="onSaveFilter($event)" #saveFilter></ngx-save-filter>
+          <ngx-saved-filters [filters]="filters" [filterType]="filterType" (onOpenSaveFilterView)="openFilterView(saveTrigger)" cdkOverlayOrigin #saveTrigger="cdkOverlayOrigin" (onDeleteFilter)="onDeleteFilter($event)" (onSelectFilter)="selectFilter($event)"></ngx-saved-filters>
+          <ngx-inbox-custom-filters *ngIf="filterType=='inbox'" [openCustomFilterOverlay]="openCustomFilterOverlay" (onApplyCustomFilter)="onApplyInboxCustomFilter($event)"></ngx-inbox-custom-filters>
+        </div>
+        <div *ngIf="filterType=='workflows'">
+          <ngx-workflow-custom-filters
+          [type]="'filters'"
+          [workflow]="workflow"
+          (customFilters)="onCustomFilterApply.emit($event);onBackDropClick()"
+          >
+          </ngx-workflow-custom-filters>
+        </div>
+        </div>
+      </div>
+    </nb-card-body>
+
+    <nb-card-footer class="bottom-buttons">
+      <div class="d-flex justify-content-between">
+        <div nbTooltip="{{statusFilterTitle.clear}}" (click)="onClearTaskInboxFilter('ok')" *ngIf="filterType=='inbox'">
+          <button nbButton class="bg-white border-white clear-filter-btn">Clear all filters</button>
+        </div>
+        <div *ngIf="filterType=='ar-aging'">
+          <button nbButton (click)="btnClearAllFilter($event)">Clear all filters</button>
+        </div>
+        <div *ngIf="filterType=='workflows'">
+          <ngx-workflow-custom-filters
+          [type]="'clear'"
+          [workflow]="workflow"
+          (customFilters)="onCustomFilterApply.emit($event);onBackDropClick()"
+          >
+          </ngx-workflow-custom-filters>
+        </div>
+
+        <div [nbSpinner]="loaderShareFilterView" nbSpinnerStatus="primary"
+        *ngIf="filterType=='inbox' || filterType=='ar-aging'"
+        >
+          <button nbButton outline status="primary" nbTooltip="{{tooltipText}}" nbTooltipPlacement="bottom" (click)="btnOnShareFilterView($event)">
+            <nb-icon icon="link-2-outline"></nb-icon>
+            Share filter view
+          </button>
+        </div>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+
+</ng-template>
+

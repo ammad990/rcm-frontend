@@ -1,0 +1,154 @@
+.ar-workflow-col {
+  font-size: 13px;
+
+  &:hover {
+    color: #2d8ac7;
+    cursor: pointer;
+  }
+}
+
+.workflow-names {
+  background-color: #36f;
+  border-color: #36f;
+  padding: 2px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
+  display: inline-block;
+}
+
+.workflow-names-hover {
+  background-color: #36f;
+  border-color: #36f;
+  padding: 3px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
+  max-width: 184px;
+  display: inline-block;
+
+}
+
+.status-child span:first-child {
+  border-bottom-left-radius: 5px;
+}
+
+.status-child span:last-child {
+  border-bottom-right-radius: 5px;
+}
+
+.round-border {
+  border-radius: 5px !important;
+}
+
+.workflow-status {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.workflow-container {
+  margin-left: 22px;
+  margin-top: 10px;
+}
+
+.workflow-content {
+  margin-left: 0;
+  top: 12px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+  white-space: inherit !important;
+}
+
+.working_status {
+  background: rgb(255, 170, 0);
+  display: inline-block;
+  height: 10px;
+  width: 100%;
+  margin-left: 1px;
+}
+
+.stuck_status {
+  background: rgb(255, 61, 113);
+  display: inline-block;
+  height: 10px;
+  width: 100%;
+  margin-left: 1px;
+}
+
+.done_status {
+  background: rgb(0, 185, 6);
+  display: inline-block;
+  height: 10px;
+  width: 100%;
+  margin-left: 1px;
+}
+
+.no_needed_status {
+  background: rgb(69, 226, 140);
+  display: inline-block;
+  height: 10px;
+  width: 100%;
+  margin-left: 1px;
+}
+
+.mr-8 {
+  margin-bottom: 8px;
+}
+
+nb-card[_ngcontent-mvc-c194] {
+  width: 850px!important;
+}
+
+.width-400 {
+  max-width: 400px;
+}
+
+.min-width-950 {
+  min-width: 950px;
+}
+
+.task-wrap {
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.workflow-detail-wrap {
+  min-width: 200px;
+  max-width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.wf-title {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.icon-settings {
+  font-size: 14px;
+  color: white;
+  font-weight: bold;
+}
+

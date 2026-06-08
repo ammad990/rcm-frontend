@@ -1,0 +1,11 @@
+:host ::ng-deep {
+    [icon='question-mark-circle-outline'] {
+        width: 20px;
+        left: auto;
+        right: 0;
+    }
+}
+
+.card-info {
+    max-width: 500px;
+}

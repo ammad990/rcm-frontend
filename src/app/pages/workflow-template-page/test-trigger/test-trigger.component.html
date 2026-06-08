@@ -1,0 +1,85 @@
+<nb-card class="mb-0 no-overflow">
+  <nb-card-body>
+    <div class="header">
+      <div class="d-flex flex-row">
+        <div class="left-header">
+          <P >
+          <b>Test the Trigger on a {{attached_to}} that’s in the {{reportName}} Report</b>
+        </P>
+        </div>
+        <div class="middle-header">
+          <p >
+            Your file appears below. A green row means it will trigger this workflow, a white row means it will not trigger this workfloww
+          </p>
+          <p >
+            Select a row to see more detail below about the trigger rule.
+          </p>
+        </div>
+        <div class="right-header">
+          <button nbButton  nbButton status="primary" (click)="confirmSaveWorkflow()" class='mr-2'>SAVE TRIGGER</button>
+          <button nbButton  nbButton status="primary" (click)="validateRules()" class='mr-2' [disabled]="!isRuleChange">RETEST TRIGGER</button>
+          <button nbButton  nbButton status="primary" (click)="updateRules(1)" class='mr-2'>SAVE AND TURN ON </button>
+          <button nbButton  nbButton status="primary" class='mr-2' (click)="onDiscard()">CLOSE</button>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <div  class="testTriggerPage">
+    <!-- ROWS SHOWING AREA -->
+    <div class="loader bg-transparent" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="giant" *ngIf="loading">
+    </div>
+    <div class="rows_area leftScrollDark" *ngIf="found && !loading">
+      <table>
+        <thead>
+            <tr class="csv-header">
+            <th class="csv_row_count whitebg width-50"></th>
+            <th class="csv_row_count" *ngFor="let col of csvHeader">{{col}}</th>
+            </tr>
+            <!-- HEADER COLUMNS SECTION -->
+            <tr class="rows">
+              <th class="row_count header-count-bg">1</th>
+              <th class="row_values header-bg" *ngFor="let col of header">{{ col }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="rows_list" [ngClass]="{'body_rows_match': row.matched, 'body_rows': !row.matched}"
+            *ngFor="let row of rows; let i = index" (click)="rowSelect(row, i)">
+              <td class="row_count">{{i+2}}</td>
+              <td class="row_values" *ngFor="let col of row.rows">{{ col }}</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    <div *ngIf="!found && !loading">
+      <p class="no_found"><b>No data found!</b></p>
+    </div>
+    <!-- RULES SHOWING AREA -->
+    <div class="mg-10">
+      <p class="rules_title"><b>CONDITIONS</b></p>
+      <hr>
+      <div *ngIf="reportsLoaded" class="rules_area leftScrollDark">
+      <div>
+      <ngx-workflow-builder-rules
+        *ngIf="workflowItem"
+        [workflowData]="workflowItem"
+        (onRulesSelect)="onSelectRules($event)"
+        [triggerType] = "workflowItem?.workflowSettings?.trigger_type"
+      ></ngx-workflow-builder-rules>
+        </div>
+      </div>
+    </div>
+      </div>
+  </nb-card-body>
+</nb-card>
+<ng-template #saveWorkflowPopup>
+  <ngx-save-workflow-popup
+  (onSave)="updateRules(0)"
+  (onCancel)="onClose()"
+  ></ngx-save-workflow-popup>
+</ng-template>
+<ng-template #discardWorkflowPopup>
+  <ngx-discard-workflow-popup
+  (onDiscard)="onClose();close()"
+  (onCancel)="onClose()"
+  ></ngx-discard-workflow-popup>
+</ng-template>

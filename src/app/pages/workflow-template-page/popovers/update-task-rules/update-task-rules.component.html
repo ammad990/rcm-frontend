@@ -1,0 +1,47 @@
+<nb-card class="save-popup">
+  <nb-card-header class="pb-0 no-border mt-10">
+    <div class="d-flex justify-content-end custom-alignment">
+    </div>
+    <p class="task_heading"><b>The Task you're deleting is used to trigger another Task</b></p>
+    <p class="task_description">The task {{taskData.name}} (#{{taskData.order}}) is used to trigger the following other Task(s) in this workflow:</p>
+  </nb-card-header>
+  <nb-card-body>
+     <div class="table-container">
+    <table class="border">
+      <thead>
+        <tr>
+          <th>Task Number</th>
+          <th>Task Name</th>
+          <th>Currently: this Task is triggered when...</th>
+          <th>New Task Trigger</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="dependentTasks.length > 0" >
+        <tr *ngFor="let task of dependentTasks">
+      <td>#{{ task.order }}</td>
+      <td>#{{ task.name }}</td>
+      <td>
+        Task #{{ task.rule.taskItem }} is in status
+        <button nbButton status="primary" class="status_padding ml-30" ngClass="{{ getStatusClass(task.rule.statusName) }}">
+          {{ task.rule.statusName }}
+        </button>
+      </td>
+      <td>
+        <ngx-task-trigger-rules [task] = "task.task" [taskCount]="allTasks" (onTaskRulesUpdated)="onTaskRulesUpdated($event)" class="w-100" [excludeTask]="taskData.order" (click)="onSelectTaskItem(task.task)"></ngx-task-trigger-rules>
+      </td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="task_description mt-10">Select new Task triggers using dropdowns above.  (Because you're deleting Task #{{ taskData.order }}, it's no longer available to trigger the above Tasks.  That's why you need to select new Task triggers for them.)</p>
+  </nb-card-body>
+  <nb-card-footer class="mb-10 no-border ft-setting">
+    <button nbButton  class='mr-3 no-bg cancel-btn' (click)="cancel()">Go back</button>
+    <button nbButton
+    (click)="update()"
+    nbButton status="primary"
+    [disabled]="allowDelete"
+    class="saveButton position-right mr-3 mtop-0"
+    >DELETE TASK #{{taskData.order}} AND SAVE NEW TASK TRIGGERS</button>
+  </nb-card-footer>
+</nb-card>

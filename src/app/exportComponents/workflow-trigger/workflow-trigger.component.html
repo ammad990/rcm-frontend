@@ -1,0 +1,327 @@
+<button *ngIf="page ==0" 
+  nbButton status="primary" 
+  size="medium" 
+  class="pl-2" 
+  (click)="openCreateWorkflow()"
+  [disabled]="!triggerWorkflowPermissions" 
+  [nbPopover]="wfTriggerLabelPopover" nbPopoverClass="wf-label-popover" nbPopoverTrigger="hover">
+  <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon>
+  WORKFLOW
+</button>
+<button 
+  *ngIf="page ==1" 
+  nbButton size="tiny" 
+  status="info" 
+  class="ml-3"
+  [disabled]="!triggerWorkflowPermissions"  
+  (click)="openCreateWorkflow()"
+        [nbPopover]="wfTriggerLabelPopover" nbPopoverClass="wf-label-popover" nbPopoverTrigger="hover"
+>
+  <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon>
+  WORKFLOW
+</button>
+
+  <button 
+    *ngIf="isPatientDetailPopup" 
+    nbButton status="primary" 
+    size="small" 
+    class="pl-2 add-wf-btn"
+    (click)="openCreateWorkflow()"
+    [disabled]="!triggerWorkflowPermissions" 
+    >
+    <nb-icon icon="plus-outline" class="mr-0 icon-height-custom"></nb-icon>
+      WORKFLOW
+  </button>  
+  <nb-icon *ngIf="isPatientDetailPopup" pack="eva"  icon="question-mark-circle-outline" class="help-icon"
+    [nbPopover]="wfTriggerLabelPopover" nbPopoverClass="wf-label-popover" nbPopoverTrigger="hover">
+  </nb-icon>
+
+<ng-template #wfTriggerLabelPopover>
+  <nb-card class="mb-0">
+    <nb-card-body class="mb-0 px-2">
+      <span
+        class="d-block text-white wf-label-font"> {{ residentId ? 'Select a Workflow to trigger for this patient' : 'Select a Workflow to trigger' }}</span>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #triggerWorkflow let-ref="dialogRef">
+  <nb-card class="custom-width">
+    <nb-card-header>
+      <div class="d-flex justify-content-between">
+        <span
+          *ngIf="resident else noresidence"><h4>Trigger a Workflow for {{ resident.first_name }} {{ resident.last_name }}</h4></span>
+        <ng-template #noresidence>
+          <span><h4>Trigger a Workflow</h4></span>
+        </ng-template>
+        <button type="button" nbButton status="basic" size="small" (click)="ref.close()">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <div class="mb-3" *ngIf="!residentId">
+            <p class="mb-1"><b>Which Patient is this Workflow for?</b></p>
+            <div *ngIf="residents">
+              <input #autoInput
+                     nbInput
+                     type="text"
+                     (input)="onChange()"
+                     placeholder="Start type patient name"
+                     [nbAutocomplete]="auto" class="w-100"/>
+              <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)" [handleDisplayFn]="viewHandle">
+                <nb-option *ngFor="let option of filteredOptions$ | async"
+                           [value]="{ id: option.id, resident_id: option.resident_id, val: commonFunctions.getUserName(option.last_name,  option.first_name) + ' (' + option.resident_id + ')'}">
+                  {{ commonFunctions.getUserName(option.last_name, option.first_name, true) + ' (' + option.resident_id + ')' }}
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+          </div>
+          <div *ngIf="workflows" class="mb-3">
+            <p class="mb-1"><b>Which Workflow should be triggered for this Patient?</b></p>
+            <button
+              class="workflow-list-button w-100 text-transform-none"
+              nbPopoverPlacement="bottom"
+              nbPopoverTrigger="click"
+              (click)="beforeOpenPopOver()"
+              nbPopoverClass="select-workflow-popover"
+              [nbPopover]="popoverWorkflows" nbButton status="basic" size="medium">
+              {{ sendForm.controls['workflow'].value ? sendForm.controls['workflow'].value : 'Select Workflow' }}
+              <nb-icon icon="chevron-down-outline"></nb-icon>
+            </button>
+            <ng-template #popoverWorkflows>
+              <nb-card class="chooseBlock mb-0 p-1" style="max-height: 500px; width: 500px;" [nbSpinner]="!workflows"
+                       nbSpinnerStatus="primary">
+                <nb-card-body *ngIf="workflows" class="mb-0 p-1">
+                  <nb-form-field class="mb-2">
+                    <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+                    <input
+                      #textSearch
+                      nbInput
+                      fullWidth
+                      [formControl]="searchControl"
+                      placeholder="Search workflows"
+                      class="form-control border checkboxSearch"
+                      type="text">
+                  </nb-form-field>
+                  <div class="content-selection">
+                    <div *ngFor="let item of filterWorkflows(workflows)" style="max-height: 200px;">
+                      <p (click)="onWorkflowChange(item)" [innerHTML]="formatWorkflowListBySearch(item)"
+                         class="mb-0 checkboxLabel" [class.selected]="residentWorkflow?.name === item.name"></p>
+                    </div>
+                    <div *ngIf="workflows.length == 0" style="max-height: 200px;">
+                      <p class="my-2 text-center"><strong>No Workflows</strong></p>
+                    </div>
+                  </div>
+                </nb-card-body>
+              </nb-card>
+            </ng-template>
+          </div>
+          <div [formGroup]="sendForm" class="mb-3">
+            <div class="mb-2">
+              <p class="mb-0"><b>Workflow description</b></p>
+              <div style="width: 450px;">
+                <p class="mb-0" style="font-size: 12px; color: #787878;">
+                  This optional description will appear in an info icon
+                  <nb-icon pack="eva" icon="info"></nb-icon>
+                  next to the Patient's name (on the Task Inbox and Workflows pages).
+                  For example, you can write the SOC date for a Therapy auth, or new payer details for a Payer Change.
+                </p>
+              </div>
+            </div>
+            <div>
+              <ngx-workflow-text-area
+              [width]="'320px'"
+              [height]="'88px'"
+              [maxWidth]="'550'"
+              #workflowTextArea>
+              </ngx-workflow-text-area>
+            </div>
+          </div>
+          <div>
+            <button
+              type="button"
+              nbButton
+              status="primary"
+              [nbSpinner]="buttonLoading"
+              nbSpinnerStatus="info"
+              (click)="onTriggerWorkflow(ref)"
+              [disabled]="!sendForm.valid || buttonLoading"
+              class="mb-4"
+            >
+              Trigger Workflow for this Patient
+            </button>
+            <p>
+              This will make the Tasks in this Workflow appears in the Owner's Inbox, and send them an email.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="d-flex">
+            <div class="mr-2">
+              <nb-icon pack="eva" icon="info"></nb-icon>
+            </div>
+            <div>
+              <p class="mb-1">Need to trigger a Workflow on a particular Balance?</p>
+              <p class="mb-1">Use the <a (click)="ref.close();" [routerLink]="['/pages/ar-aging']">AR Aging page</a> to
+                do that.</p>
+              <p class="mb-1">(This page is for Triggering a Workflow on a Patient.)</p>
+            </div>
+          </div>
+          <p>
+            <span></span>
+          </p>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<span class="workflow-loader" *ngIf="isPatientDetailPopup && loading;else loadWorkflows" [nbSpinner]="loading" nbSpinnerSize="tiny" nbSpinnerStatus="primary"></span>
+  <ng-template #loadWorkflows>
+    <div class="workflow-wrapper d-flex"
+        *ngIf="workflowService.getWorkflowPatient() && workflowService.getWorkflowPatient().length > 0 && isPatientDetailPopup">
+      <div class="workflow-content" *ngFor="let workflow of workflowService.getWorkflowPatient(); let i = index">
+        <!-- Cross Button for Workflow -->
+        <span class="cross-button" *ngIf="workflow.can_modify" (click)="onRemoveWorkflow(workflow.id)">
+          <i class="wf-close-btn"></i>
+        </span>
+        <span class="cross-button" *ngIf="!workflow.can_modify" [nbPopover]="notOwnerWorkflowPopoverHover"
+          nbPopoverPlacement="top" nbPopoverClass="not-owner-wf-label-popover" nbPopoverAdjustment="noop">
+          <i class="wf-close-btn"></i>
+        </span>
+
+        <!-- Workflow Name -->
+        <ng-container nbTooltip="{{workflow.name}}">
+        <span class="workflow-names" *ngIf="workflow.can_modify"
+          [ngClass]="{'round-border': workflow.tasks.length === 0}"
+          [nbPopover]="notOwnerWorkflowPopover" nbPopoverTrigger="hover"
+          [nbPopoverContext]="{ workflow: workflow.name }" nbPopoverPlacement="bottom">
+          
+          <span [nbPopover]="workflowUpdatePopover" [nbPopoverContext]="{ workflow: workflow.id, index: i + 1 }"
+            nbPopoverTrigger="noop" nbPopoverPlacement="bottom"
+            (click)="selectedItem = workflow.name; setPopoverVisible(i + 1)">
+            {{ truncateWfName(workflow.name) }}
+          </span>
+        </span>
+        <span class="workflow-names" *ngIf="!workflow.can_modify" [nbPopover]="notOwnerWorkflowPopover"
+          nbPopoverTrigger="hover" [nbPopoverContext]="{ workflow: workflow.name }"
+          nbPopoverPlacement="bottom">
+          <span [nbPopover]="notOwnerWorkflowPopoverHover" nbPopoverPlacement="top"
+            nbPopoverClass="not-owner-wf-label-popover" nbPopoverAdjustment="noop">
+            {{ truncateWfName(workflow.name) }}
+          </span>
+        </span>
+        </ng-container>
+
+        <!-- Workflow Tasks -->
+        <label class="workflow-status status-child">
+          <ng-container *ngFor="let task of workflow.tasks; let j = index;">
+          <span  [ngClass]="getTaskStatus(task.status)" [nbPopover]="taskDetail1"
+            [nbPopoverContext]="{ task: task, workflow: workflow, taskIndex: j, workflowIndex: i, total: workflow.tasks.length }"
+            nbPopoverTrigger="hover" nbPopoverPlacement="bottom">
+          </span>
+          </ng-container>
+        </label>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #workflowPopover let-data>
+    <ng-container [ngTemplateOutlet]="workflowtrigger"
+      [ngTemplateOutletContext]="{ type: 'create', workflow:data['workflow'] }">
+    </ng-container>  
+  </ng-template>
+  <ng-template #workflowUpdatePopover let-data>
+    <ng-container [ngTemplateOutlet]="workflowtrigger"
+      [ngTemplateOutletContext]="{ type: 'update' , workflow:data['workflow']}">
+    </ng-container>
+  </ng-template>
+  
+  <ng-template #notOwnerWorkflowPopover  let-data>
+    <nb-card class="mb-0">
+      <nb-card-body class="p-3">
+        <p>Name: <b>{{ data['workflow'] }}</b></p>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #notOwnerWorkflowPopoverHover>
+    <nb-card class="mb-0 ">
+      <nb-card-body class="p-2 ">
+        <span class="d-block text-white not-owner-wf-label-font"> You're logged in a Staff user. You <br> cannot delete or replace this <br> workflow that was triggered by <br> someone else.
+          (You can only delete <br> or replace workflows that you <br> triggered.)
+        </span>
+        <br>
+        <span class="mb-0 d-block text-white not-owner-wf-label-font"> If you need, you can ask an Admin <br> user to do this for you. Admin users <br> are listed on the Users page.
+      </span>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #taskDetail1 let-data>
+    <nb-card class="mb-0 width-400">
+      <nb-card-body class="p-2">
+        <p>Owner: <b>{{ commonFunctions.getUserName(data.task['owner_first_name'], data.task['owner_last_name']) }}</b>
+        </p>
+        <p>Task: <b>{{ data.task['name'] }} ( {{ data.taskIndex + 1 }} of {{ data.total }})</b></p>
+        <p class="mb-0">Due: <b>{{ data.task['due_date'] | dueDateAgo }} ({{ data.task.due_date }})</b></p>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #workflowDelete>
+    <nb-card class="mb-0 wf-del-card">
+      <nb-card-header class="p-1 border-0">
+        <div class="d-flex justify-content-between">
+          <p class="mb-0 f-20 wk-delete-msg"><strong>Are you sure you want to delete this Workflow?</strong></p>
+          <nb-icon pack="eva" icon="close" class="cursor-pointer" (click)="closeDeleteDialog()"></nb-icon>
+        </div>
+      </nb-card-header>
+      <nb-card-body class="p-1 f-13">
+        <div class="mb-3 mt-3">
+          <div class="mb-3 mt-3">
+            <div class="mb-2">
+              <div class="width-450">
+                <ul>
+                  <li>
+                    <p class="mb-0 font-14">
+                      After you delete this Workflow the Tasks inside the Workflow will no longer be on the User Task
+                      Inbox.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0 font-14">
+                      The Tasks statuses will not be changed. Meaning, deleting this Workflow will not count toward their
+                      "Done" Tasks, for example.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0 font-14">
+                      A history of the Tasks and this Workflow will still be visible under <a
+                      class="text-primary text-decoration-none cursor-pointer" (click)="redirectToPatientPage()">Patients</a> > Jon
+                      Doe > Activity tab.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </nb-card-body>
+      <nb-card-footer class="p-1 border-0">
+        <p class="mb-0 f-13 text-center">
+          <button nbButton size="medium" status="danger" class="ml-3 custom-delete round-border" (click)="closeDeleteDialog()">
+            <nb-icon icon="close-circle"></nb-icon>
+            Cancel
+          </button>
+          <button nbButton size="medium" status="primary" class="ml-3 round-border" (click)="submitDeleteWf()">
+            <nb-icon icon="checkmark-circle"></nb-icon>
+            Delete
+          </button>
+        </p>
+      </nb-card-footer>
+    </nb-card>
+  </ng-template>

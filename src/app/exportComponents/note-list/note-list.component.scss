@@ -1,0 +1,32 @@
+.activitySelect {
+  min-width: 200px;
+}
+.notesListContainer {
+  min-height: 100px;
+  overflow-y: auto;
+  .notesListBlock {
+    max-height: calc(-500px + 100vh);
+    overflow-y: auto;
+  }
+}
+nb-option-list {
+  min-width: 250px;
+}
+.move-right {
+  min-width: 250px;
+  float: right;
+  right: 10px;
+  position: absolute;
+}
+.mr-0 {
+  margin-right: 0 !important;
+}
+.w-285 {
+  width: 285px;
+}
+.search-field-m {
+  height: auto !important;
+}
+.icon-height-1 {
+  height: 1rem !important;
+}

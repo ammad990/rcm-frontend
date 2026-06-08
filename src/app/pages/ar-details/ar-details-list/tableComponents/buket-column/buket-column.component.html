@@ -1,0 +1,69 @@
+<div class="px-1 cursor-bucket cell-mgn ar-bucket-col"
+     [class.current]="value.bucketName === 'current'"
+     [ngClass]="setCellClass()"
+     [attr.data-bucket]="value.bucketName"
+     [nbSpinner]="rowSpinner" nbSpinnerStatus="basic" nbSpinnerSize="tiny"
+     [nbPopover]="!!rowData.strikeOutRow ? strikeOutPopover : null"
+     [nbPopoverTrigger]="!!rowData.strikeOutRow ? 'hover' : 'noop'"
+     nbPopoverPlacement="top"
+     nbPopoverClass="custom-popover-strike-out"
+>
+  <p class="text-right mb-0"
+     (click)="onClick()"
+     [ngStyle]="!rowData?.strikeOutRow ? {'background': value.color ? value.color : '#fff'} : ''"
+     [class.lineThrough]="rowData.strikeOutRow"
+  >
+    <span
+      class="d-block"
+      [nbTooltip]="(value.color_label && tooltip && !rowData.strikeOutRow) ? tooltip : ''"
+      [nbTooltipTrigger]="(value.color_label && tooltip && !rowData?.strikeOutRow ) ? 'hover' : 'noop'"
+      [ngClass]="{
+      'creditAmountClass': (value.color === '#ffffff' || !value.color) && (value.balance && value.balance < 0),
+      'text-light': (value.color || value.color !== '#ffffff') && hexIsDark(value.color) && !rowData?.strikeOutRow
+      }">
+      {{ commonFunctionsService.currencyConvert(value.balance) }}
+    </span>
+    <nb-badge
+      *ngIf="value?.bucketNote?.length > 0 && !rowData?.strikeOutRow"
+      [text]="value?.bucketNote?.length | json"
+      [status]="badgeStatus"
+      [nbPopover]="bucketBadge"
+      nbPopoverTrigger="hover"
+      nbPopoverPlacement="bottom"
+      style="z-index: 0"
+      class="top-0"
+      (click)="onBadgeClick($event, !markAsRead)"
+      position="top right">
+    </nb-badge>
+  </p>
+</div>
+<ngx-workflow-bucket-attachment *ngIf="value.workflow && !rowData?.strikeOutRow"
+                                [value]="value"
+                                [rowData]="rowData"
+                                (cellClick)="onClick()"></ngx-workflow-bucket-attachment>
+<ng-template #bucketBadge>
+  <div class="badge-div" style="border-color: #ef0f0f; border-radius: 20px;">
+    <nb-card class="mb-0" *ngFor="let note of value.bucketNote" (click)="onClick()">
+      <nb-card-body class="badge-card-body">
+        <div class="fa-w-300 d-flex justify-content-between">
+          <p class="noteText" [ngxColorize]="note.note">{{ note.note }}</p>
+          <p class="noteDate">{{ note.created_date | dateAgo }}</p>
+          <p class="noteOwner">{{ note.first_name }} {{ note.last_name }}</p>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+</ng-template>
+<ng-template #strikeOutPopover>
+  <div>
+    <nb-card class="mb-0">
+      <nb-card-body class="p-3">
+        <div>
+          <p class="strikeOutPopover-text">This Payer's amount is currently being filtered out. So you only see the subtotal of the selected Payers.</p>
+          <p (click)="closePatientPopup.emit(true)" class="text-decoration-underline cursor-pointer strikeOutPopover-link m-0">Update or clear my filter</p>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</ng-template>

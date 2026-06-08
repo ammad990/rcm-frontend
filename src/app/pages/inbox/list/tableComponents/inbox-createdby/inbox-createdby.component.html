@@ -1,0 +1,36 @@
+<div class="max-120 mx-auto owner-column createdby-table-cell" style="width: 117px">
+  <nb-user
+      *ngIf="!isSystemGenerated else createdBySystem"
+      size="medium"
+      [name]="
+        commonFunctions.getUserName(
+          rowData.creator.first_name,
+          rowData.creator.last_name
+        )
+      "
+      [title]="
+        rowData.creator.parent_emails?.length
+          ? rowData.creator.parent_emails[0]
+          : rowData.creator.email
+      "
+      [nbTooltip]="renderValue"
+      [color]="userColorService.getHashByUser(rowData.creator)"
+      onlyPicture
+    >
+    </nb-user>
+  <ng-template #createdBySystem>
+    <img src="./assets/images/bolt.svg"
+         class="bolt d-flex justify-content-center mx-auto"
+         nbTooltip="System, (The system created&#013;
+         this Task from an automatic&#013;
+         trigger.)">
+  </ng-template>
+  <ng-template #systemPopover>
+    <nb-card class="mb-0">
+      <nb-card-body>
+        System, (The system created this Task<br />
+        from an automatic trigger.)
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</div>

@@ -1,0 +1,77 @@
+<nb-card
+  class="p-0 border-0 mb-3 addCommentNote spinnerBgTransparent"
+  [ngStyle]="{'height': isShow ? '' : '0' }"
+  [nbSpinner]="loading" nbSpinnerStatus="primary" >
+  <nb-card-body class="p-0 w-100">
+      <div class="d-flex flex-row align-items-center p-0 w-100 mt-2">
+        <div class="log-icon d-block">
+          <nb-icon
+            status="info"
+            class="noteIcon"
+            [pack]="currentNote ? currentNote.icon.pack : 'eva'"
+            [icon]="currentNote ? currentNote.icon.icon : 'file-text-outline'"
+            [style.color]="currentNote ? currentNote.icon.color : '#a768e7'"
+          ></nb-icon>
+        </div>
+        <ngx-mention-note
+          *ngIf="isShow"
+          [showTextEditor]="showTextEditor"
+          [facilityDetails]="facilityDetails"
+          [parent]="this"
+          [placeholder]="notePlaceholder"
+          [width]="'852px'"
+          [height]="'83px'"
+          (noteChanged)="noteChanged.emit($event)"
+          [isMentionShowingOnResidentPage]="isMentionShowingOnResidentPage"
+          [isMentionShowingOnTaskPage]="isMentionShowingOnTaskPage"
+          (keydownControlEnter)="sendNewNote()"
+          #mentionNoteCreate
+        ></ngx-mention-note>
+      </div>
+      <div class="d-flex align-items-center buttonsBlock">
+        <button nbButton status="basic" (click)="open(dialog)" class="mr-3"> CANCEL </button>
+        <button nbButton status="primary"
+                (click)="sendNewNote()"
+                [disabled]="(butonDisabled) || (!mentionNoteCreate?.value?.trim())"
+                >
+          Save note {{due_date.value ? 'And create follow up task' : ''}}
+        </button>
+        <div class="d-flex ml-3">
+          <p class="mb-0"> Remind me to follow up on this Note on
+            <input
+              nbInput placeholder="Pick Due Date"
+              [nbDatepicker]="dueDatePiker"
+              id="dueDate"
+              [formControl]="due_date"
+              autocomplete="off" class="ml-3"
+              [nbPopover]="dueDateTooltip"
+              nbPopoverTrigger="hover"
+              (input)="formatDate($event)" 
+              maxlength="10"
+            >
+            <nb-datepicker #dueDatePiker [min]="today" [format]="config.dateFormat" (dateChange)="setDueDate($event)"></nb-datepicker>
+          </p>
+        </div>
+      </div>
+
+      <ng-template #dueDateTooltip>
+        <nb-card class="mb-0 dueDateCard">
+          <nb-card-body class="p-1 mb-0">
+            <p class="mb-1">Select a date on which you want to be reminded about this Note</p>
+            <p class="mb-0">
+              This will create Task to appear in your Task Inbox. It will have a Due Date of the date you select here.</p>
+          </nb-card-body>
+        </nb-card>
+      </ng-template>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #dialog let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>{{ data }}</nb-card-body>
+    <nb-card-footer class="d-flex justify-content-between">
+      <button nbButton (click)="ref.close()" status="basic" class="mr-3 whiteButton">Go back</button>
+      <button nbButton (click)="clearNote(ref)" status="primary">Yes</button>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

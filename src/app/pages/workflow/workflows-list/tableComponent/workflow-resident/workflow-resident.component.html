@@ -1,0 +1,88 @@
+<div class="wr-main">
+  <div class="d-flex justify-content-between align-items-center">
+    <p
+      *ngIf="hidePopover; else withPopover"
+      class="mb-0 hidden-popover"
+    ><b>{{renderValue}}</b> <span> {{rowData['resident']['resident_id']}}</span></p>
+    <ng-template #withPopover>
+      <p
+        *ngIf="!hidePopover; else withPopover"
+        class="mb-0 with-popover"
+        [nbPopover]="workflowResident"
+        nbPopoverTrigger="click"
+      ><b>{{renderValue}}</b> <span> {{rowData['resident']['resident_id']}}</span></p>
+    </ng-template>
+    <!-- Added the rowData.name check for company 22 to hide the tooltip when it's workflow "BCBA NE Credentialing" -->
+  </div>
+
+  <ng-template #workflowResident>
+    <nb-card class="mb-0">
+      <nb-card-body>
+        <div class="resident-popover-body">
+          <div class="d-flex flex-row" *ngIf="rowData.resident['facility']['name']">
+            <p class="mb-1 mr-3 w-150">Facility</p>
+            <p class="mb-1">{{rowData.resident['facility']['name']}}</p>
+          </div>
+          <div class="d-flex flex-row" *ngIf="rowData['resident']['birth_date']">
+            <p class="mb-1 mr-3 w-150">DOB</p>
+            <p class="mb-1">{{rowData['resident']['birth_date'] | date: 'MM/dd/y'}}</p>
+          </div>
+          <div class="d-flex flex-row" *ngIf="rowData['resident']['admit']">
+            <p class="mb-1 mr-3 w-150">Admit</p>
+            <p class="mb-1">{{rowData['resident']['admit'] | date: 'MM/dd/y'}}</p>
+          </div>
+          <div class="d-flex flex-row" *ngIf="rowData['resident']['discharged_date']">
+            <p class="mb-1 mr-3 w-150">DC</p>
+            <p class="mb-1">{{rowData['resident']['discharged_date'] | date: 'MM/dd/y'}}</p>
+          </div>
+          <div class="d-flex flex-row" *ngIf="rowData['resident']['contact']['first_name']">
+            <p class="mb-1 mr-3 w-150">Contact person</p>
+            <p class="mb-1">{{commonFunctions.getUserName(rowData['resident']['contact']['first_name'], rowData['resident']['contact']['last_name'])}}
+              ({{rowData['resident']['contact']['number']}})</p>
+          </div>
+          <ngx-resident-medicaid-info
+            [medicaidId]="rowData['resident']['medicaid_id']"
+            [medicareBeneficiaryId]="rowData['resident']['medicare_beneficiary_id']"
+          ></ngx-resident-medicaid-info>
+          <div class="d-flex flex-row">
+            <p class="mb-1 mr-3 w-150 mn-w-150">Patient Summary: </p>
+            <div class="w-100">
+              <ngx-resident-info-field [residentDescription]="rowData['resident']['info']" [residentId]="rowData['resident'].id" (onSaveInfo)="rowData['resident']['info'] = $event"></ngx-resident-info-field>
+            </div>
+          </div>
+        </div>
+      </nb-card-body>
+      <nb-card-footer>
+        <button nbButton status="primary" size="tiny" (click)="showResident.emit(rowData.resident.id)">
+          Patient Summary <nb-icon icon="external-link-outline"></nb-icon>
+        </button>
+        <ngx-workflow-trigger [residentId]="rowData.resident.id" [resident]="rowData.resident" [page]="1"></ngx-workflow-trigger>
+
+        <button nbButton size="tiny" status="info" (click)="onCreateTask()" class="ml-3" nbTooltip="Create a task for this patient">
+          <nb-icon icon="plus-outline" class="icon-height-1 mr-0"></nb-icon> Task
+        </button>
+      </nb-card-footer>
+<!--      <nb-card-body>-->
+<!--        <p class="d-flex justify-content-between w-100 mb-0"><span>Facility: </span> <b><span>{{ rowData.resident['facility']['name']}}</span></b></p>-->
+<!--        <p class="d-flex justify-content-between w-100 mb-0"><span>DOB: </span> <b><span>{{ rowData['resident']['birth_date'] | date: 'MM/dd/y' }}</span></b></p>-->
+<!--        <p class="d-flex justify-content-between w-100 mb-0"><span>Admit: </span> <b><span>{{ rowData['resident']['admit'] | date: 'MM/dd/y'}}</span></b></p>-->
+<!--        <p class="d-flex justify-content-between w-100 mb-0"><span>DC: </span> <b><span> {{  rowData['resident']['discharged_date'] ? (rowData['resident']['discharged_date'] | date: 'MM/dd/y') : '' }}</span></b></p>-->
+<!--        <p class="w-100 mb-0">Contact person:-->
+<!--          <b>-->
+<!--            {{(rowData['resident']['contact']['first_name']  + ' ' + rowData['resident']['contact']['last_name']) | titlecase }}-->
+<!--            ({{rowData['resident']['contact']['number']}})-->
+<!--          </b>-->
+<!--        </p>-->
+<!--      </nb-card-body>-->
+<!--      <nb-card-footer>-->
+<!--        <button nbButton size="tiny" status="info" (click)="showResident.emit(rowData.resident.id)">-->
+<!--          Resident details</button>-->
+<!--        <button nbButton size="tiny" status="info" (click)="onCreateTask()" class="ml-3">-->
+<!--          CREATE A TASK FOR THIS RESIDENT-->
+<!--        </button>-->
+<!--      </nb-card-footer>-->
+    </nb-card>
+
+  </ng-template>
+
+</div>

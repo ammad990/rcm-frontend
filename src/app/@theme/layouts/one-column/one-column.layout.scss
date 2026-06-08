@@ -1,0 +1,61 @@
+@import '../../styles/themes';
+@import 'bootstrap/scss/mixins/breakpoints';
+@import '@nebular/theme/styles/global/breakpoints';
+
+@include nb-install-component() {
+  .menu-sidebar ::ng-deep .scrollable {
+    padding-top: nb-theme(layout-padding-top);
+  }
+  ::ng-deep {
+    nav.fixed {
+      padding-left: 0.7rem;
+    }
+    nb-sidebar {
+      width: 12rem;
+      &.compacted {
+        width: 3.5rem;
+      }
+      &.compacted + .content {
+        z-index: 1000;
+      }
+      .main-container {
+        width: 12rem;
+      }
+    }
+    nb-menu .menu-item a {
+      padding: 0.75rem;
+    }
+    .dueDateWorkflowBlock {
+      border: 1px solid #d2d2d2;
+      box-shadow: 0 0 30px -9px #2d2d2d;
+      background-color: #fdfdfd;
+      padding: 10px;
+      border-radius: 5px;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      z-index: 10000;
+      width: 470px;
+      white-space: normal;
+
+      &::before {
+        content: '';
+        display: block;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #fff;
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      &.show {
+        display: block;
+      }
+    }
+  }
+}

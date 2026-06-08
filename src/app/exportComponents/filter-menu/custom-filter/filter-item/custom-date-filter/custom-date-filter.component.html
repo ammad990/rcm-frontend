@@ -1,0 +1,38 @@
+<div class="d-flex gap-10">
+  <div class="filter-type">
+    <nb-select [(selected)]="item.condition" (selectedChange)="selectFilter($event)" placeholder="Select One from the list" class="webkit-fill">
+      <nb-option *ngFor="let dateFilter of filterOptions" [value]="dateFilter.type">
+        {{dateFilter.title}}
+      </nb-option>
+    </nb-select>
+    <div *ngIf="hasError('condition') && !item.condition" class="text-error">{{ hasError('condition').condition }}</div>
+  </div>
+  <div class="ml-10">
+    <div *ngIf="item?.condition === 'between'" class="between">
+      <div class="mb-1">
+        <form [formGroup]="form">
+          <div class="datepicker-row">
+            <div class="datepicker-item">
+              <input nbInput placeholder="Select a date" [nbDatepicker]="dueDatePiker" autocomplete="off" formControlName="date_from" class="w-100 fullWidth border" />
+              <nb-datepicker placeholder="Pick a Date" #dueDatePiker [min]="today" [format]="config.dateFormat" (dateChange)="setFromDate($event)"></nb-datepicker>
+              <div class="text-danger small">{{ (item?.errors.length > 0 && !form?.get('date_from')?.value) ? item?.errors[0]?.value : '' }}</div>
+            </div>
+            <div class="datepicker-item">
+              <input nbInput placeholder="Select a date" [nbDatepicker]="dueDatePikerTo" autocomplete="off" formControlName="date_to" class="w-100 fullWidth border" />
+              <nb-datepicker placeholder="Pick a Date" #dueDatePikerTo [min]="today" [format]="config.dateFormat" (dateChange)="setToDate($event)"></nb-datepicker>
+              <div class="text-danger small">{{ (item?.errors.length > 0 && !form?.get('date_to')?.value) ? item?.errors[0]?.value : '' }}</div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+    <div *ngIf="item?.condition !== 'between'">
+      <form [formGroup]="form">
+        <input nbInput placeholder="Select a date" [nbDatepicker]="dueDatePiker" autocomplete="off" class="w-100 fullWidth border" formControlName="date_from" />
+        <nb-datepicker placeholder="Pick a Date" #dueDatePiker [min]="today" [format]="config.dateFormat" (dateChange)="setFromDate($event)"></nb-datepicker>
+        <div class="text-danger small">{{ (item?.errors.length > 0 && !form?.get('date_from')?.value) ? item?.errors[0]?.value : '' }}</div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div
+  class="d-flex justify-content-center"
+  style="cursor: pointer"
+  [nbPopover]="dueDateFilter"
+  nbPopoverTrigger="noop"
+  (click) = 'popoverOpen()'
+>
+  <nb-icon
+    pack="eva"
+    icon="settings-2-outline"
+    [options]="{ animation: { type: 'pulse' } }"
+  ></nb-icon>
+</div>
+<ng-template #dueDateFilter>
+  <nb-card>
+    <nb-card-header>
+      <div class="d-flex justify-content-end">
+        <button nbButton status="basic" type="button" (click)="popoverClose()" size="tiny">Close</button>
+      </div>
+    </nb-card-header>
+    <nb-card-body [formGroup]="inputGroup" >
+        <div class="w-100 d-flex justify-content-between mb-4">
+          <span>From:</span>
+          <div class="ml-4">
+            <input nbInput
+                   placeholder="Date From"
+                   [nbDatepicker]="dueDateFilterFrom"
+                   formControlName="from"
+            >
+            <nb-datepicker #dueDateFilterFrom ></nb-datepicker>
+          </div>
+        </div>
+        <div class="w-100 d-flex justify-content-between">
+          <span>To:</span>
+          <div class="ml-4">
+            <input nbInput
+                   placeholder="Date To"
+                   [nbDatepicker]="dueDateFilterTo"
+                   formControlName="to"
+            >
+            <nb-datepicker #dueDateFilterTo></nb-datepicker>
+          </div>
+        </div>
+    </nb-card-body>
+    <nb-card-footer>
+      <div class="d-flex justify-content-end">
+        <button nbButton status="success" type="button" (click)="confirmFilter(inputGroup.value)" size="small">Confirm</button>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+
+</ng-template>

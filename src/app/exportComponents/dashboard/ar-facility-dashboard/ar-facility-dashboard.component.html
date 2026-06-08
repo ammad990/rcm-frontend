@@ -1,0 +1,79 @@
+<nb-card [nbSpinner]="loading" nbSpinnerStatus="info" class="spinnerBgTransparent">
+  <nb-card-header >
+    <div class="d-flex justify-content-between align-items-center">
+      <p class="mb-0 d-flex align-items-center">
+        <b>AR per Facility</b>
+<!--        <nb-icon-->
+<!--          class="ml-2 pointer"-->
+<!--          pack="eva"-->
+<!--          status="primary"-->
+<!--          icon="question-mark-circle"-->
+<!--          [nbPopover]="chartPopover" nbPopoverTrigger="hover"-->
+<!--        ></nb-icon>-->
+      </p>
+      <ngx-download-btn (onDownloadReport)="downloadReport()"></ngx-download-btn>
+    </div>
+  </nb-card-header>
+  <nb-card-body class="px-0 d-flex align-items-center justify-content-center minH-500">
+    <div *ngIf="result && result.length > 0; else empty;" class="w-100">
+      <ngx-charts-bar-horizontal
+        class="byFacility"
+        *ngIf="result"
+        [scheme]="colorScheme"
+        [xAxis]="showXAxis"
+        [yAxis]="showYAxis"
+        [gradient]="gradient"
+        [legend]="showLegend"
+        [showXAxisLabel]="showXAxisLabel"
+        [showYAxisLabel]="showYAxisLabel"
+        [xAxisLabel]="xAxisLabel"
+        [yAxisLabel]="yAxisLabel"
+        [results]="result"
+        [showDataLabel] = 'true'
+        [dataLabelFormatting] = "dashboardService.formatCurrency"
+      >
+      </ngx-charts-bar-horizontal>
+    </div>
+    <ng-template #empty>
+      <div *ngIf="defaultMassage && !loading" [innerHTML]="defaultMassage" class="px-2"></div>
+    </ng-template>
+    <a class="d-none" #downloadZipLink></a>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #chartPopover>
+  <nb-card style="width: 500px;" class="p-1 px-3 mb-0">
+    <nb-card-body class="p-0 mb-0">
+      <p><b>How to read this chart</b></p>
+      <ul>
+        <li>
+          This is the amount of AR dollars assigned to Workflows that <b>are in progress</b> (i.e. incomplete).
+        </li>
+        <li>
+          It includes Workflows that are both <b>ontime</b> (i.e. it's before all the Task's Due Dates) <b>and overdue</b>
+          (i.e. it's after one or more Task's Due Dates).   As well as AR dollars for which there is no Workflow assigned
+          (indicated by the bar labelled '-- Needs Workflow --').
+        </li>
+      </ul>
+      <p><b>How to use this chart</b></p>
+      <ul>
+        <li>
+          Use this chart to see the relative <b>dollar-imporatance of different Workflows</b>, so you know how to focus your operations and staff.
+        </li>
+        <li>
+          You can also see <b>where your AR is bottlenecked</b>, if some of the bars are much longer than others.
+        </li>
+        <li>
+          Hover over a Workflow to see the exact dollar amount.
+        </li>
+        <li>
+          Download the chart data to see the relative percentages (%) of each Workflow.
+        </li>
+      </ul>
+      <p class="text-primary pointer" (click)="onFeedback.emit('AR per Incomplete Workflow')">
+        <nb-icon pack="eva" icon="heart-outline" status="primary" ></nb-icon>
+        Send us feedback and suggestions
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

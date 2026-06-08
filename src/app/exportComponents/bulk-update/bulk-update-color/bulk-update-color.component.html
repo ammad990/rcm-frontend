@@ -1,0 +1,194 @@
+<section *ngIf="!selectMode">
+  <div class="bulk-update-menu" [nbTooltip]="tooltip"  cdkOverlayOrigin #trigger="cdkOverlayOrigin" (click)="isOpen = !isOpen">
+    <ng-container *ngIf="!contentTemplate; else providedTemplate">
+      <i class="fas fa-paint-roller"></i>
+      <span class="ml-2 bulk-update-label" *ngIf="tooltip">{{ label | ngxSummary }}</span>
+      <span class="width-30" *ngIf="!tooltip" class="width-30"
+            [nbSpinner]="arDetailsService.colorLoader"
+            nbSpinnerStatus="primary"></span>
+      <span class="width-30" *ngIf="tooltip" class="width-30"
+            [nbSpinner]="arDetailsService.labelLoader"
+            nbSpinnerStatus="primary"></span>
+    </ng-container>
+    <ng-template #providedTemplate>
+      <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
+    </ng-template>
+  </div>
+
+  <!-- This template displays the overlay content and is connected to the button -->
+  <ng-template
+    cdkConnectedOverlay
+    cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+    [cdkConnectedOverlayHasBackdrop]="true"
+    [cdkConnectedOverlayOrigin]="trigger"
+    [cdkConnectedOverlayOpen]="isOpen"
+    [cdkConnectedOverlayWidth]="overlayWidth"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayDisableClose]="disableClose"
+    (detach)="isOpen = false" (backdropClick)="onBackDropClick()"
+  >
+    <nb-card class="mb-0 px-3 pb-1 shadow tab-content-block">
+      <nb-tabset (changeTab)="onTabChange($event)" >
+        <nb-tab tabTitle="color label" class="px-3 tab-height" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+          <nb-card-header class="p-0" *ngIf="enableHeader && colorList">
+            <h2 class="mb-3">Color multiple Buckets 
+              <span>
+                <nb-icon pack="eva" icon="question-mark-circle-outline" class="help-icon" [nbPopover]="multiBucketLabelPopover"
+              nbPopoverClass="multi-bucket-popover" nbPopoverTrigger="hover" nbPopoverPlacement="right">
+              </nb-icon>
+              </span>
+            </h2>     
+            <div class="row">
+              <div class="pr-0" [ngClass]="!editMode ? 'col-8':'col-12'">
+                <ngx-color-search  (onSearch)="onSearch($event)"></ngx-color-search>
+              </div>
+              <div  [ngClass]="!editMode ? 'col-4':'d-none'">
+                <button nbButton size="medium" class="w-100 btn-edit-color bg-transparent"
+                  [nbTooltip]="(disabledText) ? disabledText : ''" [nbTooltipTrigger]="(disabledText) ? 'hover' : 'noop'"  [disabled]="disabled"
+                *ngIf="!readonly" (click)="btnOnEditAction()">
+                  <nb-icon pack="eva" icon="edit-outline" class="edit-outline mr-0"></nb-icon>
+                  Edit Color
+                </button>
+              </div>
+            </div>
+          </nb-card-header>
+          <nb-card-body class="px-1 py-2 status-picker-content" *ngIf="colorList">
+            <div>
+              <ul class="status-picker-colors-view pb-3" *ngIf="!editMode">
+                <li class="status-picker-color-option" *ngFor="let color of filteredColorList"
+                    (click)="btnOnChangeColorLabel(color)">
+                  <div [ngStyle]="{'background': color.hex_color }" class="status-color-background"
+                      [ngClass]="{'gray-border': color.hex_color === '#ffffff'}">
+                    <div class="content" [ngClass]="{'content--dark': !colorLabelService.hexIsDask(color.hex_color) }">
+                    <span [nbTooltip]="color.label" status="primary" [innerHTML]="color.label | ngxSummary | ngxHighlight: search"></span>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <div cdkDropList
+                  [cdkDropListData]="colorList"
+                  (cdkDropListDropped)="drop($event)"
+                  class="status-picker-colors-view"
+                  [ngClass]="{'draggable': reorderMode}"
+                  *ngIf="editMode"
+                  style="grid-column-gap: 0">
+                <span cdkDrag [cdkDragDisabled]="!reorderMode" *ngFor="let color of filteredColorList">
+                  <ngx-color-editor
+                    [color]="color"
+                    [draggable]="disabled || reorderMode"
+                    [colorPickerList]="colorPaletteList"
+                    (onColorChange)="updateColor(color)"
+                    (onLabelChange)="updateColorLabel(color)"
+                    (onDeleteColor)="btnOnDeleteColorAction(color)"
+                    [disabledText]="disabledText">
+                  </ngx-color-editor>
+                </span>
+                <div *ngIf="!reorderMode">
+                  <button nbButton *ngIf="!disabled" size="tiny" class="status-new-color-button"
+                    (click)="btnOnAddNewColorAction()">
+                    Add New Color
+                  </button>
+                  <button nbButton *ngIf="disabled" [nbTooltip]="(disabledText) ? disabledText : ''" [nbTooltipTrigger]="(disabledText) ? 'hover' : 'noop'" size="tiny" class="status-new-color-button">
+                    Add New Color
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nb-card-body>
+          <nb-card-footer class="p-0 color-label-footer border-0 d-block" *ngIf="colorList">
+            <button nbButton size="tiny" class="px-0 bg-transparent border-0 " *ngIf="editMode && !reorderMode"
+                (click)="reorderMode = !reorderMode">
+              <nb-icon icon="swap-outline" class="rotate-90"></nb-icon>
+              Reorder Colors
+            </button>   
+            <div class="d-inline-block float-right">
+              <button nbButton size="tiny" nbButton class="px-0 pr-2 bg-transparent border-0" *ngIf="editMode"
+                (click)="btnOnEditAction()">
+                Cancel
+              </button>         
+              <button nbButton size="tiny" nbButton status="primary" class="btn-apply" *ngIf="editMode"
+                (click)="btnOnEditAction()">
+                Apply
+              </button>
+            </div>
+            <ng-content select="[footerAfter]"></ng-content>
+          </nb-card-footer>
+        </nb-tab>
+        <nb-tab tabTitle="note" class="px-3 tab-height">          
+          <ngx-bulk-update-notes
+            (getNoteText) = "getNoteText($event)"
+            (getNoteReadStatus) = "getNoteReadStatus($event)"
+            [existingNoteInput] = "mentionNoteText"
+            [existingNoteReadStatus] = "noteReadStatus"
+            >
+          </ngx-bulk-update-notes>                 
+        </nb-tab>
+        <nb-tab tabTitle="workflows" class="px-3 tab-height" [disabled]="!triggerWorkflowPermissions">
+          <ngx-bulk-update-workflow
+            (getSelectedWorkflowData) = "getWorkflowData($event)"
+            [existingWorkflowName] = "workflowName"
+            [existingWfAttachTo] = "workflowAttachedTo"
+            [existingWfDetail] = "workflowDetail">
+          </ngx-bulk-update-workflow>                 
+        </nb-tab>
+      </nb-tabset>
+      <div class="row m-0 mb-3" *ngIf="colorList || mentionNoteText || selectedWorkflow ">
+        <div class="col-12 col-activity">
+          <ngx-bulk-update-activity
+            [bucketColor]="bucketColor"
+            [selectedColorLabel]="selectedColorLabel"
+            [editMode]="editMode"
+            [isBulkUpdating]="isBulkUpdating"
+            [mentionNoteText] ="mentionNoteText"
+            [noteReadStatus] = "noteReadStatus"
+            [selectedWorkflowName] = "workflowName"
+            [selectedWorkflowAttachedTo] = "workflowAttachedTo"
+            [activeTab] = "activeTab"
+            (removeColorLabel)="btnOnChangeColorLabel($event)"
+            (setBulkUpdating)="setBulkUpdating()"            
+            (removeNote)="OnRemoveNote($event)"
+            (removeReadStatus)="OnRemoveReadStatus($event)"
+            (removeWorkflow)="OnRemoveWorkflow($event)">
+          </ngx-bulk-update-activity>
+        </div>
+      </div>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #multiBucketLabelPopover>
+    <nb-card class="mb-0">
+      <nb-card-body class="mb-0 py-2 px-3 multi-bucket-font">
+        <span class="d-block">Select what to bulk update on Balances and Buckets. (You can select to bulk add Color labels and Notes at the same time.) </span>
+        <span class="my-3 d-block"><b>To add color labels: </b></span>
+        <ol class="pl-3">
+          <li><b>Select</b> a color label.</li>
+          <li>Click <b>START BULK UPDATING</b> below</li>
+          <li><b>Click on Bucket amounts</b> on the AR Aging to assign the color label you selected.</li>
+          <li><b>Stop coloring</b> by clicking the <b>Stop button below</b> (or <b>press Escape</b> on your
+            keyboard or right click on a bucket amount).
+          </li>
+        </ol>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</section>
+
+<section *ngIf="selectMode" class="select-mode">
+  <div>
+    <ul class="status-picker-colors-view" *ngIf="!editMode">
+      <li class="status-picker-color-option" *ngFor="let color of colorList"
+          (click)="btnOnChangeColorLabel(color)">
+        <div [ngStyle]="{'background': color.hex_color }"
+             [ngClass]="{'gray-border': color.hex_color === '#ffffff'}"
+             class="status-color-background">
+          <div class="content"
+               [ngClass]="{'content--dark': !colorLabelService.hexIsDask(color.hex_color), 'checked': bucketColor === color.hex_color }">
+                <span [nbTooltip]="color.label" nbButton status="primary">
+                  {{color.label | ngxSummary:12}}
+                </span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

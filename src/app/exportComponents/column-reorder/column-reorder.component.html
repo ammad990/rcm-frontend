@@ -1,0 +1,138 @@
+<div *ngIf="columns">
+  <button
+    nbButton status="control" type="button" class="blueHover"
+    [nbPopover]="manageFieldsPopover"
+  > <nb-icon icon="eye-off-outline" pack="eva"></nb-icon>
+    <ng-content></ng-content>
+  </button>
+</div>
+<ng-template #manageFieldsPopover>
+  <nb-card class="mb-0 p-1">
+    <nb-card-header class="mb-0 p-1">
+      <p class="mb-1">
+        <b>{{getTitle()}}</b>
+        <nb-icon icon="alert-circle-outline" pack="eva" class="ml-1"  *ngIf="showReorderSection"
+          nbTooltip="These settings are personal. Your settings will not affect other Users."
+        ></nb-icon>
+      </p>
+    </nb-card-header>
+    <nb-card-body class="mb-0 p-1 border-bottom border-top"  [ngClass]="showReorderSection ? 'd-flex flex-wrap justify-content-around':'d-block'">
+      <nb-card [size]="'medium'" class="mb-0 mr-2">
+        <nb-card-header class="p-1" *ngIf="showReorderSection">
+          <div class="mb-1">
+            <p>Display or hide Columns</p>
+          </div>
+          <nb-form-field>
+            <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+            <input
+              [formControl]="searchControl"
+              #tableSearchInput
+              nbInput
+              status="basic"
+              class="{{marginBottom}}" type="text" placeholder="Search columns">
+            <button *ngIf="searchControl.value && searchControl.value !== ''" nbSuffix nbButton ghost (click)="toggleShowPassword($event)" class="p-0">
+              <nb-icon [icon]="'close'" pack="eva"></nb-icon>
+            </button>
+          </nb-form-field>
+        </nb-card-header>
+        <nb-card-body class="p-1">
+          <div class="d-flex flex-column cs-checkboxContainer">
+            <div *ngFor="let columnsGroup of columnsGroups | keyvalue: originalOrder">
+              <div class="column-group mt-2 mb-2">{{columnsGroup.key}} Properties</div>
+              <div *ngFor="let column of columnsGroup.value">
+                <ng-container *ngIf="column.type != undefined && column.type ==='balance'; then balanceBlock"></ng-container>
+                <ng-container *ngIf="column.type != undefined && column.type ==='bucket'; then bucketBlock"></ng-container>
+                <div *ngIf="column.id === 'current'" class="show-hide-buckets">
+                  <nb-checkbox
+                  [checked]="showHideBuckets"
+                  (checkedChange)="onShowHideAllBuckets($event, columnsGroup.key)">Show All Buckets</nb-checkbox>
+                </div>
+                <nb-checkbox
+                  *ngIf="!column.disabled"
+                  [checked]="column.checked"
+                  [disabled]="column.disabled"
+                  [ngClass]="{'cb-settings': column.type != undefined && column.type ==='balance' || column.type != undefined && column.type ==='bucket'}"
+                  (checkedChange)="onChangeToggle($event, column)">{{column.name}}</nb-checkbox>
+                <nb-checkbox
+                  *ngIf="column.disabled"
+                  [checked]="column.checked"
+                  disabled
+                  nbTooltip="You cannot hide this column. It has to stay visible."
+                  (checkedChange)="onChangeToggle($event, column)">{{column.name}}</nb-checkbox>
+
+                  <ng-template  #balanceBlock>
+                    <div *ngIf="column.id === '1'">
+                      <p class="bl-settings mr-5">Balances</p>
+                    </div>
+                  </ng-template>
+                  <ng-template  #bucketBlock>
+                    <div *ngIf="column.id === '3'">
+                      <p class="bl-settings mr-5">Buckets</p>
+                    </div>
+                  </ng-template>
+              </div>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+      <nb-card [size]="'medium'" class="mb-0 pl-2 vertical-line" *ngIf="showReorderSection">
+        <nb-card-header class="mb-2 p-1">
+          <p>Order columns by dragging</p>
+        </nb-card-header>
+        <nb-card-body class="p-1">
+          <div
+            [dragula]='"columnsReorderListDrag"'
+            [(dragulaModel)]="reorderedColumns"
+            class="d-flex flex-column cs-checkboxContainer reorder-column">
+            <div *ngFor="let column of reorderedColumns; let i =index">
+              <div
+                *ngIf="column.checked  && column.orderable"
+                class="draggable-item mt-1">
+                <div class="drag-row d-flex position-relative">
+                  <img src="./assets/images/drag_icon.svg"
+                    data-handle
+                    [ngClass]="column.orderable ? 'move' : ''"
+                    nbTooltip="Drag and drop a selection to change the order in which columns are displayed on the table."
+                    *ngIf="column.orderable">
+                  <div class="ml-2">{{column.name}}</div>
+                  <div
+                    class="position-absolute close-icon"
+                    (click)="onHideColumn($event, column)"
+                    nbTooltip="Hide this column"
+                    *ngIf="!column.disabled && column.orderable">
+                    X
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngFor="let column of reorderedColumns; let i2 =index" class="d-flex flex-column">
+            <div
+              *ngIf="column.checked && !column.orderable && !column.name.includes('Workflow')"
+              class="draggable-item mt-1">
+              <div class="drag-row d-flex position-relative">
+                <div class="ml-2">{{column.name}}</div>
+              </div>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </nb-card-body>
+    <nb-card-footer class="bottom-buttons">
+      <div class="d-flex" [ngClass]="showReorderSection ? 'justify-content-between':'justify-content-end'">
+        <div *ngIf="showReorderSection">
+          <button size="small" class="clear-filter"
+                  nbButton
+                  nbTooltip="Reset my column view back to default, and my column ordering back to default."
+                  (click)="btnOnReset()">
+            Reset to default
+          </button>
+        </div>
+        <div>
+          <button size="small" nbButton (click)="btnOnCancel()">Cancel</button>
+          <button size="small" nbButton status="primary" (click)="btnOnApply()" [disabled]="showButton()">Apply</button>
+        </div>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>

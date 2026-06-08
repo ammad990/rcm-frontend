@@ -1,0 +1,33 @@
+.workflow-pill {
+  border: 1px solid #0000002e;
+  padding: 9px 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.content-selection {
+  max-height: 360px;
+  overflow: auto;
+  .item {
+    max-height: 200px;
+
+    p {
+      font-size: 0.9375rem;
+      font-weight: bold;
+      line-height: 1.5rem;
+      padding: 0.4375rem 1rem;
+      cursor: pointer;
+      transition: 0.5s all ease-out;
+
+      &:hover {
+        background-color: rgba(143, 155, 179, 0.16);
+        color: #222b45;
+      }
+
+      &.selected {
+        background-color: #3366ff;
+        color: #ffffff;
+      }
+    }
+  }
+}

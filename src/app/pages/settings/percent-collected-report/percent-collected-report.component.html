@@ -1,0 +1,60 @@
+<div class="py-4 pl-2" *ngIf="externalReports.length > 0">
+  <h2 class="mb-2">Percent Collected report</h2>
+  <div class="ml-3">
+    <ul class="ml-n4 text-secondary fw-light">
+      <li>The Percentage Collected Report tells you what percentage of your revenue has been collected (paid). 
+        <a [href]="glUrl" rel="noopener" target="_blank">
+          Learn more here
+          <nb-icon pack="eva" icon="external-link-outline" size="tiny" > </nb-icon>
+        </a>
+      </li>
+      <li> To turn on the Percent Collected, create a connection your PointClickCare DataRelay in the <a href="javascript:void(0)" class="cursor-default">Software Connections</a> section.
+      </li>
+    </ul>
+  </div>
+  <div>
+    <h6>What General Ledger (GL) codes do you use for Writeoffs inside PointClickCare.com?</h6>
+  </div>
+  
+  <div class="row ml-0 mt-3">
+    <div class="col-6">
+      <div>
+        <input #tagInput id="tags" (keydown.enter)="onTagAdd($event.target.value)" autocomplete="off" nbInput type="text" class="mw-100 w-100 fullWidth border" maxlength="255" placeholder="enter your GL codes for writeoff's" />
+      </div>
+      <div class="mt-3">
+        <nb-card class="mb-3">
+          <nb-card-body class="border bg-light gl-placeholder" *ngIf="!glCodes?.length">
+            <p>No GL codes for writeoff's have been entered.</p>
+            <p>
+              If you use GL codes for writeoff's inside PointClickCare, then we will still run the Percent Collected report, but the report may not be completely accurate.
+            </p>
+          </nb-card-body>
+          <nb-card-body class="border" *ngIf="glCodes?.length">
+            <nb-tag-list (tagRemove)="onTagRemove($event)">
+              <nb-tag class="tag-color" *ngFor="let code of glCodes" [text]="code" [removable]="glCodes.length > 0"></nb-tag>
+            </nb-tag-list>
+          </nb-card-body>
+        </nb-card>
+      </div>
+      <div>
+        <button nbButton size="medium" class="save-btn" status="primary" [disabled]="!isModified()" (click)="saveGlCode()">SAVE</button>
+      </div>
+    </div>
+    <div class="col-6">
+      <div class="d-flex align-items-start gap-2">
+        <nb-icon pack="eva" status="primary" icon="info-outline" class="info-icon"></nb-icon>
+        <ul class="mb-0 gl-list">
+          <li class="mb-2">You can get a list of GL codes for writeoff's from your AR or accounting department.</li>
+          <li class="mb-2">We use this information to correctly calculate the Percent Collected report. We also check if the Transaction Type code is "X" to know if it's a writeoff.</li>
+          <li>If you don't know the GL codes that are writeoff's, we will still run the Percent Collected report, but the report will not be completely accurate. When you enter (or update) the codes, the report will show updated and accurate information the next time it runs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="row ml-0">
+    <div class="col-6">
+      <button nbButton size="medium" class="save-btn" status="primary" [disabled]="!isModified()" (click)="saveStatuses()">SAVE</button>
+    </div>
+  </div> -->
+</div>

@@ -1,0 +1,70 @@
+<nb-card  *ngIf="log" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center p-0 w-100">
+    <div class="log-icon d-block" style="width: 50px;">
+      <nb-icon
+        status="info"
+        [pack]="currentNote.icon.pack"
+        [icon]="currentNote.icon.icon"
+        style="font-size: 40px;"
+        [ngStyle]="{'color': currentNote.icon.color}"
+        [nbTooltip]="currentNote.icon.tooltip"
+      ></nb-icon>
+    </div>
+    <div class="log-content w-100 p-2">
+      <div class="content w-100 mb-2 ">
+        <p class="mb-0 overflow-wrap" [class.isDeleted-class]="log.isDeleted" *ngIf="!showNoteEdit else editNoteView;"><b class="text-small" [innerHTML]="log.note"></b></p>
+        <ng-template #editNoteView>
+          <div>
+            <div
+              #editNoteInput
+              type="text"
+              [innerHTML]="log.note"
+              (paste)="onPaste($event)"
+              (keydown.control.enter)="saveNote(editNoteInput.value)"
+              (input)="onNoteChange(editNoteInput.value)"
+              (htmlChange)="onNoteChange($event || editNoteInput.value)"
+              nbInput
+              fullWidth>
+            </div>
+            <div class="d-flex justify-content-end">
+              <div class="d-flex">
+                <button nbButton status="danger" size="small" class="font-weight-bold mr-3 pointer" (click)="cancelEdit()">Cancel</button>
+                <button nbButton status="primary" size="small" class="font-weight-bold pointer"
+                        [disabled]="!isChanged"
+                        (click)="saveNote(editNoteInput.value)">{{editNoteInput.value === '' ? 'DELETE' : 'SAVE'}}</button>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        <div class="d-flex justify-content-between">
+<!--          <p class="mb-0">-->
+<!--            Note imported from Practice Software, written:-->
+<!--          </p>-->
+        </div>
+      </div>
+      <div class="d-flex flex-row justify-content-between align-items-center mb-2">
+        <p class="mb-0">Type: <span [ngStyle]="{'color': currentNote.icon.color}">{{log.type}}</span></p>
+        <div class="author d-flex align-items-end justify-content-end text-right">
+         <span class="text-muted mx-2 small pointer text-decoration-underline" nbTooltip="Delete note"
+               (click)="editNote.emit({noteId: log.id, message: ''})"
+               *ngIf="(log.user_id && currentUserId) && ( currentUserId === log.user_id)">Delete</span>
+          <span class="text-muted mx-2 small pointer text-decoration-underline" nbTooltip="Edit note"
+                (click)="onEditNote()"
+                *ngIf="(log.user_id && currentUserId) && ( currentUserId === log.user_id)">Edit</span>
+          <span *ngIf="log.isDeleted" class="badge badge-info small" [ngStyle]="{'font-size': '12px'}">This note was deleted in the EMR</span>
+          <span class="text-muted mx-3 small timestamp emr-notes" [nbTooltip]="dateCreate.time">{{dateCreate.ago | dateAgo}}</span>
+          <span class="text-muted mr-3 small" [nbTooltip]="dateUpdate.ago" *ngIf="log.updated_at && (log.created_at !== log.updated_at); else checkEdit">(edited)</span>
+          <ng-template #checkEdit>
+            <span *ngIf="showEditedText" class="text-muted mr-3 small" [nbTooltip]="'Right now'">(edited)</span>
+          </ng-template>
+          <b *ngIf="log.created_by; else no_author">{{ log.created_by }}</b>
+          <ng-template #no_author>
+            <b>(No author listed in the EMR)</b>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+

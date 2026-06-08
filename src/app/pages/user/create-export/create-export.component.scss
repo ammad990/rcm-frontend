@@ -1,0 +1,94 @@
+.userHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.form-inline-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  .form-control-group {
+    //width: 48%;
+    max-width: 500px;
+    padding-bottom: 20px;
+    position: relative;
+    &:not(last-of-type) {
+      margin-right: 15px;
+    }
+  }
+}
+.userSelect {
+  min-width: 200px;
+}
+.label {
+  display: block;
+  nb-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+  }
+}
+.error-message {
+  color: red;
+  font-size: 12px;
+  position: absolute;
+  top: 65px;
+  left: 0;
+  margin-bottom: 0;
+}
+.vh-height {
+  max-height: 90vh;
+  overflow-y: scroll;
+}
+
+.patient-user-window {
+  width: 800px;
+  min-height: 416px;
+  max-height: 548px;
+}
+
+.bold {
+  font-weight:bold;
+}
+.pl3 {
+  padding-left: 3rem;
+}
+.pl4 {
+  padding-left: 4.25rem;
+}
+
+:host ::ng-deep {
+  nb-spinner.status-primary {
+    background-color: transparent;
+  }
+
+}
+::ng-deep {
+  .no-overflow {
+    overflow: hidden !important;
+  }
+  ngx-user-permissions {
+    padding: 0 !important;
+  }
+}
+.permissions-title {
+  font-size: 18px;
+  font-weight : 700;
+}
+.role {
+  font-size: 16px;
+}
+.cursor {
+  cursor: pointer;
+}
+.info {
+  color: #8f9bb3;
+}
+.width-1000 {
+  width: 1000px;
+}
+
+

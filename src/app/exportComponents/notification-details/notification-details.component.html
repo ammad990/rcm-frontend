@@ -1,0 +1,114 @@
+<div [nbSpinner]="loading" *ngIf="loading" nbSpinnerStatus="primary" class="notifcationPageloader"></div>
+<ng-container>
+  <ng-template #balanceDetailDialogNotification let-data let-ref="dialogRef">
+    <nb-card class="modal-radius modal-mxw-1260">
+      <nb-card-body>
+        <ngx-paid-balance-toast
+          *ngIf="balanceData?.balance_deleted_at"
+          [type]="'balance'"
+          [balance]="balanceData"
+      ></ngx-paid-balance-toast>
+        <div class="d-flex justify-content-end position-absolute dialogCloseBtn"
+        [ngClass]="{'custom-top': balanceData?.balance_deleted_at}"
+        >
+          <button
+            [nbTooltip]="commonService.balanceModalTooltip()"
+            nbButton status="basic" size="small" (click)="onDialogClose(ref, 'balance');"><nb-icon pack="eva" icon="close"></nb-icon></button>
+        </div>
+        <ngx-balance-detail [statusList]="statusLink"
+                            [colorList]="colorList"
+                            [focusNoteId]="highlightedNoteId"
+                            [balanceData]="balanceData"
+                            (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event"
+                            (onEditCurrentNote)="balanceNoteChanged = false; onBalanceNoteAddEdit($event)"
+                            (onNewNote)="balanceNoteChanged = false; onBalanceNoteAddEdit($event)"
+                            [getBalanceWorkflows]="true"
+                            (onCreateTaskForBalance)="onBalanceCreateTask($event, ref)"
+                            (onTaskRedirect)="redirectToTask($event, ref)"
+                            (onColorChange)="onBalanceChangeColor($event)"></ngx-balance-detail>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #taskDetailDialogNotification let-data let-ref="dialogRef">
+    <nb-card style="max-width: 1200px;" class="modal-radius">
+      <nb-card-body>
+      <ngx-paid-balance-toast
+       *ngIf="paidData && paidData['balance_deleted_at']"
+       [type]="paidData['type']"
+       [balance]="paidData"
+       ></ngx-paid-balance-toast>
+        <div class="d-flex justify-content-end position-absolute dialogCloseBtn"
+        [ngClass]="{'custom-top': (paidData && paidData['balance_deleted_at'])}"
+        >
+          <button
+            [nbTooltip]="commonService.balanceModalTooltip()"
+            nbButton status="basic" size="small" (click)="onDialogClose(ref, 'task')"><nb-icon pack="eva" icon="close"></nb-icon></button>
+        </div>
+        <ngx-edit-task
+          [importData]="importData"
+          [highlightMention]="highlightMention"
+          [taskId]="taskEditId"
+          [highlightNoteId]="highlightedNoteId"
+          [dialogRef]="ref"
+          (onNewNote)="taskNoteChanged = false; onNewEditTaskNote($event)"
+          (onEditCurrentNote)="taskNoteChanged = false; onNewEditTaskNote($event)"
+          (noteChanged)="taskNoteChanged = $event; checkPageClose = $event"
+          (onEditTask)="onEditTask($event)"
+          [comingFromNotifcation]="true"
+          (onCloseEdit)="onCreateEditWindowClose(ref)"
+          (onDataLoad) ="onTaskDataLoad($event)"
+        ></ngx-edit-task>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #bucketDetailDialogNotification let-data let-ref="dialogRef">
+    <nb-card class="modal-radius modal-mxw-1260">
+      <nb-card-body>
+        <ngx-paid-balance-toast
+          *ngIf="currentBucket?.balance_deleted_at"
+          [type]="'bucket'"
+          [balance]="currentBucket"
+      ></ngx-paid-balance-toast>
+        <div class="d-flex justify-content-end position-absolute dialogCloseBtn"
+        [ngClass]="{'custom-top': currentBucket?.balance_deleted_at}"
+        >
+          <button
+            [nbTooltip]="commonService.balanceModalTooltip()"
+            nbButton size="small" status="basic" (click)="onDialogClose(ref, 'bucket')">
+            <nb-icon pack="eva" icon="close"></nb-icon>
+          </button>
+        </div>
+        <ngx-single-bucket
+          [importData]="importData"
+          [colorList]="colorList"
+          [statusList]="statusList"
+          [currentBucket]="currentBucket"
+          [balanceData]="bucketData"
+          (noteChanged)="bucketNoteChanged = $event; checkPageClose = $event"
+          [focusNoteId]="highlightedNoteId"
+          (onColorChange)="saveBucketColor($event)"
+          (onNoteSave)="bucketNoteChanged = false; onBucketNoteAdd($event)"
+          (onNoteEdit)="bucketNoteChanged = false; onBucketNoteEdit($event)"
+          (onTaskRedirect)="redirectToTask($event, ref)"
+          (onCreateTaskForBucket)="onBucketCreateTask($event,ref)"
+          >
+        </ngx-single-bucket>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+
+  <ng-template #createEditTaskDialogNotification let-data let-ref="dialogRef">
+    <nb-card>
+      <nb-card-body>
+        <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+          <button nbButton status="basic" size="small" (click)="onDialogClose(ref, 'create_task')">
+            <nb-icon pack="eva" icon="close"></nb-icon>
+          </button>
+        </div>
+        <ngx-create-task (onTaskSave)="createTaskFormChange = false; onTaskCreate($event, ref);" (formChanged)="createTaskFormChange = $event; checkPageClose = $event"></ngx-create-task>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</ng-container>

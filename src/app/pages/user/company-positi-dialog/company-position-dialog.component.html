@@ -1,0 +1,46 @@
+<div>
+  <p>Use this page to assign (and check) Company Positions per Facility.</p>
+  <ul class="mb-3">
+    <li>
+      The Users in these positions will be assigned Tasks, which will appear in their Task Inbox. You can set
+      the rules for assigning Tasks in the Task Owner rules in the
+      <a class="redirect" (click)="commonFunctions.redirectPage('/pages/workflows-templates', true);onRedirect.emit(true)">Workflow Templates
+      <nb-icon class="bottom" icon="external-link-outline"></nb-icon>
+      </a>.
+    </li>
+    <li>
+      If a Facility does not have a Position filled, any Tasks for that Position will instead
+      be assigned to {{commonFunctions.getUserName(mainUser.first_name, mainUser.last_name)}} ({{mainUser.phone}} <a href="mailto:{{mainUser.email}}">{{mainUser.email}}</a>)
+    </li>
+    <li>
+      If there are multiple Users with the same Position (say, 3 Billers in Alpha Facility), Tasks will be
+      assigned to the least busy of those Billers (i.e. the Biller with the least number
+      of incomplete Tasks in their Inbox.)
+    </li>
+  </ul>
+  <div class="bottomScrollDark" style="overflow: scroll; max-height: 65vh;" >
+    <angular2-smart-table class="inbox-table"
+      [settings]="companyPositionsSettings"
+      [source]="companyPositionsSource"
+      (editConfirm)="onRowEditConfirm($event)"
+    ></angular2-smart-table>
+
+  </div>
+  <div class="mt-2 text-center" >
+    <ngx-pagination
+    *ngIf="pageData"
+    [per_page_length]="pageData.per_page_length"
+    [per_page]="pageData.per_page"
+    [current_page]="pageData.current_page"
+    [total]="pageData.total"
+    (onSetPerPage)="setPerPage($event); "
+    (onPageChange)="pageChange($event); "
+    id="companyPosition"
+    class="detail-pagination"
+  >
+  </ngx-pagination>
+  </div>
+  <div class="mt-2 text-center" *ngIf="isAdmin">
+    <button nbButton status="primary" [disabled]="editableRows.length === 0" (click)="saveCompanyPositions()">Save</button>
+  </div>
+</div>

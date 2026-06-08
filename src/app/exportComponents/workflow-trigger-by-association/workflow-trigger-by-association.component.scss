@@ -1,0 +1,245 @@
+.wf-list {
+  .col-7 {
+    height: 280px;
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      height: 9px !important;
+      width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #edf1f7;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #8f9bb3;
+      border-radius: 20px;
+      border: 2px solid #8f9bb3;
+      margin: 2px;
+      transition: 0.3s ease-in-out;
+      &:hover {
+        transition: 0.3s ease-in-out;
+        background-color: #8f9bb3;
+      }
+    }
+  }
+  .col-5 {
+    height: 280px;
+  }
+}
+.formScroll {
+  overflow-y: auto;
+  // max-height: 40vh;
+}
+
+.taskInfo {
+  max-width: 590px;
+  font-size: 13px;
+  color: gray;
+}
+
+.associated-text {
+  font-weight: normal;
+  font-size: 12px;
+  color: grey;
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+.show-hide-wf {
+  max-width: 380px;
+  p {
+    font-size: 13px !important;
+  }
+  nb-icon {
+    vertical-align: text-top;
+    height: 19px;
+    width: 19px;
+  }
+}
+.associationPoints {
+  li, p {
+    font-size: 13px !important;
+  }
+}
+.chooseBlock {
+  max-height: 300px !important;
+  width: 710px !important;
+  nb-card-body {
+    overflow: hidden !important;
+  }
+}
+.mh-200 {
+  max-height: 200px !important;
+}
+.mw-400 {
+  max-width: 400px;
+}
+.associationInfo {
+  margin-left: 5px;
+  width: 18px;
+  cursor: pointer;
+  vertical-align: text-top;
+}
+
+.checkboxLabel {
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(143, 155, 179, 0.16);
+    color: #222b45;
+  }
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+.workflow-trigger-button {
+  width: 100%;
+  text-align: left;
+  text-transform: inherit !important;
+  justify-content: space-between !important;
+  background-color: #f7f9fc !important;
+  border: 1px solid #e4e9f2 !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #8f9bb3 !important;
+}
+.selectedWfTriggerLabel {
+  justify-content: center !important;
+  font-weight: 600 !important;
+  color: #222b45 !important;
+  nb-icon {
+    color: #8f9bb3 !important;
+  }
+}
+.content-selection {
+  max-height: 280px;
+}
+.question-icon {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+}
+.workflow-listed-question-card {
+  margin-bottom: 0;
+  max-width: 320px;
+
+  nb-card-header {
+    height: 32px;
+    display: flex;
+    align-items: center;
+  }
+
+  a {
+    color: #3366ff;
+    cursor: pointer;
+  }
+}
+.icon-height-1 {
+  height: 1rem !important;
+}
+::ng-deep {
+  .wf-label-popover nb-popover {
+    border: 1px solid #000 !important;
+    .arrow {
+      bottom: calc(-1 * 0.65rem + 1px) !important;
+      left: 49% !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+    }
+    .arrow::after {
+      border-bottom: 0.5rem solid #000 !important;
+      left: calc(50% - 0.5rem) !important;
+      border-left: 0.5rem solid transparent !important;
+      border-right: 0.5rem solid transparent !important;
+    }
+    nb-card {
+      background: #000 !important;
+    }
+    nb-card-body {
+      padding: 0.3rem;
+    }
+    .wf-label-font {
+      font-size: 12px !important;
+    }
+  }
+
+  .wf-trigger-popup {
+    padding: 0 10px !important;
+    .userHeader {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+  }
+  .wf-modal-height {
+    max-height: 75vh;
+    overflow-y: scroll;
+    min-height: 50vh;
+    width: 785px;
+  }
+  .select-workflow-popover {
+    transform: translateY(10px) !important;
+    .arrow {
+      display: none;
+    }
+  }
+  .associationInfoPopup {
+    margin: 20px;
+    max-width: 420px;
+  }
+
+  .checkboxWf nb-checkbox .custom-checkbox {
+    width: 0.9rem !important;
+    height: 0.9rem !important;
+  }
+  .checkboxWf nb-checkbox .text {
+    font-size: 12px !important;
+  }
+}
+.balancePayerDesc {
+  width: 200px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.balancePayerType {
+  width: 80px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.balanceTotal {
+  width: 73px;
+  text-align: right;
+}
+.formStyle {
+  min-height: 55px;
+}
+.mh-30 {
+  min-height: 30px;
+}
+.lh-text-input {
+  line-height: 1.61rem !important;
+}
+
+.inputLabel {
+  &.input_spinner {
+    ::ng-deep {
+      nb-spinner {
+        justify-content: flex-end!important;
+        padding-right: 15px;
+      }
+    }
+
+  }
+}
+
+.residentStyle {
+  margin-left: 10px;
+}

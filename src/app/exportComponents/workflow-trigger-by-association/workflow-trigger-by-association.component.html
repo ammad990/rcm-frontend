@@ -1,0 +1,357 @@
+<button *ngIf="page ==0"
+  nbButton status="primary"
+  size="medium" class="pl-2"
+  (click)="openCreateWorkflow()"
+  [disabled]="!triggerWorkflowPermissions"
+  [nbPopover]="wfTriggerLabelPopover" nbPopoverClass="wf-label-popover" nbPopoverTrigger="hover" >
+  <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> WORKFLOW
+</button>
+<button
+  *ngIf="page ==1"
+   nbButton size="tiny"
+   status="info"
+   class="ml-3"
+   (click)="openCreateWorkflow()"
+   [disabled]="!triggerWorkflowPermissions"
+  [nbPopover]="wfTriggerLabelPopover" nbPopoverClass="wf-label-popover" nbPopoverTrigger="hover">
+  <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> WORKFLOW
+</button>
+
+<ng-template #wfTriggerLabelPopover>
+  <nb-card class="mb-0">
+    <nb-card-body class="mb-0 px-2">
+      <span class="d-block text-white wf-label-font" > {{residentId ? 'Select a Workflow to trigger for this resident' : 'Select a Workflow to trigger' }}</span>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #triggerWorkflow let-ref="dialogRef">
+  <nb-card class="wf-modal-height wf-trigger-popup mb-0">
+    <nb-card-header class="pr-0">
+      <button class="close-popup" nbButton size="tiny" status="basic" (click)="ref.close()">
+        <nb-icon pack="eva" icon="close"></nb-icon>
+      </button>
+      <div class="userHeader">
+        <h2>Trigger a Workflow</h2>
+      </div>
+    </nb-card-header>
+    <nb-card-body class="formScroll" *ngIf="workflows; else noWorkflow">
+      <div class="row">
+        <div class="col-12">
+          <div *ngIf="workflows" class="mb-3">
+            <label class="d-block"><b>Which Workflow do you want to trigger?</b></label>
+            <button
+              class="workflow-trigger-button px-2" nbPopoverPlacement="bottom" nbPopoverTrigger="click"
+              (click)="beforeOpenPopOver()" nbPopoverClass="select-workflow-popover"
+              [nbPopover]="popoverWorkflows" nbButton status="basic" size="medium">
+              {{selectedWorkflow ? selectedWorkflow: 'Select a Workflow to trigger' }}
+              <nb-icon icon="chevron-down-outline"></nb-icon>
+            </button>
+            <ng-template #popoverWorkflows>
+              <nb-card class="chooseBlock mb-0 p-1" [nbSpinner]="!workflows" nbSpinnerStatus="primary">
+                <nb-card-body *ngIf="workflows" class="mb-0 p-1">
+                  <div class="row wf-list">
+                    <!-- selection dropdown -->
+                    <div class="col-7">
+                      <nb-form-field class="mb-2">
+                        <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+                        <input  #textSearch nbInput fullWidth [formControl]="searchControl" placeholder="Search workflows"
+                          class="form-control border checkboxSearch" type="text">
+                      </nb-form-field>
+                      <div class="content-selection">
+                        <div *ngFor="let item of filterWorkflows(workflows)" class="mh-200" >
+                            <p (click)="onWorkflowChange(item)" class="mb-0 checkboxLabel" [class.selected]="residentWorkflow?.name === item.name && residentWorkflow?.id === item.id">
+                              <span [innerHTML]="highlightSearch(item?.name, searchControl?.value)"> </span>
+                              <span class="associated-text"
+                                [class.selected]="residentWorkflow?.name === item.name && residentWorkflow?.id === item.id"
+                                *ngIf="item?.attached_to"> ({{ displayAttachedTo(item.attached_to) }} Associated)
+                              </span>
+                            </p>
+                        </div>
+                        <div *ngIf="workflows.length == 0" class="mh-200" >
+                          <p class="my-2 text-center"><strong>No Workflows</strong></p>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- filters -->
+                    <div class="col-5" *ngIf="allWorkflows.length > 0">
+                      <ng-container [ngTemplateOutlet]="workflowFilterCheckboxes"></ng-container>
+                    </div>
+                  </div>
+                </nb-card-body>
+              </nb-card>
+            </ng-template>
+          </div>
+        </div>        
+      </div>
+      <form action="" [formGroup]="form" (ngSubmit)="onSubmit(form.value)" class="formStyle">
+      <div class="row mb-3">
+        <!-- resident -->
+        <div class="mb-3" [ngClass]="setColClass()" *ngIf="displayResident()">
+          <div class="mb-2">
+            <label class="d-block">
+              <b>Patient</b>
+            </label>
+          </div>
+          <div *ngIf="residentList">
+            <input #autoInputResidentData nbInput type="text" formControlName="residentData" (input)="onChangeResidentData()" placeholder="Start typing patient name to search"
+              [nbAutocomplete]="auto" class="w-100 mw-100 lh-text-input"/>
+              <nb-autocomplete #auto (selectedChange)="onSelectionChangeResidentData($event)" [handleDisplayFn]="viewHandle">
+                <nb-option *ngFor="let option of filteredOptions" [value]="{
+                    id: option.id,
+                    resident_id: option.resident_id,
+                    val:
+                      commonFunctions.getUserName(option.last_name, option.first_name, true) +
+                      (option.resident_id ? ' ' + option.resident_id + '' : '')
+                  }" [class.selected]="option.id === form.get('resident_id').value">
+                  <b>{{ commonFunctions.getUserName(option.last_name, option.first_name, true) }}</b>
+                  <span class="residentStyle">{{ (option.resident_id ? ' ' + option.resident_id + '' : '') }}</span>
+                </nb-option>
+              </nb-autocomplete>
+          </div>
+          <div *ngIf="!residentList" class="">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="inputLabel input_spinner w-100 mw-100">
+              <input nbInput disabled type="text" placeholder="Start typing patient name to search" class="mw-100 w-100 lh-text-input" />
+            </label>
+          </div>
+        </div>
+        <!-- balance -->
+        <div class="col-6 pr-0" *ngIf="displayBalance()">
+          <label class="d-block">
+            <b>Balance</b>
+          </label>
+          <div *ngIf="!isLoadingBalance">
+            <nb-select placeholder="Balance" formControlName="balance_id" class="mw-100 w-100 maxWidth border" (selectedChange)="onBalanceChange($event)">
+              <nb-select-label *ngIf="selectedBalance">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ selectedBalance.payer.desc }}</div>
+                  <div class="balancePayerType">{{ selectedBalance.payer.type }}</div>
+                  <div class="balanceTotal">{{ selectedBalance.total }}</div>
+                </div>
+              </nb-select-label>
+              <nb-option *ngFor="let balance of balanceList" [value]="balance.id">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ balance.payer.desc }}</div>
+                  <div class="balancePayerType">{{ balance.payer.type }}</div>
+                  <div class="balanceTotal">${{ balance.total }}</div>
+                </div>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="isLoadingBalance">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="inputLabel input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Balance" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <!-- bucket -->
+        <div class="col-6" *ngIf="displayBucket()">
+          <label class="d-block">
+            <b>Bucket</b>
+          </label>
+          <div>
+            <nb-select placeholder="Bucket" formControlName="bucket_name" class="w-100 mw-100 maxWidth border" (selectedChange)="onBucketChange($event)">
+              <nb-select-label *ngIf="selectedBucket">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ selectedBucket.desc }}</div>
+                  <div class="balanceTotal">${{ selectedBucket.total }}</div>
+                </div>
+              </nb-select-label>
+              <nb-option *ngFor="let bucket of bucketList" [value]="bucket.name">
+                <div class="w-100 d-flex flex-row justify-content-between">
+                  <div class="balancePayerDesc">{{ bucket.desc }}</div>
+                  <div class="balanceTotal">${{ bucket.total }}</div>
+                </div>
+              </nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <!-- facility -->
+        <div class="col-12" *ngIf="displayFacility()">
+          <label class="d-block">
+            <b>Facility name</b>
+          </label>
+          <div *ngIf="facilityList">
+            <nb-select placeholder="Select a facility" formControlName="facility_id" class="mw-100 w-100 maxWidth border" (selectedChange)="onFacilityChange($event)">
+              <nb-option *ngFor="let facility of facilityList" [value]="facility.id">
+                <b>{{ facility.name }}</b>
+                <span class="residentStyle"> ({{ facility.code }})</span>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!facilityList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="inputLabel input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select a facility" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <!-- payer name -->
+        <div class="col-12" *ngIf="displayPayer()">
+          <label class="d-block">
+            <b>Payer name</b>
+          </label>
+          <div *ngIf="payerList">
+            <nb-select placeholder="Select a payer" formControlName="payer_id" class="w-100 maxWidth border" (selectedChange)="onPayerChange($event)">
+              <nb-option *ngFor="let payer of payerList" [value]="payer.id">
+                <b>{{ payer.desc }}</b>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!payerList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="inputLabel input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select a payer" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <!-- payer type -->
+        <div class="col-12" *ngIf="displayPayerType()">
+          <label class="d-block">
+            <b>Payer type</b>
+          </label>
+          <div *ngIf="payerTypeList">
+            <nb-select placeholder="Select a payer type" formControlName="payer_type_id" class="w-100 maxWidth border" (selectedChange)="onPayerTypeChange($event)">
+              <nb-option *ngFor="let payerType of payerTypeList" [value]="payerType.id">
+                <b>{{ payerType.name }}</b>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!payerTypeList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="inputLabel input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select a payer type" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+        <!-- company -->
+        <div class="col-6" *ngIf="displayCompany()">
+          <div class="company-text">
+            <b>{{ user.company.name }}</b>
+            <input type="hidden" formControlName="company_id">
+          </div>
+        </div>
+        <!-- employee -->
+        <div class="col-6" *ngIf="displayEmployee()">
+          <label class="d-block">
+            <b>Employee</b>
+          </label>
+          <div *ngIf="staffList">
+            <nb-select placeholder="Select an Employee" formControlName="staff_id" class="w-100 maxWidth border" (selectedChange)="onEmployeeChange($event)">
+              <nb-option *ngFor="let staff of staffList" [value]="staff.id">
+                <b>
+                  {{ commonFunctions.getUserName(staff.first_name, staff.last_name) }}
+                </b>
+              </nb-option>
+            </nb-select>
+          </div>
+          <div *ngIf="!staffList">
+            <label [nbSpinner]="true" nbSpinnerStatus="basic" nbSpinnerSize="tiny" class="inputLabel input_spinner w-100">
+              <input nbInput disabled type="text" placeholder="Select an Employee" class="mw-100 w-100 border" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <!-- Workflow detail -->
+      <div class="row mt-1">
+        <div class="col-12">          
+          <div class="mb-3">
+            <div class="mb-2">
+              <label class="d-block">
+                <b>Workflow detail</b>
+                <img src="./assets/images/question-mark-circle-outline.svg" class="associationInfo" [nbPopover]="associationInfo" nbPopoverTrigger="hover" nbPopoverPlacement="right">
+              </label>
+            </div>
+            <div>
+              <ngx-workflow-text-area
+              [width]="'100%'"
+              [height]="'88px'"
+              [maxWidth]="'100%'"
+              [placeholder]="wfDetailPlaceholder"
+              #workflowTextArea>
+              </ngx-workflow-text-area>
+            </div>
+          </div>
+        </div>
+      </div>
+      </form>
+      <div class="d-flex justify-content-between">
+        <div class="d-flex">
+          <div class=" align-items-center">
+            <button nbButton class="createButton text-uppercase" type="submit" status="success" (click)="onTriggerWorkflow(ref)" nbSpinnerStatus="info" [nbSpinner]="buttonSubmit" [disabled]="form.invalid || buttonSubmit"> trigger workflow <nb-icon icon="plus-outline"></nb-icon>
+            </button>
+          </div>
+        </div>
+        <div class="d-flex ml-3 assignedInfo">
+          <div class="align-items-center">
+            <p class="taskInfo"> What happens next? The Tasks in this Workflow will appear in the assignee's Task Inbox. They will also be sent an email about this Task. Email reminders will be sent 3 days before the Due date, and the day of the Due date, if the Task is still in progress. </p>
+          </div>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+  <ng-template #noWorkflow>
+    <div class="row">
+      <div class="col-12">
+        <h5 class="my-4 text-center"><strong>No Workflows</strong></h5>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #associationInfo>
+    <div class="associationInfoPopup">
+      <div class="font-weight-bold mb-3">Workflow detail</div>
+      <p>Enter optional details about the workflow you're triggering</p>
+      <p class="mb-0">For example, tell your teammates</p>
+      <ul class="associationPoints">
+        <li>any extra information that could help them complete their Tasks in this workflow</li>
+        <li>why you're triggering this workflow, or</li>
+        <li>what dates of service it's relevant to</li>
+      </ul>
+      <p class="mb-0">This workflow detail will appear to teammates in the following places:</p>
+      <ul class="associationPoints">
+        <li>in the Detail column on the <a class="text-info pointer" target="_blank" href="/pages/workflows">Workflow page <nb-icon icon="external-link-outline"></nb-icon></a></li>
+        <li>in the Detail column on the <a class="text-info pointer" target="_blank" href="/pages/inbox">Task Inbox page <nb-icon icon="external-link-outline"></nb-icon></a></li>
+        <li>inside each the Task detail popup</li>
+      </ul>
+    </div>
+  </ng-template>
+  <ng-template #workflowFilterCheckboxes>
+    <nb-card class="show-hide-wf">
+      <nb-card-header class="mb-0 p-0 border-0">
+        <p class="mb-1">
+          <b>Show/hide Workflows associated with</b>
+          <nb-icon pack="eva" class="ml-1" icon="info-outline" [nbPopover]="inboxSortPopoverInfo" nbPopoverTrigger="hover"></nb-icon>
+        </p>
+      </nb-card-header>
+      <nb-card-body class="p-0 py-1">
+        <div class="mb-1 checkboxWf">
+          <nb-checkbox [(ngModel)]="selectAllChecked" (change)="onSelectAllWfAssociations()">
+            Select all
+          </nb-checkbox>
+        </div>
+        <div class="mb-1 checkboxWf" *ngFor="let bucket of associationType; let i = index">
+          <nb-checkbox [(ngModel)]="bucket.checked" (change)="onChangeWorkflowAssociation(i)">
+            {{bucket.name == 'PayerType' ? 'Payer Type' : bucket.name}}
+          </nb-checkbox>
+        </div>    
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+  <ng-template #inboxSortPopoverInfo>
+    <nb-card class="mb-0 p-1 mw-400">
+      <nb-card-body class="p-2">
+        <p><b>Associated with</b></p>
+        <ul class="associationPoints">
+          <li>A Workflow can be <b>associated with a Patient, Balance, Bucket (or other objects)</b>.  Select which type of object you want the Workflow to be associated with</li>
+          <li>For example, if you want to associate your Workflow with a particular Bucket, select "Bucket". Then select which Patient, which Balance and which particular Bucket to associate the Workflow with.</li>
+          <li> To auto-associate a Workflow and save time:</li>
+          <p class="mb-0"> - close this popup. Then,</p>
+          <p class="mb-0"> - click on a row in the workflow results to highlight it. Then</p>
+          <p class="mb-0"> - click "Trigger a Workflow" button again. It will auto-associate with the highlight row.</p>
+          <li>On the Workflows page and Task Inbox, the user will be able to see what the Workflow is associated with.</li>
+          <li>On the <a class="text-info pointer" target="_blank" href="/pages/inbox">Workflow Templates page <nb-icon icon="external-link-outline"></nb-icon></a> you can see what each Workflow Template is associated with.</li>
+        </ul>
+      </nb-card-body>
+    </nb-card>
+  </ng-template>
+</ng-template>
+
+
+

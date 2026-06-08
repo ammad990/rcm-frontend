@@ -1,0 +1,33 @@
+<nb-form-field>
+    <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+    <input
+      #textSearch
+      nbInput
+      fullWidth
+      [ngClass]="inputClass"
+      [formControl]="inputControl"
+      class="form-control"
+      [placeholder]="placeholder" type="text">
+    <button *ngIf="inputControl.value && inputControl.value !== ''" nbSuffix nbButton  (click)="toggleShowPassword()" class="p-0">
+      <nb-icon icon="close" pack="eva"></nb-icon>
+    </button>
+    <button nbSuffix nbButton class="p-0 btn-filter">
+      <nb-icon pack="eva" [icon]="sorted ? 'funnel' : 'funnel-outline'" class="pointer" [nbPopover]="chooseSort"></nb-icon>
+    </button>
+  </nb-form-field>
+  <ng-template #chooseSort>
+    <nb-card class="mb-0 p-1 totalFilterPopover">
+      <nb-card-header class="p-0">
+        <div class="d-flex flex-column sortBtn">
+          <button nbButton size="tiny" status="control" (click)="onSortSet( 'asc')">
+            <span *ngIf="sorted && sorted.type" class="checkmark">{{ sorted.type == 'asc' ? '✓' : '' }} &nbsp; &nbsp;</span>
+            Sort A to Z
+          </button>
+          <button nbButton size="tiny" status="control" (click)="onSortSet('desc')">
+            <span *ngIf="sorted && sorted.type" class="checkmark">{{sorted.type == 'desc' ? '✓' : ''}} &nbsp; &nbsp;</span>
+            Sort Z to A
+          </button>
+        </div>
+      </nb-card-header>
+    </nb-card>
+  </ng-template>

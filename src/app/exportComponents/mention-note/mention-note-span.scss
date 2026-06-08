@@ -1,0 +1,52 @@
+::ng-deep {
+    .mentionSpan {
+        display: inline;
+        border-top-width: 1px;
+        border-right-width: 1px;
+        border-bottom-width: 1px;
+        border-left-width: 1px;
+        border-top-style: solid;
+        border-right-style: solid;
+        border-bottom-style: solid;
+        border-left-style: solid;
+        border-top-color: transparent;
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+        background-color: #d9e4ff;
+        color: var(--ds-text-inverse, #3366ff);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+        border-bottom-left-radius: 20px;
+        cursor: pointer;
+        padding-top: 0;
+        padding-right: 0.3em;
+        padding-bottom: 2px;
+        padding-left: 0.23em;
+        line-height: 1.714;
+        font-size: 1em;
+        font-weight: 700;
+        word-break: break-word;
+    }
+
+    .cdk-overlay-pane.custom-popover {
+      position: static !important;
+    }
+    nb-list nb-list-item.facility-no-access:has(nb-user[selected='1']) {
+      background: transparent;
+      & .user-name {
+        font-weight: normal;
+        color: #c3c3c3;
+      }
+    }
+    .facility-no-access {
+      color: #c3c3c3;
+      & .user-picture {
+        background-color: #c3c3c3 !important;
+      }
+      & .user-name {
+        color: #c3c3c3;
+      }
+    }
+}

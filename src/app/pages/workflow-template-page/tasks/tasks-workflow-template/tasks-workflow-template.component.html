@@ -1,0 +1,117 @@
+<div class="py-2 px-2">
+  <div *ngIf="workflowTasks && workflowTasks.length > 0; else noTasks" >
+    <div class="tasks-header d-flex stickyHead">
+      <div class="task-order task-column header-column">
+        <p class="mb-0 d-flex align-items-center header-title">
+          <b>Order</b>
+          <img src="assets/images/question-mark-circle-outline.svg" alt="" class="ml-1 pointer infoIconSize"
+               [nbPopover]="taskOrderPopover" nbPopoverTrigger="hover" nbPopoverPlacement="bottom">
+        </p>
+      </div>
+      <div class="task-name task-column header-column">
+        <p class="mb-0 header-title"><b>Tasks</b> (what must be done?)</p>
+      </div>
+      <div class="task-description task-column header-column">
+        <p class="mb-0 header-title"><b>Task Description</b> (how to do it?) (optional)</p>
+      </div>
+      <div class="task-owner_rule task-column header-column">
+        <p class="mb-0 header-title"><b>Task Owner</b> (who must do it)</p>
+      </div>
+      <div class="task-trigger task-column header-column">
+        <p class="mb-0 header-title"><b>Task Trigger</b> <img src="assets/images/question-mark-circle-outline.svg" alt="" class="ml-1 pointer infoIconSize"
+          [nbPopover]="triggerPopover" nbPopoverTrigger="hover" nbPopoverPlacement="bottom"
+          >
+        <br> (Create this task when...)</p>
+      </div>
+      <div class="task-due_date task-column header-column">
+        <p class="mb-0 header-title"><b>Task Due Date</b>
+          <img src="assets/images/question-mark-circle-outline.svg" alt="" class="ml-1 pointer infoIconSize"
+          [nbPopover]="dueDateTriggerPopover" nbPopoverTrigger="hover" nbPopoverPlacement="bottom"
+          ></p>
+      </div>
+    </div>
+    <div *ngIf="!cantEdit; else cantEditRef" cdkDropListGroup>
+      <div cdkDropList [cdkDropListData]="workflowTasks" (cdkDropListDropped)="drop($event)" class="wt-body-task leftScrollDark wt-task-minheight">
+        <div *ngFor="let task of workflowTasks; let i = index"  cdkDrag class="singleTaskContainer">
+          <ngx-task-workflow-template
+            [ownerRulesList]="ownerRulesList"
+            [positions] = "positions"
+            [users] = "users"
+            [cantEdit]="cantEdit"
+            [taskCount] = "taskCounts"
+            [task]="task"
+            [index] = "i"
+            (onTaskDeleteOpen)="deleteTaskOpen($event)"
+            (onTaskEditRulesOpen)="onTaskRuleOpen($event)"
+            (onTaskEdit)="onTaskEdit($event)"
+            (onTaskEditCancel)="onTaskEditCancel($event)"
+            (onTriggerOwner)="onTriggerOwnerOpen($event)"
+
+          >
+            <nb-icon *ngIf="!cantEdit" cdkDragHandle class="wt-drag-handle text-gray " pack="eva" icon="menu" ></nb-icon>
+          </ngx-task-workflow-template>
+        </div>
+      </div>
+    </div>
+    <ng-template #cantEditRef>
+      <div >
+        <div *ngFor="let task of workflowTasks; let i = index" class="singleTaskContainer" >
+          <ngx-task-workflow-template
+            [ownerRulesList]="ownerRulesList"
+            [cantEdit]="cantEdit"
+            [task]="task"
+            [index] = "i"
+            (onTaskDeleteOpen)="deleteTaskOpen($event)"
+            (onTaskEditRulesOpen)="onTaskRuleOpen($event)"
+            (onTaskEdit)="onTaskEdit($event)"
+            (onTriggerOwner)="onTriggerOwnerOpen($event)"
+          ></ngx-task-workflow-template>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  <ng-template #noTasks>
+    <p class="text-center font-weight-bold"> No tasks added yet. Add a Task below.</p>
+  </ng-template>
+</div>
+<ng-template #deleteTaskDialog let-data let-ref="dialogRef">
+  <ngx-task-delete-dialog
+    [taskData]="checkedTask"
+    [tasks]="workflowTasks"
+    (onDelete)="onDeleteConfirm($event, ref)"
+    (onTaskRulesDialog)="onTasRulesUpdate($event, ref)"
+    (onCancel)="ref.close()"
+  ></ngx-task-delete-dialog>
+</ng-template>
+<ng-template #updateTaskRules let-data let-ref="dialogRef">
+  <ngx-update-task-rules
+    [taskData]="checkedTask"
+    [allTasks]="workflowTasks"
+    (onUpdate)="onUpdateTaskRulesEvent($event, ref)"
+    (onCancel)="ref.close()"
+  ></ngx-update-task-rules>
+</ng-template>
+<ng-template #editTaskRuleDialog let-data let-ref="dialogRef">
+  <nb-card class="p-0 m-0">
+    <nb-card-body class="p-0 m-0">
+      <button class="close-popup" nbButton size="tiny" status="basic" (click) = "ref.close()"> <nb-icon pack="eva" icon="close"></nb-icon></button>
+      <ngx-edit-dialog-workflow
+        [checkedRule]="checkedOwnerRule"
+        [cantEdit]="cantEdit"
+        (onAddRule)="onAddRule.emit(true)"
+        (onClose)="checkedOwnerRule = null; ref.close()"
+      >
+      </ngx-edit-dialog-workflow>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #taskOrderPopover >
+  <ngx-reorder-task-popover></ngx-reorder-task-popover>
+</ng-template>
+<ng-template #triggerPopover>
+  <ngx-trigger-workflow-popover type='tasks'></ngx-trigger-workflow-popover>
+</ng-template>
+<ng-template #dueDateTriggerPopover>
+  <ngx-due-date-trigger-popover></ngx-due-date-trigger-popover>
+</ng-template>

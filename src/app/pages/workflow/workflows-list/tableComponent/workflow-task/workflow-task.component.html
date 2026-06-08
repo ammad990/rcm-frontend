@@ -1,0 +1,180 @@
+<div *ngIf="currentTask?.status !== undefined; else taskNotExist">
+  <div *ngIf="currentTask.is_deleted; else showTask">
+    <div class="min-width-200" style="min-height: 35px;" [nbPopover]="deletedTask" nbPopoverTrigger="hover"
+      nbPopoverPlacement="bottom"></div>
+  </div>
+</div>
+<ng-template #taskNotExist>
+  <div class="min-width-200" style="min-height: 35px;" [nbPopover]="taskNotExistPopup" nbPopoverTrigger="hover"
+    nbPopoverPlacement="bottom"></div>
+</ng-template>
+<ng-template #taskNotExistPopup>
+  <div class="queueTask">
+    <p>This Task has not been triggered yet. Therefore it appears as blank here.</p>
+    <p>When the Task gets triggered it will appear here with "Working" status.
+      (The trigger rule for this Task is on the
+      <a (click)="templateLint()">
+        Workflow Templates <nb-icon class="bottom" icon="external-link-outline"></nb-icon></a>
+      ).
+    </p>
+  </div>
+</ng-template>
+<ng-template #deletedTask>
+  <div class="queueTask deletedTask">
+    <p>This Task was deleted. You can view the deletion details in the Activity log, on <strong>Patients >
+        {{commonFunctions.getUserName(rowData.resident.first_name, rowData.resident.last_name)}} > Activity</strong>.
+    </p>
+  </div>
+</ng-template>
+<ng-template #showTask>
+  <div class="text-center" style="width: 200px;">
+    <button
+      *ngIf="currentUser.id === currentTask.owner_id else statusElse"
+      [nbPopover]="statusRef"
+      class="w-100 border-0 font-weight-bold"
+      nbButton
+      nbPopoverPlacement="bottom"
+      nbPopoverTrigger="click"
+      nbPopoverClass="task-status-popover"
+      size="small"
+      status="primary"
+      [ngStyle]="{'background': status}"
+    >{{renderValue}}
+      <nb-badge
+        *ngIf="currentTask?.badge?.total !== 0"
+        [text]="currentTask?.badge?.total"
+        [status]="badgeStatus" position="top right"
+        [nbPopover]="workflowTaskBadge"
+        nbPopoverTrigger="hover"
+        (click)="onBadgeClick($event, !markAsRead)"
+        nbPopoverPlacement="bottom"></nb-badge>
+    </button>
+    <ng-template #statusElse>
+      <button nbTooltip="Task owner:
+        {{(owner && (owner.first_name && owner.last_name )) && commonFunctions.getUserName(owner.first_name, owner.last_name)}}
+        {{!owner ? '(deleted)' : ''}}" nbButton status="basic" class="w-100 colorGray font-weight-bold" size="small"
+        [ngStyle]="{'background': status}"
+        (click)="onTaskOpen.emit({taskId: currentTask.id, workflowId: rowData.id})"
+      >{{renderValue}}
+        <nb-badge
+          *ngIf="currentTask?.badge?.total !== 0"
+          [text]="currentTask?.badge?.total"
+          [nbPopover]="workflowTaskBadge"
+          nbPopoverTrigger="hover"
+          nbPopoverPlacement="bottom"
+          (click)="onBadgeClick($event, !markAsRead)"
+          [status]="badgeStatus"
+        ></nb-badge>
+      </button>
+    </ng-template>
+    <ng-template #workflowTaskBadge>
+      <div class="badge-div">
+        <nb-card class="mb-0" *ngFor="let note of this.currentTask.notes"
+          (click)="onTaskOpen.emit({taskId: currentTask.id, workflowId: rowData.id})">
+          <nb-card-body>
+            <div class="fa-w-300 d-flex justify-content-between">
+              <p class="noteText" [innerHTML]="note.message"></p>
+              <p class="noteDate">{{note.created_at | dateAgo}}</p>
+              <p class="noteOwner">
+                {{(note.user && (note.user.first_name && note.user.last_name)) &&
+                commonFunctions.getUserName(note.user.first_name, note.user.last_name)}}
+                {{note.user?.deleted_at !== null ? '(deleted)' : ''}}
+              </p>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </ng-template>
+    <ng-template #statusRef>
+      <nb-card class="mb-0 px-3 pt-3 pb-2 task-rollover" style="min-width: 190px; max-width: 210px;">
+        <div class="task-btn">
+          <button nbButton status="primary" class="task-detail-btn w-100 border-0"
+            (click)="onTaskOpen.emit({taskId: currentTask.id, workflowId: rowData.id})"> Task Detail <nb-icon
+              icon="chevron-right"></nb-icon>
+          </button>
+          <hr class="mt-3 mb-2" />
+        </div>
+        <div class="task-status">
+          <p class="mb-1 task-details-text">Change Task Status</p>
+          <button nbButton status="primary" [nbPopover]="statusesBlock" nbPopoverTrigger="hover"
+            nbPopoverPlacement="bottom" [ngStyle]="{'background': status}" class="task-status-btn w-100 border-0">
+            {{renderValue}}
+          </button>
+          <ng-template #statusesBlock>
+            <div class="d-flex flex-column statuses-block p-2" style="min-width: 180px;">
+              <div *ngFor="let item of statuses">
+                <p class="mb-1" *ngIf="item.enabled && (item.code != currentTask?.status)">
+                  <button
+                    nbButton
+                    size="small"
+                    class="w-100 border-0"
+                    status="primary"
+                    [ngStyle]="{'background-color': item.color}"
+                    (click)="taskStatus(item.code)">
+                    {{item.name}}</button>
+                </p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+        <div class="task-comment mt-3">
+          <p class="mb-1 task-details-text">Add a Note
+            <nb-icon [nbPopover]="addNotePopover" nbPopoverTrigger="hint" nbPopoverPlacement="right" pack="eva" icon="question-mark-circle-outline" nbPopoverClass="popover-dark" class="help-icon"></nb-icon>
+          </p>
+          <ngx-mention-note
+            [showTextEditor]="false"
+            [facilityDetails]="facilityDetails"
+            [parent]="this"
+            placeholder="Write a Note..."
+            [width]="'100%'"
+            [height]="'50px'"
+            (htmlChange)="noteText = $event"
+            [initHTML]="noteText"
+            (noteChanged)="noteChanged.emit($event)"
+            [isMentionShowingOnTaskColumn]="true"
+            [parentPopoverClass]="'task-rollover'"
+            #mentionNoteCreate
+          ></ngx-mention-note>
+          <div class="d-flex justify-content-end">
+            <button nbButton status="primary" (click)="onCommentClick(mentionNoteCreate?.value || noteText)"
+              *ngIf="mentionNoteCreate?.value?.trim() || noteText?.trim()" class="mb-2">SAVE
+            </button>
+          </div>
+        </div>
+      </nb-card>
+    </ng-template>
+    <ng-template #elseStatusRef>
+      <nb-card class="mb-0">
+        <nb-card-body>
+          <div class="d-flex">
+            <div>
+              <p style="font-size: 12px;" class="mb-0">Task owner:</p>
+              <p *ngIf="owner">
+                {{commonFunctions.getUserName(owner.first_name, owner.last_name)}}{{owner.deleted_at !== null ? '
+                (deleted)' : ''}}
+              </p>
+            </div>
+            <div>
+              <button nbButton size="tiny" status="info" class="ml-5"
+                (click)="onTaskOpen.emit({taskId: currentTask.id, workflowId: rowData.id})"> Task Detail
+              </button>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+  </div>
+</ng-template>
+<ng-template #changeStatusRef let-ref>
+  <ngx-change-status
+  [workflow]="rowData?.name"
+  [status]="changedStatus"
+  [data]="statusChangeData"
+  (cancel)="onChangeStatusCancel()"
+  (confirm)="onChangeStatusConfirm($event)"
+  >
+  </ngx-change-status>
+</ng-template>
+<ng-template #addNotePopover class="popover-dark">
+  <p class="m-0 px-2 py-1">This note will be added to the task <br> and recorded in the activity log when you save it.</p>
+</ng-template>

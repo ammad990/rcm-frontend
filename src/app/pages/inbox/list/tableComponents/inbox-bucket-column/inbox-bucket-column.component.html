@@ -1,0 +1,41 @@
+<div class="ar-table-cell">
+  <p class="px-1 mb-0 text-right"
+  [ngStyle]="{'background': value.color}"
+  [class.highlightBucket]="('bucket_' + value['bucket_type']) === rowData['bucket_name']"
+  [class.cursor-default]="rowData['association'] === 'App\\Models\\Resident' && renderValue.trim() == '-'"
+  (click)="onClick()">
+  <span
+  class="d-block"
+  [nbTooltip]="(tooltip) ? tooltip : ''"
+  [nbTooltipTrigger]="(tooltip) ? 'hover' : 'noop'"
+  [ngClass]="{
+    'creditAmountClass': (value.color === '#ffffff' || !value.color) && (value['balance'] && value['balance'] < 0),
+    'text-light': (value.color || value.color !== '#ffffff') && colorLabelService.hexIsDask(value.color)
+    }">
+    {{renderValue}}
+  </span>
+  <nb-badge
+      *ngIf="rowData.balance?.[bucket_type]?.bucketNote?.length > 0"
+      [text]="rowData.balance?.[bucket_type]?.bucketNote?.length"
+      [status]="badgeStatus" position="top right"
+      nbPopoverPlacement="bottom"
+      [nbPopover]="inboxBucketBadge"
+      nbPopoverTrigger="hover"
+      (click)="onBadgeClick($event, !markAsRead)"
+      style="z-index: 2;"
+    ></nb-badge>
+    <ng-template #inboxBucketBadge>
+  <div class="badge-div">
+    <nb-card class="mb-0" *ngFor="let note of rowData.balance[bucket_type]['bucketNote']" (click)="onClick()">
+      <nb-card-body>
+        <div class="fa-w-300 d-flex justify-content-between">
+          <p class="noteText" [innerHTML]="note.note"></p>
+          <p class="noteDate">{{note.created_date|dateAgo}}</p>
+          <p class="noteOwner">{{note.first_name}} {{note.last_name}}</p>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</ng-template>
+  </p>
+</div>

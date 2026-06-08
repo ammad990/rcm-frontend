@@ -1,0 +1,53 @@
+<div *ngIf="columns">
+  <button
+    nbButton status="control" type="button" class="blueHover"
+    [nbPopover]="manageFieldsPopover"
+    id="show-hide"
+    class="show-hide-button"
+
+  > <nb-icon icon="eye-off-outline" pack="eva"></nb-icon>
+    <ng-content></ng-content>
+  </button>
+</div>
+<ng-template #manageFieldsPopover>
+  <nb-card class="mb-0 p-1">
+    <nb-card-header class="mb-0 p-1">
+      <p class="mb-1"><b>Choose columns to display</b></p>
+    </nb-card-header>
+    <nb-card-body class="mb-0 p-1">
+      <div class="d-flex flex-column cs-checkboxContainer">
+        <div *ngFor="let column of columns; let i =index">
+           <ng-container *ngIf="column.type && column.type ==='balance'; then balanceBlock"></ng-container>
+           <ng-container *ngIf="column.type && column.type ==='bucket'; then bucketBlock"></ng-container>
+           <ng-container *ngIf="!column.type; then defaultBlock"></ng-container>
+            <ng-template #defaultBlock>
+            <nb-checkbox
+                [checked]="column.checked"
+                (checkedChange)="onChangeToggle($event, column)">{{column.name}}</nb-checkbox>
+            </ng-template>
+
+            <ng-template  #balanceBlock>
+            <div *ngIf="column.id === '1'">
+            <p class="bl-settings mr-5">Balances</p>
+            </div>
+            <p class="cb-settings">
+              <nb-checkbox
+               [checked]="column.checked"
+               (checkedChange)="onChangeToggle($event, column)">{{column.name}}</nb-checkbox>
+            </p>
+          </ng-template>
+          <ng-template  #bucketBlock>
+            <div *ngIf="column.id === '3'">
+            <p class="bl-settings mr-5">Buckets</p>
+            </div>
+            <p class="cb-settings">
+              <nb-checkbox
+              [checked]="column.checked"
+              (checkedChange)="onChangeToggle($event, column)">{{column.name}}</nb-checkbox>
+            </p>
+          </ng-template>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

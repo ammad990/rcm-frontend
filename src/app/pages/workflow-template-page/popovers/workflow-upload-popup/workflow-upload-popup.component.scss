@@ -1,0 +1,136 @@
+.save-popup {
+	width: 845px;
+}
+.task_heading {
+	font-size:18px;
+	font-weight:bold;
+}
+.task_description {
+	font-size: 15px;
+	color: #000000;
+}
+.no-bg {
+	background: transparent !important;
+    border: none !important;
+}
+.position-right {
+   float:right;
+}
+.red-bg {
+	color: #ff3d71 !important;
+}
+.no-border {
+	border-top:0;
+}
+.custom-alignment {
+	top: 10px;
+	right: 10px;
+	z-index: 100;
+}
+.upload-design {
+	background: #f2f6ff;
+	border:1px solid #a5c1ff;
+	border-radius: 4px;
+}
+.upload-padding {
+	padding:10px;
+}
+.upload-option {
+	color: #004945;
+	font-weight:400px;
+	font-size:12px;
+	margin:0;
+	margin-bottom:5px;
+}
+.upload-heading {
+	color: #1934b7;
+	font-weight:700px;
+	font-size:18px;
+	margin:0;
+	margin-bottom:5px;
+}
+.upload-text {
+	color: #8b8b8b;
+	font-weight:400px;
+	font-size:13px;
+	margin:0;
+}
+.history-text {
+	color: #000000;
+	font-weight:400px;
+	font-size:13px;
+	margin:0;
+}
+.size-limit {
+	font-size:12px;
+	color:#ff3d71;
+	margin-left:10px;
+}
+.upload-button p {
+	margin:0;
+	margin-bottom:3px;
+}
+.upload-select {
+	border:1px solid #c5cde0;
+	border-radius: 2px;
+	background:#ffffff !important;
+	height:43px;
+	margin-right:3px;
+}
+.bottom-18 {
+	margin-bottom:18px;
+}
+.upload-filename {
+	color:#8f9bb3;
+}
+.progress-wrap {
+	width:82%;
+	float:left;
+}
+.text-progress {
+  color: #8f9bb3;
+}
+.text-loaded {
+  color: #598bff;
+  font-family: Open Sans;
+  font-size: 12px;
+}
+.image-loaded {
+  width: 17px;
+}
+nb-progress-bar {
+  flex: 1;
+
+  ::ng-deep .progress-container {
+    border-radius: 1rem !important;
+
+    .progress-value {
+      background-color: #00b887 !important;
+    }
+  }
+}
+.mr-top-3 {
+	margin-top:5px;
+}
+.select-report-mr {
+	margin:0;
+	margin-top:22px;
+}
+::ng-deep {
+	.upload-select .select-button {
+		color:#2d3a5a !important;
+		background: #ffffff !important;
+		width:380px;
+		height:41px;
+	}
+	.upload-select {
+		max-width:24rem !important;
+	}
+}
+.select-wrapper {
+	width:150px;
+}
+.file-success {
+	color: #00d68f;
+	font-size:18px;
+}

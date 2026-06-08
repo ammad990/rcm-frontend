@@ -1,0 +1,113 @@
+:host ::ng-deep {
+  nb-spinner {
+    padding-top: 50px;
+    align-items: flex-start;
+  }
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  column-gap: 1rem;
+  align-items: center;
+}
+
+.status-count {
+  font-weight: 700;
+}
+
+:host ::ng-deep angular2-smart-table {
+  table {
+    border-collapse: separate;
+
+    td {
+      border: none;
+      border-left: 1px solid #edf1f7!important;
+      border-bottom: 1px solid #edf1f7!important;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background-color: #ffffff;
+    }
+  }
+  thead, tbody tr {
+    display:table;
+    //width:100%;
+    table-layout:fixed;
+  }
+  tbody {
+    &.empty {
+      tr td { padding: 0; }
+    }
+    &:not(.empty) {
+      display:table;
+      height: 100%;
+      max-height: calc(100vh - (4.5rem + 275px));
+      //max-height: calc(69.5vh - 57px);
+      overflow:auto;
+      overflow-y: scroll;
+      position: relative;
+      &.auto {
+        overflow-y: auto;
+      }
+      &::-webkit-scrollbar {
+        height: 15px;
+      }
+      &::-webkit-scrollbar-track {
+        background: #eeeeee;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: #6a6e71;
+        border-radius: 20px;
+        border: 2px solid #eeeeee;
+        margin: 2px;
+        transition: 0.3s ease-in-out;
+        &:hover {
+          transition: 0.3s ease-in-out;
+          background-color: #595a5f;
+        }
+      }
+
+    }
+  }
+
+  &.freezingTable {
+    tr {
+      background-color: #ffffff;
+    }
+    tr:hover {
+      background-color: #f4f8ff;
+       > td {
+         background-color: #f4f8ff !important;
+       }
+    }
+    td, th {
+      position: sticky !important;
+      // &:first-child {
+      //   left: 0;
+      // }
+
+      // &:nth-child(2) {
+      //   left: 250px;
+      // }
+
+      // &:nth-child(3) {
+      //   left: 461px;
+      // }
+
+      // &:nth-child(4) {
+      //   left: 591px;
+      // }
+
+      // &:nth-child(5) {
+      //   left: 801px;
+      // }
+    }
+    // td:nth-child(3) {
+    //   left: 460px;
+    // }
+  }
+}

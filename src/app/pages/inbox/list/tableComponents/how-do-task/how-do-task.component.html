@@ -1,0 +1,9 @@
+<div class="howToDoBlock howToDoColumnCell" #howToDoCell style="width:192px; min-width:192px;" >
+  <p class="mb-0 closed twoLineColText w-100 pointer" [innerHTML]="showData | newTab"
+     [nbPopover]="templateRef"
+     nbPopoverAdjustment="vertical"
+     nbPopoverPlacement="bottom"></p>
+  <ng-template #templateRef>
+    <div class="howToDoBlockShowed p-2 text-break" [innerHTML]="showData | newTab"></div>
+  </ng-template>
+</div>

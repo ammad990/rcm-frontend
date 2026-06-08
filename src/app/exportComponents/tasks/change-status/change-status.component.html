@@ -1,0 +1,76 @@
+<nb-card class="d-wf">
+  <nb-card-header>
+    <button nbButton status="control" class="close" size="small" (click)="onCancel()">
+      <nb-icon pack="eva" icon="close"></nb-icon>
+    </button>
+    <p class="title">
+    <img src="./assets/images/info.svg" alt="Support Submitted" class="warning-icon" />
+    Just Checking</p>
+  </nb-card-header>
+  <nb-card-body>
+    <p>
+      You're changing this Task to "{{getStatus()?.name}}".
+    </p>
+    <p class="desc">This will <b>trigger the next task</b> in the <b>{{workflow}}</b> workflow, which is:</p>
+    <div class="task-list">
+    <div class="card" role="group" aria-label="Next task details" *ngFor="let item of data">
+          <div class="rows" >
+            <div class="row">
+              <div class="row__label">Task name:</div>
+              <div class="row__value">{{item.task_name}}</div>
+            </div>
+            <div class="row">
+              <div class="row__label">Assigned to:</div>
+              <div class="row__value">{{item.owner_rule_name}}</div>
+            </div>
+          </div>
+      </div>
+    </div>
+<p class="desc mb-25 mt-25 lh">
+We're letting you know in case you're not ready for your teammate to be assigned the next Task.  (You can see which Tasks have "child" Tasks in the <a class="link" (click)="redirect()"><b>{{workflow}}</b> Workflow Template.)</a>
+</p>
+<div class="button-area mb-25">
+  <p class="desc">
+    <button nbButton class="close-btn mr-25 button-style" (click)="onCancel()">CANCEL
+      </button>
+      <button nbButton status="primary" (click)="onConfirm()" class="trigger button-style">GO AHEAD
+      </button>
+  </p>
+</div>
+    <div class="modal-footer">
+      
+      <div class="snooze" aria-live="polite">
+          <span class="mr-10">Don't ask me again for</span>
+          <nb-select
+          [(selected)]="snooze"
+          (selectedChange)="onSelectedChange($event)"
+          class="mr-1"
+          size="medium">
+          <nb-option value="10m">10 minutes</nb-option>
+          <nb-option value="1h">1 hour</nb-option>
+          <nb-option value="1d">1 day</nb-option>
+          <nb-option value="1w">1 week</nb-option>
+        </nb-select>
+        <span>
+          <nb-icon     
+           pack="eva"
+           icon = "alert-triangle-outline"
+           [nbPopover]="changeTriggerHelp"
+           nbPopoverTrigger="hover"
+           nbPopoverPlacement="right"
+           icon="question-mark-circle-outline"
+           class="help-icon"
+          >
+          </nb-icon>
+        </span>
+        </div>
+
+    </div>
+  </nb-card-body>
+</nb-card>
+<ng-template #changeTriggerHelp>
+    <div class="snooze-info">
+    <p>This will prevent this popup appearing for the time you select.</p>
+    
+</div>
+</ng-template>

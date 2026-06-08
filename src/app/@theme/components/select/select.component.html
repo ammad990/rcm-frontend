@@ -1,0 +1,46 @@
+<div class="select-menu-wrapper">
+  <button type="button" #dropDownButton
+          class="select-menu d-flex justify-content-between w-100"
+          [nbTooltip]="getLabelFromId(selectedChoiceElement)"
+          [nbTooltipTrigger]="'noop'"
+          (click)="openDropdown($event)">
+    <span class="title" *ngIf="selectedChoiceElement.length == 0 || selectedChoiceElement.length === choiceElements.length">{{placeholder}}</span>
+    <span class="title" [ngStyle]="{maxWidth: (contentWidth - 50) + 'px'}" *ngIf="selectedChoiceElement.length === 1">{{getLabelFromId(selectedChoiceElement)}}</span>
+    <span class="title" [ngStyle]="{maxWidth: (contentWidth - 50) + 'px'}" *ngIf="selectedChoiceElement.length > 1 && selectedChoiceElement.length < choiceElements.length">{{selectedChoiceElement.length}} Selected</span>
+    <nb-icon icon="chevron-down-outline" pack="eva"></nb-icon>
+  </button>
+
+  <div class="backdrop" (click)="isOpen = false" [ngClass]="{'d-block': isOpen, 'd-none': !isOpen}"></div>
+
+  <div class="dropdown-content" [style.width]="contentWidth + 'px'" [ngClass]="{'d-block': isOpen, 'd-none': !isOpen}">
+    <div class="w-100 bg-white shadow">
+
+      <div class="search-header" *ngIf="searchable">
+        <nb-form-field>
+          <nb-icon nbSuffix icon="search-outline" pack="eva"></nb-icon>
+          <input type="search" [formControl]="searchControl" #searchInputChoice placeholder="Search" nbInput>
+        </nb-form-field>
+      </div>
+
+
+      <div class="mb-0">
+        <nb-list *ngIf="sliceFilteredChoiceElements.length" class="mb-0 content-list" [ngStyle]="{maxHeight: maxDropdownHeight + 'px'}">
+          <nb-list-item>
+            <nb-checkbox (checkedChange)="ckBoxSelectAll($event)" [(checked)]="selectAll" status="basic">Select All
+            </nb-checkbox>
+          </nb-list-item>
+          <nb-list-item *ngFor="let item of sliceFilteredChoiceElements">
+            <nb-checkbox status="basic"
+                         (checkedChange)="onCheckedChange($event, item.id)"
+                         [checked]="item.isChecked"
+            > {{item.toShow}}
+            </nb-checkbox>
+
+          </nb-list-item>
+        </nb-list>
+
+        <div *ngIf="!sliceFilteredChoiceElements.length" class="no-item-found">No item found</div>
+      </div>
+    </div>
+  </div>
+</div>

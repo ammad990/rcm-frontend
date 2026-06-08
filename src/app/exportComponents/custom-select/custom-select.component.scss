@@ -1,0 +1,81 @@
+
+
+@use '@nebular/theme/styles/theming' as *;
+
+
+:host {
+  display: inline-block;
+  max-width: 100%;
+
+  .select-button {
+    nb-icon {
+      right: 0.2em;
+    }
+  }
+
+  .open {
+    nb-icon {
+      transform: translateY(-50%) rotate(180deg);
+    }
+  }
+}
+
+:host(.full-width) {
+  width: 100%;
+}
+
+
+.select-button {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+  background-color: #f7f9fc;
+  border-color: #e4e9f2;
+  color: #222b45;
+  cursor: pointer;
+  font-size: 0.85rem;
+  border: 1px solid #e4e9f2;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.1875rem 1rem;
+
+
+  nb-icon {
+    color: #8f9bb3;
+  }
+
+  &.small {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+
+  &.warning {
+    background-color: #f7f9fc;
+    border-color: #fa0;
+    color: #222b45;
+  }
+}
+
+  nb-option-list {
+    position: absolute;
+    display: block;
+    z-index: 4;
+    text-align: left;
+  }
+  nb-icon {
+    font-size: 1.5em;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    @include nb-component-animation(transform);
+  }
+
+:host(.nb-transition) {
+  .select-button {
+    @include nb-component-animation(background-color, border-color, border-radius, box-shadow, color);
+  }
+}

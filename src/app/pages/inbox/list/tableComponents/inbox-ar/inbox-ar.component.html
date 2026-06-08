@@ -1,0 +1,48 @@
+<div class="ar-table-cell">
+  <p *ngIf="rowData['balance'] && rowData['balance'].id; else balanceElse "
+     class="text-right"
+     [style]="{'background-color': backgroundColor, 'color': textColor }"
+     [ngStyle]="{'font-weight': renderValue.trim() == '-' ? 'normal' : 'bold' }"
+     [class.highlightBalance]="(rowData['association'] === 'App\\Models\\Balance') && !rowData['bucket_name']"
+     [class.cursor-default]="rowData['association'] === 'App\\Models\\Resident' && renderValue.trim() == '-'"
+     (click)="onClick()">
+     <span class="d-block"
+      [nbTooltip]="rowData?.balance_color_label?.label"
+      [nbTooltipTrigger]="rowData?.balance_color_label ? 'hover' : 'noop'"
+      [ngClass]="(isCreditAmount) ? 'creditAmountClass' : ''">{{!renderValue ? '-' : renderValue}}</span>
+    <nb-badge
+      *ngIf="rowData.balance.balanceNotes.length > 0"
+      [text]="rowData.balance.balanceNotes.length"
+      [status]="badgeStatus" position="top right"
+      [nbPopoverPlacement]="popoverPlacement"
+      [nbPopover]="inboxArBadge"
+      nbPopoverTrigger="hover"
+      (click)="onBadgeClick($event, !markAsRead)"
+      style="z-index: 2;"
+    ></nb-badge>
+  </p>
+</div>
+
+<ng-template #inboxArBadge>
+  <div class="badge-div">
+    <nb-card class="mb-0" *ngFor="let note of rowData.balance.balanceNotes" (click)="onClick()">
+      <nb-card-body>
+        <div class="fa-w-300 d-flex justify-content-between">
+          <p class="noteText" [innerHTML]="note.text"></p>
+          <p class="noteDate">{{note.date|dateAgo}}</p>
+          <p class="noteOwner">{{note.noteOwner}}</p>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+
+</ng-template>
+<ng-template #balanceElse>
+  <p
+    nbPopoverTrigger="click"
+    class="text-right"
+    [style]="{background: background, cursor: 'pointer', width: '77px' }" style="width: 77px;" >
+    {{!renderValue ? '-' : renderValue }}
+  </p>
+</ng-template>
+

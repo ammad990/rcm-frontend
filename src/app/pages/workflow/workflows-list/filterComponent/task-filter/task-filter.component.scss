@@ -1,0 +1,20 @@
+nb-select.filterSelect {
+  max-width: 208px;
+  min-width: 208px;
+  width: 100%;
+}
+.oneTimeTaskFilter {
+  max-width: 208px;
+  min-width: 208px;
+  width: 100%;
+}
+nb-option.filterOption {
+  &.multiple.selected {
+    &:focus {
+      background-color: #ffffff!important;
+    }
+    &:hover {
+      background-color:rgba(143, 155, 179, 0.24)!important;
+    }
+  }
+}

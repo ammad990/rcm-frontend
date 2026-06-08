@@ -1,0 +1,19 @@
+<div *ngIf="showColorFilter" class="item d-flex justify-content-between"
+     [nbPopover]="colorLabel" nbPopoverPlacement="right" (click)="setColorLabel()">
+  <div class="checkmark">
+    <nb-icon *ngIf="selectedColorLabel"
+             pack="eva"
+             icon="checkmark-outline"
+    ></nb-icon>
+  </div>
+  <span>By Color</span>
+  <nb-icon pack="eva" icon="arrow-ios-forward-outline"></nb-icon>
+</div>
+
+<ng-template #colorLabel>
+  <div class="p-2">
+    <ngx-color-label [selectMode]="true" [colorList]="colorLabelList"
+                     [bucketColor]="selectedColorLabel"
+                     (onChangeColorLabel)="onClickColorLabel($event)"></ngx-color-label>
+  </div>
+</ng-template>

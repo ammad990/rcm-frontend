@@ -1,0 +1,138 @@
+<nb-card [nbSpinner]="spinner" nbSpinnerSize="medium" nbSpinnerStatus="primary">
+  <nb-card-header>
+    <div class="d-flex flex-row align-items-center">
+      <h1>Reports</h1>
+      <div>
+        <div class="col-6">
+          <ngx-choose-facility
+            *ngIf="facilities"
+            (onChecked)="onFacilityChecked($event)"
+            [facilities]="facilities"
+            [checkedFacilities]="checkedFacility"></ngx-choose-facility>
+        </div>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="row fullHeight">
+      <div class="col-12">
+        <h3>Workflows and tasks</h3>
+        <ul>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('perIncompleteTask', checkedFacility)" class="text-primary">
+                  AR per Incomplete Task
+                </a>
+                <p class="pl-3">
+                  This report sums the AR ($) that have Incomplete Tasks (either status Working or Stuck) associated with that AR.
+                </p>
+              </div>
+              <div></div>
+            </div>
+
+          </li>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('perIncompleteWorkflows', checkedFacility)" class="text-primary">
+                  AR per Incomplete Workflows
+                </a>
+                <p class="pl-3">
+                  This report sums the AR ($) that have Incomplete (or missing) Worklows, and lists it by Workflow.
+                </p>
+              </div>
+              <div></div>
+            </div>
+          </li>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('perIncompleteWorkflowFacility', checkedFacility)" class="text-primary">
+                  AR due to Incomplete (or missing) Workflows per Facility
+                </a>
+                <p class="pl-3">
+                  This report sums the AR ($) that have Incomplete (or missing) Worklows, and lists it by Facility.
+                </p>
+              </div>
+              <div></div>
+            </div>
+          </li>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('perBucketIncompleteWorkflow', checkedFacility)" class="text-primary">
+                  AR Buckets per Incomplete Workflows
+                </a>
+                <p class="pl-3">
+                  This report sums the AR ($) that have Incomplete (or missing) Worklows, and lists it by AR Aging Bucket.
+                </p>
+              </div>
+              <div></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <h3>Staff</h3>
+        <ul>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('incompleteTasksPerStaff', checkedFacility)" class="text-primary">AR due to Incomplete Tasks per Staff</a>
+                <p>
+                  This report sums the AR ($) that have Incomplete Tasks (either status Working or Stuck), and lists them per Owner.
+                </p>
+              </div>
+              <div></div>
+            </div>
+          </li>
+          <li>
+            <a (click)="getFile('completedTasksByStaff', checkedFacility)" class="text-primary d-block">Completed Tasks by Staff</a>
+            <p class="mb-0">
+              This report lists the Tasks whose status was changed to "Done" (or "Not needed").
+            </p>
+            <p class="mb-0">
+              - Use this report to see which tasks (and how many) each staff member completes per day, week, or month, for example.  The report also includes the time taken to complete each Task.
+            </p>
+            <p class="mb-0">
+              - This report is helpful for a Productivity or Speed Analysis.
+            </p>
+            <p>
+              - (This data in this report is reflected on the <a class="text-primary" [routerLink]="['/pages/dashboard']">Dashboard</a> in the "Completed Tasks per Week (count)" heat map.)
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <h3>AR</h3>
+        <ul>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('perFacility', checkedFacility)" class="text-primary">AR per Facility</a>
+                <p> This report sums the AR ($), and lists it by Payer. </p>
+              </div>
+              <div></div>
+            </div>
+          </li>
+          <li>
+            <div class="d-flex justify-content-between">
+              <div>
+                <a (click)="getFile('perPayer', checkedFacility)" class="text-primary">AR per Payer</a>
+                <p> This report sums the AR ($), and lists it by Payer. </p>
+              </div>
+              <div></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <a class="d-none" #downloadZipLink></a>
+  </nb-card-body>
+
+</nb-card>

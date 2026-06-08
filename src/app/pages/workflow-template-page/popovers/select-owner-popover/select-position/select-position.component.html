@@ -1,0 +1,21 @@
+<div>
+    <h5 class="py-3">The owner of this task is:</h5>
+
+    <div class="d-flex pr-2 justify-content-between ">
+        <div class="d-flex w-100">
+          <nb-select [(selected)]="selectedPositionModel" (selectedChange)="savePositionRule()" class="mr-2 w-100 full-width" placeholder="Select Owner Rule">
+            <nb-option [value]="position.id" *ngFor="let position of positions" (click)="$event.stopPropagation()">
+              {{position.name}}
+            </nb-option>
+          </nb-select>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <ul class=" p-3">
+            <li>The user who holds the company position in the Patient's facility will be assigned the task.</li>
+            <li>If multiple users hold the position (e.g there are mutliple Billers for Alpha Facility), then it will be assigned to the User with fewest number of incomplete Tasks. <br></li>
+            <li> <b>Suggestion: confirm that the Company Position is filled</b> (i.e has a User assigned to it) in every Facility <b>on the <a [routerLink]="['/pages/users']"target="_blank">Company Positions Table</a></b></li>
+        </ul>
+    </div>
+</div>

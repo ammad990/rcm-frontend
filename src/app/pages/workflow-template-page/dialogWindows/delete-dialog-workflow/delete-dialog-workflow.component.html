@@ -1,0 +1,53 @@
+<nb-card style=" max-width: 900px">
+  <nb-card-header>
+    <p><b>Heads up!</b></p>
+    <p><b>You're about to delete Workflow Template #{{workflowData.order}} "{{workflowData.name}}". </b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p><b>Here's what will happen:</b></p>
+    <ul class='text-gray'>
+      <li>
+        This will remove the Workflow Template from the system. It will not trigger automatically anymore. It will also not be available to trigger manually.
+      </li>
+    </ul>
+    <p><b>Existing Workflows</b></p>
+    <ul>
+      <li>
+        Any {{commonFunctions.getAttachedTo(workflowData.attached_to)}} that have this Workflow currently active, will have their Workflow instance archived. And therefore no workflow will be attached to the {{commonFunctions.getAttachedTo(workflowData.attached_to)}}.
+      </li>
+      <li>
+        All the Tasks inside this Workflow will be removed from the user’s
+        <a class="no-decoration pointer"
+        (click)="commonFunctions.redirectPage('/pages/inbox', true);onRedirect.emit(true)">
+        Task Inboxes
+        <nb-icon class="bottom" icon="external-link-outline"></nb-icon>
+        </a>. They will also be removed from the user’s
+        <a class="no-decoration pointer"
+        (click)="commonFunctions.redirectPage('/pages/workflows', true);onRedirect.emit(true)">
+        Workflows page
+        <nb-icon class="bottom" icon="external-link-outline"></nb-icon>
+        </a>. (Doing so will not add them to the count of completed (“Done”) Tasks.)
+      </li>
+    </ul>
+    <p><b>Going forward</b></p>
+    <ul>
+      <li>
+        On the next import of data from your practice software, these {{commonFunctions.getAttachedTo(workflowData.attached_to)}} (with no Workflow) will be assigned a new Workflow if there is an automatic Trigger rule that matches.
+      </li>
+      <li>
+        Or, you can find the {{commonFunctions.getAttachedTo(workflowData.attached_to)}}, and trigger a Workflow manually.
+      </li>
+      <li>
+        Unsure if this is right for you? Contact <a
+        href='mailto: workflows@arproactive.com'>workflows&#64;arproactive.com</a>.
+      </li>
+      <li>
+        This cannot be undone.
+      </li>
+    </ul>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton (click)='onCancel.emit(true)' status='primary' class='mr-3'>Close</button>
+    <button nbButton (click)='onDelete.emit(workflowData)' status='danger' class='mr-3'>Delete</button>
+  </nb-card-footer>
+</nb-card>

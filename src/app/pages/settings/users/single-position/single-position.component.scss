@@ -1,0 +1,50 @@
+.single-position {
+    max-width: 500px;
+    background: #f7f9fc;
+
+
+    .single-position-icon {
+        display: none !important;
+        font-size: 1.25rem !important;
+        position: relative;
+    }
+
+    :hover {
+        font-weight: bold;
+
+        .single-position-icon {
+            display: block !important;
+            font-weight: normal;
+        }
+    }
+
+
+    [icon='trash-2-outline']:hover {
+        color: red;
+    }
+    [icon='edit-outline']:hover {
+        color: blue;
+    }
+
+}
+::ng-deep {
+  .single-position-icon {
+    .popoverBlock {
+      color: #ffffff !important;
+    }
+  }
+  .status {
+    width: auto!important;
+    padding: 0.5rem 1rem!important;
+    line-height: 0.5rem !important;
+
+    span {
+      color: #fff;
+      font-size: 0.75rem!important;
+      font-weight: 400;
+      line-height: 1rem;
+      text-wrap: nowrap;
+      text-transform: none!important;
+    }
+  }
+}

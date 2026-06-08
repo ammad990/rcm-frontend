@@ -1,0 +1,34 @@
+
+<nb-card class="nb-card-medium-width">
+    <nb-card-header>
+        <div>
+            <h4> {{ hasUserAssigned ? 'Oops!': 'Just checking!' }} </h4>
+        </div>
+    </nb-card-header>
+    <nb-card-body>
+        <div *ngIf="hasUserAssigned">
+            <p>The company position <b>{{ companyPositionData?.name }} is currently assigned to one (or more) Users </b> on the <a [routerLink]="['/pages/users']" target="_blank">Users</a> page.                 Therefore this company position cannot be deleted. </p>
+
+            <p>If you still want to delete this company position, check which users are associated with this company position and disassociate them in the <a [routerLink]="['/pages/users']" target="_blank">Company Positions</a> table.  
+                Or, by editing <a [routerLink]="['/pages/users']" target="_blank">Users</a> individually. </p>
+
+            <p>Then come back here, and you'll be able to delete the company position. </p>
+        </div>
+        <div *ngIf="!hasUserAssigned">
+            <p>You’re about to delete <b>{{ companyPositionData?.name }}</b> from the list of available Company Positions on the <a [routerLink]="['/pages/users']" target="_blank">Users</a>. 
+                This company position will no longer be available to assign to Users on the <a [routerLink]="['/pages/users']" target="_blank">Users</a> page. </p>
+            <p>We've checked that no User is currently assigned this Company Position. </p> 
+
+            <p><b>Are you sure?</b>
+        </div>
+    </nb-card-body>
+    <nb-card-footer>
+        <div class="d-flex justify-content-end">
+            <a nbButton *ngIf="hasUserAssigned" (click)='onCancel.emit(true)' class='mr-3' target="_blank">COMPANY POSITIONS TABLE</a>
+            <button nbButton *ngIf="hasUserAssigned" (click)='onCancel.emit(true)' status='primary' class='mr-3'>OK</button>
+
+<button nbButton *ngIf="!hasUserAssigned" (click)='onCancel.emit(true)' status='outline-primary' class='mr-3 btn-outline-primary'>NO, GO BACK</button>
+            <button nbButton *ngIf="!hasUserAssigned" (click)='onDelete.emit(companyPositionData.id)' status='primary' class='mr-3'>Yes, Go ahead</button>
+        </div>
+    </nb-card-footer>
+  </nb-card>

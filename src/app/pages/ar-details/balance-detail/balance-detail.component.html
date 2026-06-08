@@ -1,0 +1,430 @@
+<div class="modal-container">
+  <div class="modal-headers">
+    <h2>Balance Detail
+      <a [href]="copyLinkUrl"  class="float-right mb-0 mr-5 text-decoration-none" nbTooltipClass="copy-link-tooltip"
+      (click)="copyLink($event,balanceData.id)" nbTooltipPlacement="top"
+      nbTooltip="Copy a link to this Balance to your clipboard. Then share the link with your teammates.">
+      <div class="copy-link-text">
+        <nb-icon icon="link" class="line-height-1 v-align-top"></nb-icon> copy link
+      </div>
+      </a>
+    </h2>
+  </div>
+  <div class="modal-content">
+    <div class="row">
+      <div class="col-6 mb-4">
+        <table>
+          <tr>
+            <td>Name:</td>
+
+            <td class="pl-4">
+              <b>{{commonService.getUserName(balanceData.resident.last_name, balanceData.resident.first_name, true)}}
+                <span *ngIf="balanceData.resident.resident_id">(id: {{balanceData.resident.resident_id}})</span></b></td>
+          </tr>
+          <tr>
+            <td>DOB:</td>
+            <td class="pl-4"><b>{{balanceData.resident.birth_date}}</b></td>
+          </tr>
+          <tr>
+            <td>DC:</td>
+            <td class="pl-4"><b>{{balanceData.resident.discharged_date || balanceData.resident.discharge_date}}</b></td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-6 mb-4">
+        <table>
+          <tr>
+            <td>Facility:</td>
+            <td class="pl-5">
+              <b>{{balanceData.facility.name}}</b>
+              <span class="badge rounded-pill" style="text-decoration-color: #0095FF; background-color: #ebf7ff; color: #0095FF; margin-left: 8px; height: 18px; width: 75px"
+                    [nbPopover]="additionalPopover"
+                    nbPopoverTrigger="hover"
+              >
+               <b>
+                 NPI •  Tax ID
+               </b>
+             </span>
+            </td>
+          </tr>
+          <tr>
+            <td>Contact person:</td>
+            <td class="pl-5">
+              <b>{{commonService.getUserName(balanceData.resident.contact.first_name, balanceData.resident.contact.last_name, true)}}
+                <span *ngIf="balanceData.resident.contact?.number"> ({{ balanceData.resident.contact.number }})</span>
+              </b>
+            </td>
+          </tr>
+          <tr>
+            <td>Admit:</td>
+            <td class="pl-5"><b>{{balanceData.resident.admit}}</b></td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-6 mb-4">
+        <table>
+          <tr>
+            <td>Balance in this Payer:</td>
+            <td class="pl-5"
+            ><b [ngClass]="{'paid': balanceData?.total ==0.00}"
+            >{{balanceData.total || balanceData.payer.total | currency: 'USD' :'symbol':'2.2-2'}}</b>
+            </td>
+          </tr>
+          <tr>
+            <td>Payer name:</td>
+            <td class="pl-5"><b>{{balanceData.payer.desc}} ({{balanceData.payer.code}})</b></td>
+          </tr>
+          <tr>
+            <td>Payer type:</td>
+            <td class="pl-5"><b>{{balanceData.payer.type}}</b></td>
+          </tr>
+          <tr>
+            <td>Insurance:</td>
+            <td class="pl-5"><b>{{balanceData.insurance_co || balanceData['insurance']}}</b>
+              <span *ngIf="balanceData.policy_number_formatted" [innerHTML]="balanceData.policy_number_formatted"></span>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="col-6 mb-4">
+        <div class="row wf-row-ml">
+          <div class="col-2 p-0">Workflow:</div>
+          <div class="col-10 wf-bucket-area">
+            <ngx-workflow-bucket
+                [getBalanceWorkflows]="getBalanceWorkflows"
+                (workflowEvent)="whenWorkFlowEvent()"
+                [currentBucket]="{balance_id:balanceData.id, current_bucket:'balance'}"
+                (singleBucketEvent)="bucketEvent($event)"
+                ></ngx-workflow-bucket>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" [nbSpinner]="loading" nbSpinnerStatus="primary">
+      <div class="col-md-6 log-filters d-flex mb-3" #myElement>
+        <button nbButton status="primary" class="mr-0 pl-2"
+                (click)="newNote.show = true"
+                nbTooltip="Create a note on this Balance"
+                [disabled]="isAttachingFile"><nb-icon icon="plus-outline" class="icon-height-1 mr-0"></nb-icon> NOTE
+        </button>
+        <button nbButton status="primary" class="ml-2 pl-2"
+                (click)="onBalanceCreateTaskEmit(balanceData)"
+                nbTooltip="Create a task on this Balance"
+                [disabled]="isAttachingFile"><nb-icon icon="plus-outline" class="icon-height-1 mr-0"></nb-icon> TASK
+        </button>
+        <ngx-attach-file
+          [disabled]="isAttachingFile"
+          currentType="Balance"
+          (onAttachFile)="sendNewFile($event)"
+        ></ngx-attach-file>
+        <ngx-color-label
+          class="ml-2"
+          (onApplyAction)="onApplyColorLabelChanges($event)"
+          [colorList]="colorList"
+          [bucketColor]="balanceColor"
+          (onChangeColor)="onChangeColor($event)"
+          (onChangeColorLabel)="onChangeBucketColor($event.hex_color)"
+          [disabled]="!edit_color_permissions"
+          [disabledText]="!edit_color_permissions? disabledText: null"
+        ></ngx-color-label>
+      </div>
+      <div class="col-md-6 d-flex mb-3">
+        <label class="mb-0 w-285">
+          <nb-form-field>
+            <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+            <input
+              #textSearch
+              nbInput
+              fullWidth
+              [formControl]="searchControl"
+              class="form-control show-input-border search-field-m"
+              placeholder="Search notes and activity..." type="text"
+            >
+            <button *ngIf="searchControl.value && searchControl.value !== ''" nbSuffix nbButton ghost
+                    (click)="toggleShowPassword()" class="p-0">
+              <nb-icon icon="close" pack="eva"></nb-icon>
+            </button>
+          </nb-form-field>
+        </label>
+        <nb-select
+          id="nbSelect"
+          optionsOverlayOffset="0"
+          placeholder="Select Activity"
+          multiple
+          class="pl-3 w-285"
+          [(selected)]="selectedItem"
+          (selectedChange)="onActivityFilter()">
+          <nb-select-label>
+            Select Activity
+          </nb-select-label>
+          <nb-option *ngFor="let note of noteService.notesStatuses" [value]="note.isShow ? note.value : null"
+                    [ngClass]="{'d-none': !note.isShow,'topDivider': note.value === 'Bucket logs'}" class="nb-option-detail">
+            <p class="d-flex justify-content-between w-100 mb-0" *ngIf="note.isShow">
+              <span class="flex-grow-1">{{note.title}}
+                <nb-icon
+                  [nbPopover]="tooltips[note.value]"
+                  nbPopoverTrigger="hint"
+                  pack="eva"
+                  icon="question-mark-circle-outline"
+                  class="help-icon">
+              </nb-icon>
+              </span>
+              <nb-icon
+                [pack]="note.icon.pack"
+                [icon]="note.icon.icon"
+                [ngStyle]="{'color': note.icon.color}"></nb-icon>
+            </p>
+          </nb-option>
+        </nb-select>
+      </div>
+      <div class="col-12">
+        <ngx-add-note
+          [showTextEditor] = "showTextEditor"
+          [facilityDetails]="facilityDetails"
+          [noteType]="'Balance Notes'"
+          [isShow]="newNote.show"
+          notePlaceholder="Add a Note about this Balance.
+  Type @ to mention and notify someone."
+          (onCancel)="newNote.show = false"
+          (onSubmit)="sendNewNote($event)"
+          (onCreateTask)="onCreateTask($event)"
+          [loading]="newNote.loading"
+          (noteChanged)="noteChanged.emit($event)"
+          [send]="newNote.send"
+        ></ngx-add-note>
+      </div>
+      <div class="col-12" style="min-height: 100px; overflow-y: auto;">
+        <div *ngIf="!loading">
+          <div *ngIf="!loading && logsList && logsList.length > 0; else emptyLogs">
+            <div *ngFor="let log of logsList; let index = index;">
+                  <ngx-attach-file-list *ngIf="log['category'] === 'Attach File'" [log]="log" class="mb-1"
+                                        [currentUserId]="commonService.currentUser.id"
+                                        [uploadType]="log.type ?? 'balance'"
+                                        (onFail)="onBucketFileAttachFail()" (onFinish)="onBucketFileAttachFinish()"
+                                        (onReplace)="onBucketFileAttach($event)"
+                                        (onCancel)="onBucketFileAttachCancel()" (onDelete)="onBucketFileAttachDelete()"
+                                        (logChange)="logsList[index] = $event"></ngx-attach-file-list>
+                  <ngx-bucket-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Bucket Notes'" [log]="log" class="mb-1"
+                                  [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                                  (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-bucket-note>
+                  <ngx-balance-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Balance Notes'" [log]="log" class="mb-1"
+                                    [highlightNoteId]="focusNoteId"
+                                    [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                                    (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-balance-note>
+                  <ngx-cart-resident-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Resident Notes'" [log]="log" class="mb-1"
+                                          [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                                          (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-cart-resident-note>
+                  <ngx-card-note (noteChanged)="noteChanged.emit($event)" *ngIf="log['category'] === 'EMR Notes'" [log]="log" [isActivity]="true" class="mb-1"
+                            [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                            (logChange)="logsList[index] = $event"></ngx-card-note>
+                  <ngx-card-task *ngIf="log['category'] === 'Task logs'" [log]="log" [statusList]="statusList"
+                            (onTaskOpen)="onTaskRedirect.emit($event)" class="mb-1" ></ngx-card-task>
+                  <ngx-card-comments (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Task Notes'" [log]="log"
+                                    (onTaskOpen)="onTaskRedirect.emit($event)" class="mb-1"
+                                    [currentUserId]="commonService.currentUser.id" (editNote)="onEditNote($event)"
+                                    (logChange)="logsList[index] = $event" (createTask)="onCreateTask($event)" (loadNoteDetail)="loadNoteDetail($event)"></ngx-card-comments>
+                  <ngx-card-workflow *ngIf="log['category'] === 'Workflow logs'" [log]="log" class="mb-1"></ngx-card-workflow>
+                  <ngx-bucket-log *ngIf="log['category'] === 'Bucket logs'" [log]="log" class="mb-1"></ngx-bucket-log>
+            </div>
+          </div>
+        </div>
+        <ng-template #emptyLogs>
+          <div class="my-4 col-12">
+            <p class="text-center">Looks like there's no Activity for this Balance.</p>
+          </div>
+        </ng-template>
+      </div>
+      <div class="py-2">
+        <p *ngIf="hasDeleteNote" class="text-muted mx-3 mb-0 small"> There are deleted Notes associated with this Balance
+          that are no longer visible.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #confirmSaveNote let-data let-ref="dialogRef">
+  <ngx-edit-confirm-dialog (onClose)="ref.close()" [newMessage]="editingNote.message"
+    (onSave)="onSaveEditNote($event, ref)"></ngx-edit-confirm-dialog>
+</ng-template>
+
+<ng-template #balanceNotePopover>
+  <div class="p-3">
+    <p>See the notes entered on this Balance</p>
+    <ul>
+      <li>To see notes on <b>another</b> Balance, open that Balance Detail.</li>
+      <li>To see notes on <b>all</b> Balances, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketNotePopover>
+  <div class="p-3">
+    <p>See the notes entered on Buckets that make up this Balance.</p>
+    <ul>
+      <li>To see notes on <b>other</b> Buckets, open that Balance Detail.</li>
+      <li> To see notes all on all Buckets, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #residentNotePopover>
+  <div class="p-3">
+    <p>See the Patient-level notes on this Patient.</p>
+    <ul>
+      <li>To see <b>all</b> note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #emrNotePopover>
+  <div class="p-3">
+    <p>See the notes on this Balance that have been imported from your EMR software.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #taskNotePopover>
+  <div class="p-3">
+    <p> See the notes entered on Tasks associated with this Patient.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Buckets (e.g. changes in color label) that make up this Balance.</p>
+
+    <ul>
+      <li>
+        To see all logs for a Patient, open the Patient page.
+      </li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #taskLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Tasks (e.g. changes in task status or owner) associated with this Patient.</p>
+
+    <ul>
+      <li>To see all logs for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #workflowLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Workflows (e.g. when it was triggered) associated with this Patient.</p>
+
+    <ul>
+      <li>To see all logs for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Bucket.</p>
+
+    <ul>
+      <li>To see file attachments on other Buckets, open that Bucket Detail.</li>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #balanceAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Balance.</p>
+
+    <ul>
+      <li>To see file attachments on other Balances, open that Balance Detail.</li>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+
+<ng-template #additionalPopover>
+  <div class="npi-popover">
+    <div class="container mt-2 mb-2 p-0">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-3">
+            NPI:
+          </div>
+          <div class="col-9 font-weight-bold copy-container d-flex align-items-start" style="margin-left: -23px;">
+            {{balanceData?.facility?.npi || 'none entered'}}
+            <nb-icon *ngIf="balanceData?.facility?.npi" icon="copy-outline"
+                     (click)="copyToClipboard(balanceData.facility.npi, 'NPI')"
+                     style="cursor: pointer; margin-left: 5px;" status="primary"
+                     class="copy-icon"
+                     nbTooltip="Copy to clipboard"
+                     nbTooltipPlacement="top"
+            ></nb-icon>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-3">
+            Tax ID:
+          </div>
+          <div class="col-9 font-weight-bold copy-container d-flex align-items-start" style="margin-left: -23px;">
+            {{balanceData?.facility?.tax_id || 'none entered'}}
+            <nb-icon *ngIf="balanceData?.facility?.tax_id" icon="copy-outline"
+                     (click)="copyToClipboard(balanceData.facility.tax_id, 'Tax ID')"
+                     style="cursor: pointer; margin-left: 5px;" status="primary"
+                     class="copy-icon"
+                     nbTooltip="Copy to clipboard"
+                     nbTooltipPlacement="top"
+            ></nb-icon>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-3">
+            Address:
+          </div>
+          <div class="col-9 font-weight-bold copy-container d-flex align-items-start" style="margin-left: -23px;">
+            {{balanceData?.facility?.address || 'none entered'}}
+            <nb-icon *ngIf="balanceData?.facility?.address" icon="copy-outline"
+                     (click)="copyToClipboard(balanceData.facility.address, 'Address')"
+                     style="cursor: pointer; margin-left: 5px;" status="primary"
+                     class="copy-icon"
+                     nbTooltip="Copy to clipboard"
+                     nbTooltipPlacement="top"
+            ></nb-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-bottom border-secondary mt-1 mx-auto" style="width: 95%"></div>
+    <div class="container mt-2 p-0">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-1">
+            <img src="./assets/images/question-mark-circle-outline.svg"
+                 style="width: 18px;"
+            />
+          </div>
+          <div class="col-11 p-0 align-items-star" style="margin-left: -5px !important;">
+            <p style="font-size: smaller; color: grey;" class="mb-2">
+              Update the information above for this facility on the
+              <a href="/pages/settings" target="_blank" style="text-decoration: none;">
+                Settings page
+                <nb-icon pack="eva" icon="external-link-outline" size="tiny"> </nb-icon>
+                .
+              </a>
+              Then you'll be able to see and copy it here.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

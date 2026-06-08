@@ -1,0 +1,34 @@
+<div class="w-100">
+   <div class="editor-container">
+    <div
+      id="{{ editorId }}"
+      contenteditable="true"
+      nbInput
+      type="text"
+      [class.imageResizeble]="imageResizeble"
+      class="ng-pristine ng-valid input-full-width size-medium status-basic shape-rectangle nb-transition ng-touched isResizable imageSpan imageNoteDiv editor max-height"
+      [style.width]="width"
+      [style.minWidth]="width"
+      [style.height]="height"
+      [style.maxWidth]="maxWidth"
+      (input)="onInputChange($event)"
+      (keyup)="saveCursorPosition()"
+      (click)="showEditor(editorId)"
+      [attr.data-ph]="placeholder"
+      #workflowDetailsDiv
+    ><ng-content></ng-content>
+    </div>
+    <div class="text-editor-toolbar" *ngIf="showTextEditor"
+      [style.minWidth]="width"
+      [style.width]="width"
+    >
+      <ngx-custom-text-editor
+      [eventPress]="eventPress"
+      [divClass]="editorClass"
+      [divId]="editorId"
+      [savedRange] = "savedRange"
+      >
+      </ngx-custom-text-editor>
+  </div>
+  </div>
+</div>

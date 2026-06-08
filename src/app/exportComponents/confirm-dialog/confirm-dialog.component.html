@@ -1,0 +1,11 @@
+<nb-card>
+    <nb-card-body style="width: 650px">
+        <h4>Just Checking.</h4>
+        <p class="mt-2">You made changes that are not yet saved. <br>
+            Either go back, or discard the changes and proceed.</p>
+    </nb-card-body>
+    <nb-card-footer class="d-flex justify-content-between">
+        <button nbButton status="basic" (click)="goBack()">Go Back</button>
+        <button nbButton status="primary" (click)="discardChange()">Discard Change</button>
+    </nb-card-footer>
+</nb-card>

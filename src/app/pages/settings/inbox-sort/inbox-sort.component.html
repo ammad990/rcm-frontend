@@ -1,0 +1,62 @@
+<div class="container-fluid border-bottom border-secondary"
+     *ngIf="inboxSettings && (settingHeader === 'setting' || settingHeader === 'inbox')">
+  <div class="row pt-3">
+    <div class="col-2" *ngIf="settingHeader && settingHeader === 'setting'">
+      <h2>AR Aging </h2>
+    </div>  
+    <div class="col-10" *ngIf="settingHeader && settingHeader === 'setting'">
+      <ngx-note-counter [setting]="arAgingNoteCounterSetting"></ngx-note-counter>
+      <div class="border-bottom border-secondary my-5"></div>
+      <ngx-setting-color-label [setting]="arAgingBucketColorSetting"></ngx-setting-color-label>
+    </div>
+  </div>
+</div>
+<div *ngIf="settingHeader && settingHeader === 'arAging'" class="row mb-5">
+  <div class="col-12">
+    <h2>Sort the Balances in my AR Aging</h2>
+  </div>
+  <div class="col-12">
+    <p class="text-dark mb-0">
+      - You can <b>sort your AR Aging balances</b> in the ways listed below.
+    </p>
+    <p class="text-dark mb-0">
+      - The ordering of Balances in your AR Aging determines <b>which Balances appear at the top (more urgent)</b> and
+      <b>which at the bottom (less urgent)</b>.
+    </p>
+    <p class="text-dark mb-0">
+      - Your <b>site Admin sets the default sorting</b> of the AR Aging when you first login. (They set in <a
+      class="text-info pointer" routerLink="/pages/settings" (click)="onRouter.emit(true)">Settings</a>.) You can <b>personlize</b>
+      your sort order here.
+    </p>
+  </div>
+  <div class="col-10 offset-2 mt-3">
+    <div class="row border-bottom border-secondary mb-3">
+      <div class="col-3"><p><b>Sort Order</b></p></div>
+      <div class="col-7"><p><b>Detail</b></p></div>
+      <div class="col-2"><p class="mb-2"><b>Activate</b></p></div>
+    </div>
+    <div class="row mb-3" *ngFor="let setting of arSortingSetting; let i = index"
+         [ngClass]="{'border-bottom border-secondary' : (arSortingSetting.length - 1) !== i}">
+      <div class="col-3">
+        <b>{{setting.name}}</b>
+      </div>
+      <div class="col-7">
+        <div [innerHtml]="setting.detail"></div>
+      </div>
+      <div class="col-2">
+        <nb-toggle [checked]="setting.state === '1'" (checkedChange)="onToggle(setting.id, $event)"></nb-toggle>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #inboxSortPopoverInfo>
+  <nb-card class="mb-0 p-1 w-300">
+    <nb-card-body class="p-2">
+      <p>
+        With this option, the Inbox page takes slightly longer to load.
+        The reason is that this options groups Tasks that have a balance
+        below or above $3,000. See <a [routerLink]="['/pages/settings']">more detail about Inbox Sorting</a>.
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

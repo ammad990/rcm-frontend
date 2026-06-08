@@ -1,0 +1,137 @@
+<div [nbSpinner]="loading" nbSpinnerStatus="info" class="d-block spinnerBgTransparent dashboardArTotal">
+  <div class="d-flex justify-content-between w-100 bottomScrollDark auto" *ngIf="!loading">
+    <nb-card class="mb-0 px-3 d-flex flex-column justify-content-center" [nbPopover]="totalPopover"
+             nbPopoverTrigger="hover" nbPopoverPlacement="bottom" nbPopoverAdjustment="noop">
+      <nb-card-header class="pl-0 py-2 arDashboardHeader">
+        <p class="mb-0">AR ($) Total</p>
+      </nb-card-header>
+      <nb-card-body class="pl-0 py-2">
+        <h2 class="mb-0" *ngIf="arSumData; else emptyTotal"> ${{arSumData.total}} </h2>
+        <ng-template #emptyTotal>
+          <h2>$ 0</h2>
+        </ng-template>
+      </nb-card-body>
+      <ng-template #totalPopover>
+        <div class="p-3 maxW-400">
+          <ul class="pl-3">
+            <li>
+              <p class="mb-1">This is the sum of the balances in the AR Aging report ("Total" column) from
+                PointClickCare.</p>
+            </li>
+            <li>
+              <p class="mb-1">This AR Total is updated every ~30 mins (as are all the AR amounts on the Dashboard). The
+                last update time is shown above.</p>
+            </li>
+          </ul>
+        </div>
+      </ng-template>
+    </nb-card>
+    <p class="mb-0 mx-3 d-flex align-items-center equally">=</p>
+    <nb-card class="mb-0 px-3 d-flex flex-column justify-content-center" [nbPopover]="completeWorkflows"
+             nbPopoverTrigger="hover" nbPopoverPlacement="bottom" nbPopoverAdjustment="noop">
+      <nb-card-header class="pl-0 py-2 arDashboardHeader">
+        <p class="mb-0">Completed Workflows</p>
+      </nb-card-header>
+      <nb-card-body class="pl-0 py-2">
+        <h2 class="mb-0" *ngIf="arSumData; else emptyTotal"> ${{arSumData.completeWorkflows}} </h2>
+        <ng-template #emptyTotal>
+          <h2>$ 0</h2>
+        </ng-template>
+      </nb-card-body>
+      <ng-template #completeWorkflows>
+        <div class="p-3 maxW-400">
+          <ul class="pl-3">
+            <li>
+              <p class="mb-1">
+                These are balances with Workflows whose Tasks are all marked as "Done" (or "Not needed").
+                (It’s also balances that have Workflows with no Tasks in them, so we consider these Workflows
+                “completed”.)
+              </p>
+            </li>
+            <li>
+              <p class="mb-1">This amount is updated anytime a User marks all Tasks as "Done" (or "Not needed”) for a
+                Workflow.</p>
+            </li>
+          </ul>
+        </div>
+      </ng-template>
+    </nb-card>
+    <p class="mb-0 mx-3 d-flex align-items-center equally">+</p>
+    <nb-card class="mb-0 px-3 d-flex flex-column justify-content-center" [nbPopover]="incompleteOntimeWorkflows"
+             nbPopoverTrigger="hover" nbPopoverPlacement="bottom" nbPopoverAdjustment="noop">
+      <nb-card-header class="pl-0 py-2 arDashboardHeader">
+        <p class="mb-0">Incomplete Workflows <br> with Tasks Ontime</p>
+      </nb-card-header>
+      <nb-card-body class="pl-0 py-2">
+        <h2 class="mb-0" *ngIf="arSumData; else emptyTotal"> ${{arSumData.incompleteOntimeWorkflows}} </h2>
+        <ng-template #emptyTotal>
+          <h2>$ 0</h2>
+        </ng-template>
+      </nb-card-body>
+      <ng-template #incompleteOntimeWorkflows>
+        <div class="p-3 maxW-400">
+          <p class="mb-1">
+            These are balances with Workflows whose Tasks are <b>in progress</b> (i.e. Working or Stuck status), and all the
+            Tasks are <b>ontime</b> (i.e. it's <b>before</b> the Task's Due Date).
+          </p>
+        </div>
+      </ng-template>
+    </nb-card>
+    <p class="mb-0 mx-3 d-flex align-items-center equally">+</p>
+    <nb-card class="mb-0 px-3 d-flex flex-column justify-content-center" [nbPopover]="incompleteOverdueWorkflows"
+             nbPopoverTrigger="hover" nbPopoverPlacement="bottom" nbPopoverAdjustment="noop">
+      <nb-card-header class="pl-0 py-2 arDashboardHeader">
+        <p class="mb-0">Incomplete Workflows <br> with Tasks Overdue</p>
+      </nb-card-header>
+      <nb-card-body class="pl-0 py-2">
+        <h2 class="mb-0" *ngIf="arSumData; else emptyTotal"> ${{arSumData.incompleteOverdueWorkflows}} </h2>
+        <ng-template #emptyTotal>
+          <h2>$ 0</h2>
+        </ng-template>
+      </nb-card-body>
+      <ng-template #incompleteOverdueWorkflows>
+        <div class="p-3 maxW-400">
+          <p class="mb-1">
+            These are balances with Workflows whose Tasks are <b>in progress</b> (i.e. Working or Stuck status), and some Tasks
+            are <b>overdue</b> (i.e. it's <b>after</b> the Task's Due Date).
+          </p>
+        </div>
+      </ng-template>
+    </nb-card>
+    <p class="mb-0 mx-3 d-flex align-items-center equally">+</p>
+    <nb-card class="mb-0 px-3 d-flex flex-column justify-contxent-center" [nbPopover]="balancesWithoutWorkflows"
+             nbPopoverTrigger="hover" nbPopoverPlacement="bottom" nbPopoverAdjustment="noop">
+      <nb-card-header class="pl-0 py-2 arDashboardHeader">
+        <p class="mb-0">No Workflows</p>
+      </nb-card-header>
+      <nb-card-body class="pl-0 py-2">
+        <h2 class="mb-0" *ngIf="arSumData; else emptyTotal"> ${{arSumData.balancesWithoutWorkflows}} </h2>
+        <ng-template #emptyTotal>
+          <h2>$ 0</h2>
+        </ng-template>
+      </nb-card-body>
+      <ng-template #balancesWithoutWorkflows>
+        <div class="p-3 maxW-400">
+          <div class="mb-1">
+            <p class="mb-2">These are balances with no Workflow assigned.</p>
+            <ul>
+              <li>
+                <b>To manually assign Workflows</b> to these balances, go to the
+                <a class="text-info pointer" target="_blank" href="/pages/ar-aging">AR Aging <nb-icon icon="external-link-outline"></nb-icon></a>,
+                search the Workflow column for "Needs workflow", and click the blue "Needs workflow" label to trigger a
+                workflow.
+              </li>
+              <li>
+                <b>To automatically assign Workflows</b>, go to
+                <a class="text-info pointer" target="_blank" href="/pages/workflows-templates">Workflow Templates <nb-icon icon="external-link-outline"></nb-icon></a>
+                and update the automatic trigger rule, or create a new trigger rule so that workflows are triggered for
+                these balances.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </ng-template>
+    </nb-card>
+  </div>
+</div>
+

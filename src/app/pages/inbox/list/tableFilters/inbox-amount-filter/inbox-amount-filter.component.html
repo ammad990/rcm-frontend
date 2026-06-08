@@ -1,0 +1,26 @@
+<div class="d-flex justify-content-end">
+  <div>
+    <p *ngIf="showDate" class="mb-0 pr-1 text-center" style="font-size: 11px; color: #848484;">
+      {{showDate | date: "MMM ’yy" }}
+      <span *ngIf="showPlus">+</span>
+    </p>
+  </div>
+
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    [showAmountFilter]="showAmountFilter"
+    [selectedAmountFilter]="amountFilter"
+    (onSorting)="onSortSet($event.type)"
+    (onAmountFilterEmit)="onAmountFilter($event)"
+    (onClearFilter)="onClearFilter($event)"
+    [pageName]="'inbox'"
+    [showColorFilter]="showColorFilter"
+    (onChangeColorLabel)="onFilterColorChange($event.hex_color)"
+    [selectedColorLabel]="selectedColor"
+  >
+
+  </ngx-column-filter>
+
+</div>

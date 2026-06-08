@@ -1,0 +1,6 @@
+<div *ngIf="tooltip" class="custom-tooltip shadow"
+     [ngClass]="['custom-tooltip--'+tooltipPosition, 'custom-tooltip--'+tooltipColor]"
+     [class.custom-tooltip--visible]="visible"
+     [style.left]="left + 'px'" [style.top]="top + 'px'" [innerHTML]="tooltip">
+
+</div>

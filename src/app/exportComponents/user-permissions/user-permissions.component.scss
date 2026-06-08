@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 40px;
+}
+h2 {
+  margin-bottom: 30px;
+  font-size: 22px;
+  font-weight: bold;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+td, th {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+th {
+  text-align: left;
+  font-size: 15px;
+  color: #333;
+}
+td:first-child {
+  font-weight: 600;
+  color: #2b2b2b;
+}
+.module-title {
+  width: 177px;
+}
+td.module-title:last-of-type {
+  border-top: 1px solid #e0e0e0;
+}
+td:not(:first-child) {
+  border-bottom: 1px solid #e0e0e0;
+  border-top: 1px solid #e0e0e0;
+}
+td:has(.empty-cell) {
+  border-left: none !important;
+}
+.left-border {
+  border-left: 1px solid #e0e0e0;
+}
+.indented {
+  padding-left: 30px;
+  font-weight: 500;
+}
+.border-top {
+  border-top: 1px solid #e0e0e0;
+}
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+}
+.checkbox-wrapper input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+.checkbox-wrapper input[type='checkbox']:checked { background-color: #2563eb; }
+.checkbox-wrapper label {
+  cursor: pointer;
+}
+.pointer {
+  cursor: pointer;
+}
+.empty-cell {
+  min-height: 40px;
+  display: block;
+  border-left: none;
+}
+.no-border {
+  border-top: none !important;
+}
+.tooltip-wrapper {
+  width: 465px;
+}
+.label-left {
+  width: 152px;
+  font-weight: bold;
+}
+.label-right {
+  width: 335px;
+  font-weight: bold;
+}
+.info {
+  color: #8f9bb3;
+}
+label {
+  padding-top: 5px;
+}
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.left-column {
+  width: 55px !important;
+}
+.full-column {
+  width: 282px !important;
+}
+.label-full {
+  width: 282px;
+  font-weight: bold;
+}
+.relative-tooltip {
+  position: relative;
+  left: 390px;
+}
+.m-l-90 {
+  margin-left: 90px;
+}

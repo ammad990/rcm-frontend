@@ -1,0 +1,25 @@
+<div class="d-flex flex-row mt-3">
+  <div >
+    <div *ngFor="let item of [] | paginate: {
+                    itemsPerPage: per_page,
+                    currentPage: current_page,
+                    totalItems: total,
+                    id: id}"></div>
+    <pagination-controls
+      (pageChange)="onPageChangeFn($event)" [id]="id"
+    ></pagination-controls>
+  </div>
+  <div class="ml-5 d-flex">
+    <p *ngFor="let i of per_page_length"
+   (click)="i !== per_page && onSetPerPage.emit(i)"
+   [class]="'mr-2 page-' + i + ' perPageButton'"
+   [ngClass]="{
+     'text-primary': i.toString() === per_page.toString(),
+     'not-clickable': i.toString() === per_page.toString()
+   }"
+   nbTooltip="Show {{i}} rows per page">
+      <b>{{i}}</b>
+    </p>
+
+  </div>
+</div>

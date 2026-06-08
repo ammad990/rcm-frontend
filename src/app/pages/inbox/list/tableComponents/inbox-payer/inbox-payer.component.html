@@ -1,0 +1,50 @@
+<div class="inboxDetailColumnCell">
+  <p *ngIf=" rowData['workflow'] && rowData['workflow'].description; else descriptionEmpty"
+      class="mb-0 twoLineColText detail pointer"
+      [nbPopover]="arDescription"
+      nbPopoverTrigger="click"
+     >
+     <span [innerHTML]="rowData['workflow'].description | newTab"></span>
+  </p>
+</div>
+<ng-template #descriptionEmpty>
+  <p></p>
+</ng-template>
+<ng-template #payerElse>
+    <p
+      nbTooltip="
+      This Task is tied to the Resident, not to a Balance.
+       Therefore, there is no Payer, or AR($) associated with this Task
+    "
+      class="text-center mb-0 detail"
+    ></p>
+</ng-template>
+<ng-template #arBalance>
+  <nb-card class="mb-0 balance-details">
+    <nb-card-body class="text-center">
+      <p class="w-100 text-left"><span style="width: 60px" class="mr-2">Description: </span> <span><b>{{rowData['balance']['payer']['desc']}}</b> </span></p>
+      <p class="w-100 text-left">
+        <span style="width: 60px" class="mr-2">Payer code:</span>
+        <span> <b>{{rowData['balance']['payer']['code']}}</b></span>
+      </p>
+      <p class="w-100 text-left" *ngIf="rowData['balance']['insurance_co']">
+        <span style="width: 60px" class="mr-2">Insurance: </span>
+        <span><b>{{rowData['balance']['insurance_co']}}
+          <span *ngIf="rowData.balance.policy_number">(policy: {{rowData.balance.policy_number}})</span>
+        </b></span>
+      </p>
+    </nb-card-body>
+<!--    <nb-card-footer class="p-2 text-center">-->
+<!--      <button nbButton size="small" status="primary" (click)="onBalanceDetail.emit(rowData['balance'].id)" >Balance detail</button>-->
+<!--    </nb-card-footer>-->
+  </nb-card>
+</ng-template>
+<ng-template #arDescription>
+  <nb-card class="mb-0 balance-details ar-description">
+    <nb-card-body>
+      <p>
+        <span [innerHTML]="rowData['workflow'].description | newTab"></span>
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

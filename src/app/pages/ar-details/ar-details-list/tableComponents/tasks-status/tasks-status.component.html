@@ -1,0 +1,39 @@
+<div style="width: 149px;">
+  <div class="statusRow" *ngIf="rowData && rowData.workflow.tasks" #statusRow>
+    <div *ngFor="let task of rowData.workflow.tasks; let i = index"
+         style="
+      width:{{taskWidth}}%;
+      background:{{taskColor(task.status)}};
+      margin-right: 1px;
+      cursor: pointer;"
+         class="statusItem"
+         [nbPopover]="taskDetail1"
+         [nbPopoverContext]="{task: task, index: i}"
+         nbPopoverTrigger="hover"
+         (click) = onTaskEdit(task)
+    >
+    </div>
+    <ng-template #taskDetail1 let-data>
+      <nb-card class="mb-0" style="max-width: 400px;">
+        <nb-card-body class="p-2">
+          <p>Owner: <b>{{commonFunctions.getUserName(data.task['owner_first_name'], data.task['owner_last_name'])}}</b></p>
+          <p>Task: <b>{{data.task['name']}} ( {{data.index+1}} of {{rowData.workflow.tasks.length}})</b></p>
+          <p class="mb-0">Due: <b>{{data.task['due_date'] | dueDateAgo}} ({{data.task.due_date}})</b></p>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+    <ng-template #editDialogTask let-data let-ref="dialogRef">
+      <nb-card>
+        <nb-card-body>
+          <div class="d-flex justify-content-end position-absolute" style="top: 20px; right: 20px; z-index: 100;">
+            <button nbButton status="basic" size="small" (click) = "onEditClose(ref)"><nb-icon pack="eva" icon="close"></nb-icon></button>
+          </div>
+          <ngx-edit-task
+            [taskId]="taskOpen.id"
+            (onEditTask)="onTaskEditData($event); onEditClose(ref)"
+          ></ngx-edit-task>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+  </div>
+</div>

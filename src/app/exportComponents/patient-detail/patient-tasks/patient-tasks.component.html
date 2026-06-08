@@ -1,0 +1,189 @@
+<div class="m-0">
+  <div class="accordion" id="showAccordionTask" *ngIf="collapse">
+    <div class="card-accordion">
+      <div>
+        <img data-handle src="./assets/images/task_status_drag.svg" data-handle class="task-drag"
+        nbTooltip="Drag and drop to change the order of this panel. You ordering of the pannel will be remembered for next time." nbTooltipPlacement="top"
+         >
+        <div *ngIf="inboxService.loading" class="d-block accordion-spinner" [nbSpinner]="inboxService.loading" nbSpinnerStatus="primary" ></div>
+        <button *ngIf="!inboxService.loading" class="expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#taskInfo" (click)="toggle();">
+          <img class="arrow" [src]="showAccordion == true ? './assets/images/down-arrow.png' : './assets/images/right-arrow.png'">
+        </button>
+        <span class="title">Tasks</span>
+          <div class="d-flex" *ngIf="showAccordion == true">
+            <ngx-column-settings [columns]="inboxColumnSettings" *ngIf="inboxColumnSettings" (onChange)="setAutoShowHideColumn()" nbTooltip="Show/Hide columns"></ngx-column-settings>
+          </div>
+          <!-- Make expand on right area -->
+            <div class="accordion-expand expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#taskInfo" (click)="toggle();"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="taskInfo" class="collapse" data-parent="#showAccordionTask">
+  <div class="card-body">
+    <ng-container *ngTemplateOutlet="taskContent"></ng-container>
+  </div>
+</div>
+<!-- Shared content in a template -->
+<ng-template #taskContent>
+    <div class="d-flex align-items-center mb-3">
+      <div class="d-flex align-items-center">
+        <ng-content></ng-content>
+      </div>
+    </div>
+    <ng-container #howToDoContainer></ng-container>
+    <div class="overflow-auto inboxTableContainer" [style.max-height]="pageType != 'patientDetail' ? indexTableHeight : ''" [style.min-height]="pageType != 'patientDetail' ? indexTableHeight : ''">
+      <div class="position-relative">
+        <angular2-smart-table [ngClass]="hideColumns" (userRowSelect)="onUserRowSelect($event)" class="inbox-table d-block" [settings]="inboxTableSettings.settings" [class.freezingTable]="isFreezingColumns" [source]="source" (custom)="onRowEditFoo($event)" #arAgingTable></angular2-smart-table>
+      </div>
+      <div *ngIf="dataNotFound" [style.min-height]="minHeightNoData">
+        <p class="text-center mb-0 pt-3">
+          <span class="d-block">
+            <b>No Tasks found. You're all caught up!</b>
+          </span>
+          <span class="d-block">To broaden your search - or see other people's Tasks - delete the search terms under the column headings above (next to the magnifying glass <nb-icon pack="eva" icon="search"></nb-icon>). </span>
+        </p>
+      </div>
+      <div *ngIf="inboxPageData" class="pagination-box d-none">
+        <ngx-pagination [id]="'inboxTable'" [per_page]="inboxTableSettings.pagination.itemsPerPage" [current_page]="inboxTableSettings.pagination.current" [total]="inboxPageData.total" [per_page_length]="per_pageL_list" (onPageChange)="pageChange($event); commonService.scrollToTop('bottomScrollDark');" (onSetPerPage)="setPerPage($event); commonService.scrollToTop('bottomScrollDark');"></ngx-pagination>
+      </div>
+    </div>
+</ng-template>
+<ng-template #editDialogTask let-data let-ref="dialogRef" >
+  <nb-card class="modal-radius">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn closeBtnAlign"
+      >
+        <button
+          nbTooltip="Close and mark Notes as read. (To leave the Notes as un-read, click anywhere outside of this popup.)"
+          nbButton status="basic" size="small" (click)="balanceClose(ref)"><nb-icon pack="eva" icon="close"></nb-icon></button>
+      </div>
+      <ngx-edit-task
+        [highlightMention]="highlightedMention"
+        [facilityId]="taskFacilityId"
+        [taskId]="taskEditId"
+        [highlightNoteId]="highlightedNoteId"
+        [dialogRef]="ref"
+        (onNewNote)="onNewTaskNoteAdded($event)"
+        (onEditCurrentNote)="onEditTaskCurrentNote($event)"
+        (noteChanged)="taskNoteChanged = $event; checkPageClose = $event"
+        (onEditTask)="onEditTask($event)"
+        (onCloseEdit)="onCreateEditWindowClose(ref)"
+        (onBalanceDetail) ="openBalanceDetailModal($event)"
+        (onBucketDetailModal) ="openBucketDetailModal($event,ref)"
+        [importData] = "importData"
+      ></ngx-edit-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #balanceDetailWindow let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body class="modal-mxw-1260 modal-radius">
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn"
+      >
+        <button
+          [nbTooltip]="commonService.balanceModalTooltip()"
+          nbButton status="basic" size="small" (click)="onBalanceClose(balanceId, ref);"><nb-icon pack="eva" icon="close"></nb-icon></button>
+      </div>
+      <ngx-balance-detail [statusList]="statusLink"
+                          [colorList]="colorList"
+                          [focusNoteId]="highlightedNoteId"
+                          (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event"
+                          [balanceData]="balanceId"
+                          (onEditCurrentNote)="onBalanceNoteEdit($event)"
+                          (onTaskRedirect)="redirectToTask($event, ref)"
+                          (onCreateTaskForBalance)="onBalanceCreateTask($event,ref)"
+                          (onBalanceChangeColor)="onBalanceUpdateColor($event)"
+                          (onNewNote)="onBalanceNoteAdd($event)"
+                          (onColorChange)="onBalanceChangeColor($event)">
+      </ngx-balance-detail>
+      <!-- <ngx-balance-detail
+                  [colorList]="colorList" (onColorChange)="onBalanceChangeColor($event)" [balanceData]="balanceId" [statusList]="statusLink"></ngx-balance-detail> -->
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #createEditTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onFormClose(ref, 'create-task')"><nb-icon pack="eva" icon="close"></nb-icon></button>
+      </div>
+      <ngx-create-task (taskAssociationEmitter)="setTaskAssociation($event)" (onTaskSave)="onTaskCreate($event, ref);" (formChanged)="createTaskFormChange = $event; checkPageClose = $event"></ngx-create-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #inboxSortPopoverInfo>
+  <nb-card class="mb-0 p-1 mxw-300">
+    <nb-card-body class="p-2">
+      <p>
+        With this option, the Inbox page takes slightly longer to load.
+        The reason is that this options groups Tasks that have a balance
+        below or above $3,000. See <a [routerLink]="['/pages/settings']">more detail about Inbox Sorting</a>.
+      </p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #backedDialog let-data let-ref="dialogRef">
+  <nb-card class="modal-mxw-1260 modal-radius">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button
+          [nbTooltip]="commonService.balanceModalTooltip()"
+          nbButton size="small" status="basic" (click)="onBucketClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-single-bucket
+        [importData]="importData"
+        [colorList]="colorList"
+        [statusList]="statusList"
+        [currentBucket]="currentBucket"
+        [focusNoteId]="highlightedBucketNoteId"
+        (onColorChange)="saveBucketColor($event)"
+        (onBucketChangeColor)="onBucketChangeColor($event)"
+        (noteChanged)="bucketNoteChanged = $event; checkPageClose = $event"
+        (onNoteSave)="onBucketNoteAdd($event)"
+        (onNoteEdit)="onBucketNoteEdit($event)"
+        (onNoteDelete)="onBucketNoteDelete($event)"
+        (onTaskRedirect)="redirectToTask($event, ref)"
+        (onCreateTaskForBucket)="onBucketCreateTask($event,ref)"
+        >
+      </ngx-single-bucket>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #patientARPopup let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body class="modal-mxw-1120 modal-radius">
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn"
+      >
+        <button *ngIf="arType=='balance'"
+          nbTooltip="Close and mark Notes as read. (To leave the Notes as un-read, click anywhere outside of this popup.)"
+          nbButton status="basic" size="small" (click)="onBalanceClose(balanceId, ref);"><nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+        <button *ngIf="arType=='bucket'"
+        nbTooltip="Close and mark Notes as read. (To leave the Notes as un-read, click anywhere outside of this popup.)"
+        nbButton size="small" status="basic" (click)="onBucketClose(ref)">
+        <nb-icon pack="eva" icon="close"></nb-icon>
+      </button>
+      </div>
+      <ngx-patient-ar-detail 
+        [statusList]="statusLink"
+        [focusNoteId]="highlightedNoteId"
+        [balanceData]="balanceId"
+        (onTaskRedirect)="redirectToTask($event, ref)"
+        (onCreateTaskForPatient)="onCreateTaskForPatient($event,ref)"
+        (onNewNote)="onBalanceNoteAdd($event)"
+        (onWorkflowDelete)="reloadTableData()"
+        (onWorkflowCreate)="reloadTableData()"
+        [importData]="importData"
+        [colorList]="colorList"
+        [currentBucket]="currentBucket"
+        [arType]="arType">
+      </ngx-patient-ar-detail>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

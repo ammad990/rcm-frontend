@@ -1,0 +1,57 @@
+.valign-super {
+  vertical-align: super !important;
+}
+.pr-10 {
+  padding-right: 10px !important;
+}
+.frequency {
+  width: auto !important;
+  max-width: 8.5rem !important;
+}
+
+.interval {
+  height: auto !important;
+  background: #fff !important;
+  border-radius: 4px;
+  width: 50px;
+  padding-right: 0;
+  margin: 0;
+  padding-left: 8px;
+}
+
+::ng-deep {
+  .question-icon {
+    width: 16px !important;
+    height: 16px !important;
+    color: #8f9bb3 !important;
+  }
+  .repeat-task-popover {
+    width: 435px !important;
+    nb-card-body {
+      .header {
+        font-weight: 700;
+        font-size: 15px !important;
+      }
+      li {
+        margin-bottom: 10px !important;
+      }
+    }
+  }
+  nb-checkbox {
+    label {
+      margin-top: 8px !important;
+    }
+  }
+  .recur-dialog-list {
+    li {
+      margin-bottom: 10px !important;
+    }
+  }
+  .recur-label {
+    font-size: 15px !important;
+  }
+  .save-btn {
+    width: 55px !important;
+    vertical-align: super !important;
+  }
+}

@@ -1,0 +1,50 @@
+<nb-accordion *ngIf="showDateFilter">
+  <nb-accordion-item>
+    <nb-accordion-item-header class="item d-flex justify-content-between">
+      <div class="checkmark" *ngIf="selectedDateFilter.type">
+        <nb-icon pack="eva" icon="checkmark-outline"></nb-icon>
+      </div>
+      <span>
+        By Date
+      </span>
+    </nb-accordion-item-header>
+    <nb-accordion-item-body>
+      <nb-select placeholder="None"
+                 [fullWidth]="true"
+                 [(selected)]="selectedDateFilter.type"
+                 (selectedChange)="selectFilter($event)">
+        <nb-option [value]="null">None</nb-option>
+        <nb-option *ngFor="let amount of filterOptions" [value]="amount.type">
+          {{amount.title}}
+        </nb-option>
+      </nb-select>
+
+      <ng-container *ngIf="selectedDateFilter.type">
+        <div *ngIf="selectedDateFilter.type === 'between'" class="between">
+          <div class="mt-2 mb-1">
+            <nb-form-field>
+              <input type="date" [(ngModel)]="selectedDateFilter.value_from" nbInput fullWidth status="basic"
+                     placeholder="Value">
+            </nb-form-field>
+          </div>
+          <div class="and">
+            AND
+          </div>
+          <div>
+            <input type="date" [(ngModel)]="selectedDateFilter.value_to" class="mt-1" nbInput fullWidth status="basic"
+                   placeholder="Value">
+          </div>
+        </div>
+
+        <div *ngIf="selectedDateFilter.type !== 'between'">
+          <input type="date" [(ngModel)]="this.selectedDateFilter.value_from" class="mt-2" nbInput fullWidth
+                 status="basic" placeholder="Value">
+        </div>
+
+        <div *ngIf="dateError" class="text-danger small">{{dateError}}</div>
+
+      </ng-container>
+
+    </nb-accordion-item-body>
+  </nb-accordion-item>
+</nb-accordion>

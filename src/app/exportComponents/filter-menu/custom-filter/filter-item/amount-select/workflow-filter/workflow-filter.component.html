@@ -1,0 +1,31 @@
+<div class="workflow-pill" [nbPopover]="templateRef"
+     (click)="beforeOpenPopOver()"
+     nbPopoverPlacement="bottom"
+     nbPopoverTrigger="click">
+  {{ getWorkflowName(item?.value) }}
+  <nb-icon icon="chevron-down-outline"></nb-icon>
+</div>
+
+<ng-template #templateRef>
+  <nb-card size="medium" class="mb-0 p-1" style="max-height: 416px; min-width: 400px">
+    <nb-card-body class="mb-1 p-0">
+      <nb-form-field class="mb-2">
+        <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+        <input
+          #textSearch
+          nbInput
+          fullWidth
+          [formControl]="searchControl"
+          placeholder="Search workflow"
+          class="form-control border checkboxSearch"
+          type="text">
+      </nb-form-field>
+
+      <div class="content-selection">
+        <div *ngFor="let workflow of filterWorkflows" class="item">
+          <p class="mb-0 checkboxLabel" (click)="item.value = workflow.id;onWorkflowSelect()" [class.selected]="item?.value === workflow.id">{{workflow.name}}</p>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

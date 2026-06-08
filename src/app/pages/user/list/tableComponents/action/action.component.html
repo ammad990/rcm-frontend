@@ -1,0 +1,7 @@
+<div class="d-flex justify-content-end">
+  <nb-icon *ngIf="userAdmin && !rowData.deleted_at;" pack="eva" icon="trash-2-outline" (click)="onDelete.emit(rowData)"></nb-icon>
+<!--  <ng-template #deactivate>-->
+<!--&lt;!&ndash;    <nb-icon pack="eva" icon="checkmark-circle-2-outline" ngxTooltip="Activate user" (click)="onActivate.emit(rowData)"></nb-icon>&ndash;&gt;-->
+<!--  </ng-template>-->
+  <nb-icon pack="eva" icon="edit-outline" (click)="onEdit.emit(rowData)" class="ml-3"></nb-icon>
+</div>

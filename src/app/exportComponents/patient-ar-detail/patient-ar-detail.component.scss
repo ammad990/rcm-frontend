@@ -1,0 +1,335 @@
+.move-right {
+  min-width: 250px;
+  float: right;
+  right: 10px;
+  position: absolute;
+}
+
+.wf-settings {
+  vertical-align:top;
+  padding-top:10px;
+}
+
+::ng-deep .option-list {
+  max-height: 345px !important;
+}
+
+::ng-deep .color-label {
+  padding: 5px !important;
+}
+.wf-label-width {
+  width: 115px;
+}
+.search-field-m {
+  height: auto !important;
+}
+.w-285 {
+  width: 285px;
+}
+.wf-bucket-area {
+  margin-top: -5px;
+  padding-left: 3rem !important;
+}
+.mnw-900 {
+  min-width: 900px;
+}
+.wf-row-ml {
+  margin-left: 0.15rem !important;
+}
+.icon-height-1 {
+  height: 1rem !important;
+}
+
+.scroll-y-only {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.vh-height {
+  max-height: 90vh;
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  height: auto;
+  overflow: hidden;
+}
+
+.modal-headers {
+  flex-shrink: 0;
+  .line-height-1 {
+    line-height: 1rem !important;
+  }
+  .copy-link-text {
+    color: #4065f6;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    &:hover {
+      cursor: pointer;
+    }
+    .v-align-top {
+      vertical-align: text-top !important;
+    }
+  }
+}
+
+.modal-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px;
+  min-height: 0;
+  border: none;
+}
+
+.tbl-patient-ar {
+  tr td:nth-child(1) {
+    font-weight: 400;
+    font-size: 13px !important;
+  }
+  
+  /* Apply styles to the second <td> in every <tr> */
+  tr td:nth-child(2) {
+    font-weight: 700;
+    font-size: 14px !important;
+  }
+}
+.wf-title {
+  font-weight: 400;
+  font-size: 13px !important;
+}
+.copy-icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  color:#5371a7;
+  cursor:pointer;
+  display:inline-block;
+}
+::ng-deep {
+  .tblPatientAR table {
+    width: 100% !important;
+    min-height: 140px !important;
+    border: 1px solid #d5d9e0;
+    th,td {
+      border: 1px solid #d5d9e0;
+    }
+    tbody tr.selected {
+      background-color: transparent !important;
+    }
+    tbody tr:hover {
+      background-color: #f4f8ff !important;
+    }
+  }
+  .tblPatientAR {
+    &.hideColumn {
+      @for $i from 1 through 50 {
+        &-#{$i} {
+          td:nth-child(#{$i}),th:nth-child(#{$i}) {
+            & {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+    &.setColumnWidth {
+      @for $i from 1 through 50 {
+        &-#{$i} {
+          td:nth-child(#{$i}),th:nth-child(#{$i}) {
+            & {
+              width: 300px !important;
+              min-width: 300px !important;
+              max-width: 300px !important;
+            }
+          }
+        }
+      }
+    }
+
+    tbody tr td, thead tr th {
+      &.col- {
+        &resident {
+          width: 261px;
+          max-width: 261px;
+          min-width: 261px;
+        }
+        &payer_desc {
+          width: 300px !important;
+          max-width: 300px !important;
+          min-width: 300px !important;
+        }
+        &workflow {
+          width: 209px;
+          max-width: 209px;
+          min-width: 209px;
+        }
+        &payer_type {
+          width: 220px !important;
+          max-width: 220px !important;
+          min-width: 220px !important;
+        }
+        &workflow_status {
+          width: 160px;
+          max-width: 160px;
+          min-width: 160px;
+        }
+        &total {
+          width: 210px !important;
+          max-width: 210px !important;
+          min-width: 210px !important;
+        }
+        &admit_date {
+          width: 150px;
+          max-width: 150px;
+          min-width: 150px;
+        }
+        &discharged_date {
+          width: 150px;
+          max-width: 150px;
+          min-width: 150px;
+        }
+        &current {
+          width: 210px !important;
+          max-width: 210px !important;
+          min-width: 210px !important;
+        }
+        $bucket-width: 210px !important;
+        $bucket-count: 24;
+
+        @for $i from 30 through 690 {
+          &bucket_#{$i} {
+            width: $bucket-width;
+            max-width: $bucket-width;
+            min-width: $bucket-width;
+          }
+        }
+      }
+    }
+
+    .cell-mgn {
+      &.current {
+        width: 100% !important;
+      }
+    }
+  }
+
+ .wf-bucket-area-patient-detail {
+  .workflow-names {
+      min-width: 180px !important;
+      max-width: 180px !important;
+    }
+  }
+  .spinnerBgTransparent nb-spinner {
+    align-items: center;
+    top: 20px !important;
+  }
+}
+.width-1200 {
+  max-width: 1200px;
+}
+
+.tblFooterCustom {
+  thead tr {
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+    th {
+      background-color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #000;
+      font-family: Open Sans, sans-serif;
+      border: 1px solid #d5d9e0;
+      padding: 0.5em 1em;
+      border-top: 0;
+      &.customTotal {
+        min-width: 130px !important;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .arPageTableBlock {
+    ::ng-deep {
+      .customTable {
+        tbody tr td, thead tr th {
+          &.col- {
+            &resident {
+              width: 261px;
+              max-width: 261px;
+              min-width: 261px;
+            }
+            &payer_desc {
+              width: 306px !important;
+              max-width: 306px !important;
+              min-width: 306px !important;
+            }
+            &workflow {
+              width: 209px;
+              max-width: 209px;
+              min-width: 209px;
+            }
+            &payer_type {
+              width: 226px !important;
+              max-width: 226px !important;
+              min-width: 226px !important;
+            }
+            &workflow_status {
+              width: 160px;
+              max-width: 160px;
+              min-width: 160px;
+            }
+            &total {
+              width: 216px !important;
+              max-width: 216px !important;
+              min-width: 216px !important;
+              text-align: right;
+            }
+            &insurance {
+              width: 306px !important;
+              max-width: 306px !important;
+              min-width: 306px !important;
+              text-align: right;
+            }
+            &admit_date {
+              width: 150px;
+              max-width: 150px;
+              min-width: 150px;
+            }
+            &discharged_date {
+              width: 150px;
+              max-width: 150px;
+              min-width: 150px;
+            }
+            &current {
+              width: 216px !important;
+              max-width: 216px !important;
+              min-width: 216px !important;
+            }
+            $bucket-width: 216px !important;
+            $bucket-count: 24;
+  
+            @for $i from 30 through 690 {
+              &bucket_#{$i} {
+                width: $bucket-width;
+                max-width: $bucket-width;
+                min-width: $bucket-width;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .ar-total-col {
+    font-weight: 600 !important;
+  }
+}
+.no-border {
+  border:none !important;
+}

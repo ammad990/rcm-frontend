@@ -1,0 +1,22 @@
+.popoverBlock {
+  padding: 10px;
+  max-width: 500px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.help-icon {
+  color: gray !important;
+}
+
+.popoverBodyBlock {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.popover-task-subtitle {
+  color: #6c757d;
+  padding-top: 3px;
+  font-size: 0.8rem;
+}

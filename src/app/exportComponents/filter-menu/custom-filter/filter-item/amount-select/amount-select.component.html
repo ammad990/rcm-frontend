@@ -1,0 +1,74 @@
+<div class="d-flex" style="gap: 10px">
+  <div style="min-width: 200px">
+    <nb-select fullWidth placeholder="Select One from the list"
+               [(selected)]="item.condition"
+               (selectedChange)="onChange()">
+      <nb-option value="greater_than">Greater than</nb-option>
+      <nb-option value="less_than">Less than</nb-option>
+      <nb-option value="between">Between</nb-option>
+      <nb-option value="equals">Equals</nb-option>
+      <nb-option value="does_not_equal">Does not equal</nb-option>
+      <nb-option value="color_is">Color is</nb-option>
+      <nb-option value="color_is_not">Color is not</nb-option>
+      <nb-option value="by_bucket_workflow" *ngIf="item.column !== 'total'">By Workflow</nb-option>
+      <nb-option value="by_balance_workflow" *ngIf="item.column === 'total'">By Workflow</nb-option>
+    </nb-select>
+    <div *ngIf="hasError('condition')" class="text-error">{{ hasError('condition').condition }}</div>
+  </div>
+  <div *ngIf="item?.condition === 'between'">
+    <div>
+      <input type="number" nbInput [(ngModel)]="item.value[0]" min="0" (input)="onInput()">
+      <input type="number" nbInput [(ngModel)]="item.value[1]" min="0" (input)="onInput()">
+    </div>
+    <div *ngIf="hasError('value')" class="text-error">
+      {{ hasError('value').value }}
+    </div>
+  </div>
+  <div
+    *ngIf="item?.condition !== 'between' && item?.condition !== 'color_is' && item?.condition !== 'color_is_not' && item?.condition !== 'by_bucket_workflow' && item?.condition !== 'by_balance_workflow'">
+    <input type="number" nbInput [(ngModel)]="item.value"
+           (input)="onInput()"
+           [status]="hasError('value') ? 'danger' : 'basic'">
+    <div *ngIf="hasError('value')" class="text-error">
+      {{ hasError('value').value }}
+    </div>
+  </div>
+
+  <div *ngIf="item?.condition === 'color_is' || item?.condition === 'color_is_not'">
+    <ngx-color-label readonly="true" label="Select Color"
+                     [bucketColor]="item.value"
+                     [colorList]="colorList"
+                     [showResetButton]="true"
+                     (onChangeColorLabel)="onChangeColorLabel($event)">
+      <ng-template>
+        <div *ngIf="!item.value" class="color-pill">
+          <strong>Select Color</strong>
+        </div>
+
+        <div *ngIf="item.value"
+             [style]="{'background-color': item.value}"
+             class="color-pill">
+          <span class="color-content" [ngClass]="{'color-content--dark': !colorLabelService.hexIsDask(item.value) }">
+            {{ getColorLabel(item.value)?.label }}
+          </span>
+        </div>
+      </ng-template>
+    </ngx-color-label>
+    <div *ngIf="!getColorLabel(item.value) && item.value" class="text-error">This color is no longer in use. Pick a new
+      color, or delete this filter
+    </div>
+  </div>
+
+  <div *ngIf="item?.condition === 'by_bucket_workflow'">
+
+    <ngx-custom-filter-workflow [workflows]="workflows" workflowType="Bucket"
+                                [item]="item"></ngx-custom-filter-workflow>
+  </div>
+
+  <div *ngIf="item?.condition === 'by_balance_workflow'">
+    <ngx-custom-filter-workflow [workflows]="workflows" workflowType="Balance"
+                                [item]="item"></ngx-custom-filter-workflow>
+
+  </div>
+
+</div>

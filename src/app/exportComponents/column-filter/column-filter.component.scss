@@ -1,0 +1,21 @@
+button {
+  &.btn-filter {
+    &:focus {
+      position: relative !important;
+    }
+
+    .icon-indicate {
+      font-size: 1.4rem;
+
+      &.filterOrSort {
+        font-size: 1rem;
+      }
+    }
+
+  }
+
+}
+.column-filter-card {
+  max-height: 60vh;
+  overflow: auto;
+}

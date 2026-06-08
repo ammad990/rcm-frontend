@@ -1,0 +1,32 @@
+.arDashboardHeader {
+  font-size: 14px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  p {
+    font-size: 14px!important;
+    color: #222b45;
+    font-family: Open Sans, sans-serif;
+    font-weight: 600;
+  }
+}
+.dashboardArTotal {
+  min-height: 120px;
+  nb-card {
+    width: 400px;
+    min-width: 250px;
+    nb-card-body {
+      flex: none;
+      display: flex;
+      min-height: 60px;
+      align-items: end;
+
+      h2 {
+        font-size: 1.75rem;
+      }
+    }
+  }
+  .equally {
+    font-size: 30px;
+  }
+}

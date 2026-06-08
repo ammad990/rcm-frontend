@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-end">
+  <div>
+    <ngx-column-filter
+      [itemType]="column?.id"
+      [columnName]="'admit_date'"
+      [selectedSortingItem]="sorted"
+      [sortingElements]="sortingElements"
+      (onSorting)="onSortSet($event.type)"
+      [showDateFilter]="showDateFilter"
+      [showBlankOption]="showBlankOption"
+      [selectedDateFilter]="dateFilter"
+      [choiceDates]="availableAdmitDates"
+      [selectedChoiceDate]="selectedAdmitDates"
+      [previousChoiceDates]="selectedAdmitDates"
+      (onDateFilterEmit)="onDateFilter($event)"
+      (onClearFilter)="onClearFilter($event)"
+    ></ngx-column-filter>
+  </div>
+
+</div>

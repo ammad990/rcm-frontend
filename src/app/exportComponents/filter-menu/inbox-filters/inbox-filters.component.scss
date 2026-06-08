@@ -1,0 +1,19 @@
+.task-item {
+  padding: 15px 10px 15px 55px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 15px;
+  color: #222b45;
+  border-bottom: none;
+  cursor: pointer;
+  transition: all 0.5s;
+  position: relative;
+
+  &:hover {
+    background-color: #eff1f7;
+  }
+  &.active {
+    background-color: #f2f6ff;
+  }
+}

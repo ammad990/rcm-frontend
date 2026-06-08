@@ -1,0 +1,86 @@
+<nb-card class="save-popup">
+  <nb-card-header class="pad-bottom-0">
+    <div class="d-flex justify-content-end custom-alignment">
+      <button nbTooltip="Close" nbButton size="medium" status="basic" class="no-bg">
+        <nb-icon pack="eva" icon="close" class="close-color" (click)="onClosePopup()"></nb-icon>
+      </button>
+    </div>
+    <p class="task_heading">
+      <b>TEST TRIGGER</b>
+    </p>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="task_description">
+      <b>Select a {{workflowItem.report['name']}} report with which to test this Trigger.</b>
+    </p>
+    <p class="task_description"> This will show you a preview of which {{commonFunctions.getAttachedTo(workflowItem.attached_to)}} will have a workflow triggered for them, based on the current trigger criteria. You can then edit the criteria, to make sure it triggers for the right {{commonFunctions.getAttachedTo(workflowItem.attached_to)}} </p>
+    <p class="task_description"> (This will not actually trigger the workflow.) </p>
+    <!-- UPLOAD BUTTON SECTION -->
+    <div class="d-flex justify-content-between upload-design upload-padding bottom-18" *ngIf="!uploading && testFileId ===0">
+      <div class="upload-section">
+        <p class="upload-option">Option 1</p>
+        <p class="upload-heading"><b>Upload a report</b></p>
+        <p class="upload-text">Run {{workflowItem.report['name']}} report in {{workflowItem.report['site']}}. Then upload it here.</p>
+      </div>
+      <div></div>
+      <div class="upload-button mr-top-3">
+        <p>
+          <button nbButton status="primary" class="saveButton" (click)="uploadFile.click()">CHOOSE FILE </button>
+          <input #uploadFile type="file" class="attachFileInput" style="display:none" (change)="onUploadFile($event)">
+        </p>
+        <p>
+          <span class="size-limit">Max file size: 100Kb</span>
+        </p>
+      </div>
+    </div>
+    <!-- SHOW PROGRESS SECTION -->
+    <div class="upload-design upload-padding bottom-18" *ngIf="(uploading && testFileId ===0)">
+      <p class="upload-filename"><b>Uploading {{filename}}</b></p>
+        <p class="upload-text">File uploading</p>
+        <br>
+      <div class="progress-wrap">
+      <nb-progress-bar [value]="uploadProgress" status="success"></nb-progress-bar>
+
+    </div>
+    <span class="ms-3">
+        <span class="px-2 text-loaded font-weight-bold">{{ uploadProgress }}% Loaded</span>
+        <span class="pl-1 pr-2 h-100">
+          <img class="image-loaded" src="./assets/images/close_circle.svg" (click)="cancelUpload()">
+        </span>
+      </span>
+    </div>
+    <!-- SHOW SUCCESS SECTION -->
+    <div class="upload-design upload-padding bottom-18" *ngIf="!uploading && testFileId > 0">
+      <p class="upload-filename file-success"><b>File uploaded Successfully
+        <nb-icon pack="eva" icon="checkmark-circle-2-outline"
+        ></nb-icon></b></p>
+        <p class="upload-text">{{filename}}</p>
+    </div>
+    <!-- CHOOSE FILE SECTION -->
+    <div class="d-flex justify-content-between upload-design upload-padding">
+      <div class="upload-section">
+        <p class="upload-option">Option 2</p>
+        <p class="upload-heading"><b>Select an existing {{workflowItem.report['name']}} report</b></p>
+        <p class="history-text">Select a historical report that we have run automatically in {{workflowItem.report['site']}}.</p>
+      </div>
+      <div class="upload-button select-report-mr">
+        <p>
+          <nb-select placeholder="Select Report" class="upload-select" size="small"
+          [(selected)]="selectedReportId"
+          (selectedChange)="onSelectedChange($event)"
+          >
+            <nb-option *ngFor="let report of reports" value="{{report.id}}">{{cleanFilename(report.file_name)}}</nb-option>
+
+          </nb-select>
+        </p>
+      </div>
+    </div>
+  </nb-card-body>
+  <nb-card-footer class="mb-10 no-border">
+    <button nbButton nbButton status="primary"
+    class="saveButton position-right mtop-0"
+    [disabled]="selectedReportId == 0"
+    (click)="onTestTriggerBtn()"
+    >TEST TRIGGER</button>
+  </nb-card-footer>
+</nb-card>

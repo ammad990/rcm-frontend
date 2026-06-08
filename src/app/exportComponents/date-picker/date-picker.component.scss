@@ -1,0 +1,62 @@
+.labelWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 3px;
+  border: 1px solid #cbd1da;
+  &:hover {
+    background: #9e9e9e2e;
+  }
+}
+.colorPickerLabel {
+  width: 24px;
+  height: 6px;
+  border: 1px solid #cbd1da;
+}
+.colorPickerItem {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 9px 15px;
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.11);
+  color: transparent;
+
+  &.checked {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background-image: url('/assets/images/checkmark.svg');
+      transform: translate(-50%, -50%);
+      display: block;
+      width: 18px;
+      height: 18px;
+      //mix-blend-mode: exclusion;
+    }
+
+    &--dark {
+      @extend .checked;
+      &::before {
+        background-image: url('/assets/images/checkmark-dark.svg');
+      }
+    }
+  }
+}
+.noFillIcon {
+  &.checked {
+    border: 1px solid #0056b3;
+    border-radius: 5px;
+    background: rgba(0, 86, 179, 0.1);
+
+  }
+}
+
+.w-340 {
+  width: 345px;
+}

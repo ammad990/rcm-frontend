@@ -1,0 +1,19 @@
+<div class="d-flex justify-content-center position-relative">
+  <div *ngIf="showDate">
+    <p class="mb-0 text-center" style="font-size: 11px; color: #848484;">
+      {{showDate | date: "MMM ’yy" }}
+      <span *ngIf="showPlus">+</span>
+    </p>
+  </div>
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [selectedSortingItem]="sorted"
+    [sortingElements]="sortingElements"
+    [showAmountFilter]="showAmountFilter"
+    (onAmountFilterEmit)="onAmountFilter($event)"
+    [selectedAmountFilter]="amountFilter"
+    (onClearFilter)="onClearFilter($event)"
+    (onSorting)="onSortSet($event.type)">
+
+  </ngx-column-filter>
+</div>

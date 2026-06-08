@@ -1,0 +1,27 @@
+<div>
+    <h5 class="py-3 ">The owner of this task is:</h5>
+
+    <div class="d-flex pr-2 justify-content-between ">
+        <div class="d-flex w-100">
+          <nb-select [(selected)]="selectedUserModel" (selectedChange)="saveUser()" class="mr-2 w-100 full-width"  placeholder="Select User">
+            <nb-option [value]="user.id" *ngFor="let user of users" (click)="$event.stopPropagation()">
+              {{user.first_name}} {{user.last_name}}
+            </nb-option>
+          </nb-select>
+
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <ul class="p-3">
+            <li> The User must <b> have access to the Facility that the Task is associated with.</b> If not, the User will not be able to access the task Assigned to them;</li>
+        </ul>
+        <hr>
+        <ul class="mt-3 p-3">
+            <li> An <b>Admin</b> user has access to all <b>Facilities</b>. so you can safely choose an Admin to be the Task Owner</li>
+            <li> A <b>Staff</b> user <b>only has access to facilities assigned to them on the <a [routerLink]="['/pages/users']"target="_blank">Users page</a></b>
+            Therefore check on the <a [routerLink]="['/pages/users']"target="_blank">Users Page</a> that they have the correct access</li>
+            <li>If you update the User it will only affect newly created Tasks going forward. (Existing tasks will stay with the original user. You can Bulk Update them on the Task Inbox.)</li>
+        </ul>
+    </div>
+</div>

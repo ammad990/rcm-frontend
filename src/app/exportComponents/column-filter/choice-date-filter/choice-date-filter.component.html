@@ -1,0 +1,71 @@
+<nb-card class="checklist mb-0" *ngIf="choiceDates.length > 0">
+
+  <div class="choice-dates">
+    <ol>
+      <li>
+        <div class="d-flex align-items-center ml-21px">
+          <nb-checkbox status="basic" [(checked)]="selectAll"
+                       (checkedChange)="ckBoxSelectAll($event)">
+            Select All
+          </nb-checkbox>
+        </div>
+      </li>
+    </ol>
+
+    <ol *ngIf="hasNullChoiceDates()">
+      <li>
+        <div class="d-flex align-items-center ml-21px">
+          <nb-checkbox status="basic" [checked]="selectedDate.includes('null')"
+                       (checkedChange)="onBlankCheck()">
+            (Blank)
+          </nb-checkbox>
+        </div>
+      </li>
+    </ol>
+
+    <ol *ngFor="let year of dateHierarchy">
+      <li>
+        <div class="d-flex align-items-center">
+          <nb-icon (click)="year.isOpen = !year.isOpen"
+                   [ngStyle]="{'transform': year.isOpen ? 'rotate(90deg)' : 'rotate(0deg)'}"
+                   icon="chevron-right-outline"></nb-icon>
+          <nb-checkbox status="basic"
+                       [indeterminate]="isAnyDateSelectedOfYear(year) && !isAllDateSelectedOfYear(year)"
+                       [checked]="isAllDateSelectedOfYear(year)"
+                       (checkedChange)="onCheckedYear(year)">
+            {{year.year }}
+          </nb-checkbox>
+        </div>
+        <ol [ngStyle]="{'display': year.isOpen ? 'block' : 'none'}">
+          <div *ngIf="year.isOpen">
+            <li *ngFor="let month of year.months">
+              <div class="d-flex align-items-center">
+                <nb-icon (click)="month.isOpen = !month.isOpen"
+                         [ngStyle]="{'transform': month.isOpen ? 'rotate(90deg)' : 'rotate(0deg)'}"
+                         icon="chevron-right-outline"></nb-icon>
+                <nb-checkbox status="basic" indeterminate
+                             (checkedChange)="onCheckedMonth(month)"
+                             [indeterminate]="isAnyDateSelectedOfMonth(month)  && !isAllDateSelectedOfMonth(month)"
+                             [checked]="isAllDateSelectedOfMonth(month)"
+                >
+                  {{month.monthName}}
+                </nb-checkbox>
+              </div>
+              <ol [ngStyle]="{'display': month.isOpen ? 'block' : 'none'}">
+                <div *ngIf="month.isOpen">
+                  <li *ngFor="let day of month.days" style="margin-left: 40px">
+                    <nb-checkbox status="basic" [checked]="day.selected"
+                                 (checkedChange)="onCheckedDay(day)">
+                      {{day.day}}
+                    </nb-checkbox>
+                  </li>
+              </div>
+              </ol>
+            </li>
+        </div>
+        </ol>
+      </li>
+    </ol>
+  </div>
+
+</nb-card>

@@ -1,0 +1,84 @@
+.owner-column {
+  .user-icon {
+    width: 30px;
+    height: 30px;
+    line-height: 30px!important;
+    background-color: #00d68f;
+    border-radius: 50%;
+    font-weight: bold;
+    margin: 0 auto;
+    padding: 0!important;
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+  .bolt {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+::ng-deep {
+  .createdby-popover {
+    nb-popover {
+      border: none !important;
+      box-shadow: none !important;
+
+      nb-card-body {
+        background: #000000;
+        border-radius: 4px;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1rem;
+        padding: 0.5rem 1rem;
+      }
+
+      .arrow, .arrow::after {
+        border-bottom: 0.6875rem solid #000000;
+      }
+    }
+  }
+}
+
+.reassign-owner {
+  nb-card-body {
+    padding: 10px 1px!important;
+    .sellTitle {
+      font-size: 13px;
+      margin-bottom: 5px;
+      padding-left: 3px;
+    }
+    &.assignOwnerRollower {
+      padding: 10px!important;
+    }
+    input {
+      padding-left: 10px;
+      font-size: 13px;
+      padding-right: 1px;
+      border-radius: 3px 0 0 3px;
+      &::placeholder {
+        font-size: 13px;
+      }
+      &:focus {
+        border-color: #00d68f;
+      }
+    }
+    button {
+      border-radius: 0 3px 3px 0;
+    }
+  }
+}
+.inboxSelect {
+  width: 150px;
+  min-width: 150px;
+}
+::ng-deep {
+.owner-column .user-container {
+  display:block !important;
+}
+}
+

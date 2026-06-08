@@ -1,0 +1,193 @@
+<ngx-header-card *ngIf="workflow_builder ==1"></ngx-header-card>
+<main class="body-form">
+  <div class="box-selection">
+    <div class="container-select">
+      <label>Schedule *</label>
+      <nb-select fullWidth [(selected)]="scheduledTypeSelected" (selectedChange)="onSelectionFrequency($event)">
+        <nb-option value="daily">Daily</nb-option>
+        <nb-option value="weekly">Weekly</nb-option>
+        <nb-option value="monthly">Monthly</nb-option>
+        <nb-option value="annually">Annually</nb-option>
+      </nb-select>
+    </div>
+    <div class="container-select" *ngIf="scheduledTypeSelected === 'monthly'">
+      <label>Day of the month *</label>
+      <nb-radio-group [(ngModel)]="typeMonthDays" name="type-month-days">
+        <nb-radio value="flexible">Flexible days</nb-radio>
+        <nb-radio value="specific">Specific days</nb-radio>
+      </nb-radio-group>
+      <nb-select fullWidth [(selected)]="flexibleDaysValue" (selectedChange)="onSelectionFlexibleDays($event)" *ngIf="scheduledTypeSelected === 'monthly' && typeMonthDays === 'flexible'">
+        <nb-option value="first">First day of the month</nb-option>
+        <nb-option value="first_business">First business day of the month</nb-option>
+        <nb-option value="last">Last day of the month</nb-option>
+        <nb-option value="last_business">Last business day of the month</nb-option>
+      </nb-select>
+      <nb-select fullWidth *ngIf="scheduledTypeSelected === 'monthly' && typeMonthDays === 'specific'" multiple [(ngModel)]="specificDays.value" (ngModelChange)="onSelectionSpecificDays($event)" >
+        <nb-option value="1">1</nb-option>
+        <nb-option value="2">2</nb-option>
+        <nb-option value="3">3</nb-option>
+        <nb-option value="4">4</nb-option>
+        <nb-option value="5">5</nb-option>
+        <nb-option value="6">6</nb-option>
+        <nb-option value="7">7</nb-option>
+        <nb-option value="8">8</nb-option>
+        <nb-option value="9">9</nb-option>
+        <nb-option value="10">10</nb-option>
+        <nb-option value="11">11</nb-option>
+        <nb-option value="12">12</nb-option>
+        <nb-option value="13">13</nb-option>
+        <nb-option value="14">14</nb-option>
+        <nb-option value="15">15</nb-option>
+        <nb-option value="16">16</nb-option>
+        <nb-option value="17">17</nb-option>
+        <nb-option value="18">18</nb-option>
+        <nb-option value="19">19</nb-option>
+        <nb-option value="20">20</nb-option>
+        <nb-option value="21">21</nb-option>
+        <nb-option value="22">22</nb-option>
+        <nb-option value="23">23</nb-option>
+        <nb-option value="24">24</nb-option>
+        <nb-option value="25">25</nb-option>
+        <nb-option value="26">26</nb-option>
+        <nb-option value="27">27</nb-option>
+        <nb-option value="28">28</nb-option>
+        <nb-option value="29">29</nb-option>
+        <nb-option value="30">30</nb-option>
+        <nb-option value="31">31</nb-option>
+      </nb-select>
+    </div>
+    <div class="container-select" *ngIf="scheduledTypeSelected === 'annually'">
+      <label>Month *</label>
+      <nb-select fullWidth [(selected)]="monthSelected" (selectedChange)="onSelectionMonth($event)">
+        <nb-option value="january">January</nb-option>
+        <nb-option value="february">February</nb-option>
+        <nb-option value="march">March</nb-option>
+        <nb-option value="april">April</nb-option>
+        <nb-option value="may">May</nb-option>
+        <nb-option value="june">June</nb-option>
+        <nb-option value="july">July</nb-option>
+        <nb-option value="august">August</nb-option>
+        <nb-option value="september">September</nb-option>
+        <nb-option value="october">October</nb-option>
+        <nb-option value="november">November</nb-option>
+        <nb-option value="december">December</nb-option>
+      </nb-select>
+    </div>
+    <div class="container-select" *ngIf="scheduledTypeSelected === 'annually'">
+      <label>Day of the month *</label>
+      <nb-select fullWidth [(selected)]="dayMonthSelected" (selectedChange)="onSelectionDayMonth($event)">
+        <nb-option value="1">1</nb-option>
+        <nb-option value="2">2</nb-option>
+        <nb-option value="3">3</nb-option>
+        <nb-option value="4">4</nb-option>
+        <nb-option value="5">5</nb-option>
+        <nb-option value="6">6</nb-option>
+        <nb-option value="7">7</nb-option>
+        <nb-option value="8">8</nb-option>
+        <nb-option value="9">9</nb-option>
+        <nb-option value="10">10</nb-option>
+        <nb-option value="11">11</nb-option>
+        <nb-option value="12">12</nb-option>
+        <nb-option value="13">13</nb-option>
+        <nb-option value="14">14</nb-option>
+        <nb-option value="15">15</nb-option>
+        <nb-option value="16">16</nb-option>
+        <nb-option value="17">17</nb-option>
+        <nb-option value="18">18</nb-option>
+        <nb-option value="19">19</nb-option>
+        <nb-option value="20">20</nb-option>
+        <nb-option value="21">21</nb-option>
+        <nb-option value="22">22</nb-option>
+        <nb-option value="23">23</nb-option>
+        <nb-option value="24">24</nb-option>
+        <nb-option value="25">25</nb-option>
+        <nb-option value="26">26</nb-option>
+        <nb-option value="27">27</nb-option>
+        <nb-option value="28">28</nb-option>
+        <nb-option value="29">29</nb-option>
+        <nb-option value="30">30</nb-option>
+        <nb-option value="31">31</nb-option>
+      </nb-select>
+    </div>
+    <div class="container-select" *ngIf="scheduledTypeSelected === 'weekly'">
+      <label>Day of the week *</label>
+      <nb-select fullWidth multiple [(ngModel)]="scheduledWeekDaySelected.value" (ngModelChange)="onSelectionChangeWeekly($event)" >
+        <nb-option value="monday">Monday</nb-option>
+        <nb-option value="tuesday">Tuesday</nb-option>
+        <nb-option value="wednesday">Wednesday</nb-option>
+        <nb-option value="thursday">Thursday</nb-option>
+        <nb-option value="friday">Friday</nb-option>
+        <nb-option value="saturday">Saturday</nb-option>
+        <nb-option value="sunday" >Sunday</nb-option>
+      </nb-select>
+    </div>
+    <div class="container-select time-of-day">
+      <label>
+        Time of the day *
+        <nb-icon
+          icon="info-outline"
+          nbTooltipPlacement="right"
+          nbTooltip="The time displayed is in your local timezone.  If you have teammates in other timezones, they will see the scheduled time below adjusted for their timezone."
+        ></nb-icon>
+      </label>
+      <nb-form-field class="hour-select">
+        <nb-icon nbPrefix icon="clock-outline" class="clock-icon"></nb-icon>
+        <nb-select fullWidth  [(selected)]="scheduledTimeSelected" (selectedChange)="onSelectionTime($event)">
+          <nb-option value="00:00 AM">00:00 AM</nb-option>
+          <nb-option value="00:30 AM">00:30 AM</nb-option>
+          <nb-option value="01:00 AM">01:00 AM</nb-option>
+          <nb-option value="01:30 AM">01:30 AM</nb-option>
+          <nb-option value="02:00 AM">02:00 AM</nb-option>
+          <nb-option value="02:30 AM">02:30 AM</nb-option>
+          <nb-option value="03:00 AM">03:00 AM</nb-option>
+          <nb-option value="03:30 AM">03:30 AM</nb-option>
+          <nb-option value="04:00 AM">04:00 AM</nb-option>
+          <nb-option value="04:30 AM">04:30 AM</nb-option>
+          <nb-option value="05:00 AM">05:00 AM</nb-option>
+          <nb-option value="05:30 AM">05:30 AM</nb-option>
+          <nb-option value="06:00 AM">06:00 AM</nb-option>
+          <nb-option value="06:30 AM">06:30 AM</nb-option>
+          <nb-option value="07:00 AM">07:00 AM</nb-option>
+          <nb-option value="07:30 AM">07:30 AM</nb-option>
+          <nb-option value="08:00 AM">08:00 AM</nb-option>
+          <nb-option value="08:30 AM">08:30 AM</nb-option>
+          <nb-option value="09:00 AM">09:00 AM</nb-option>
+          <nb-option value="09:30 AM">09:30 AM</nb-option>
+          <nb-option value="10:00 AM">10:00 AM</nb-option>
+          <nb-option value="10:30 AM">10:30 AM</nb-option>
+          <nb-option value="11:00 AM">11:00 AM</nb-option>
+          <nb-option value="11:30 AM">11:30 AM</nb-option>
+          <nb-option value="12:00 PM">12:00 PM</nb-option>
+          <nb-option value="12:30 PM">12:30 PM</nb-option>
+          <nb-option value="01:00 PM">01:00 PM</nb-option>
+          <nb-option value="01:30 PM">01:30 PM</nb-option>
+          <nb-option value="02:00 PM">02:00 PM</nb-option>
+          <nb-option value="02:30 PM">02:30 PM</nb-option>
+          <nb-option value="03:00 PM">03:00 PM</nb-option>
+          <nb-option value="03:30 PM">03:30 PM</nb-option>
+          <nb-option value="04:00 PM">04:00 PM</nb-option>
+          <nb-option value="04:30 PM">04:30 PM</nb-option>
+          <nb-option value="05:00 PM">05:00 PM</nb-option>
+          <nb-option value="05:30 PM">05:30 PM</nb-option>
+          <nb-option value="06:00 PM">06:00 PM</nb-option>
+          <nb-option value="06:30 PM">06:30 PM</nb-option>
+          <nb-option value="07:00 PM">07:00 PM</nb-option>
+          <nb-option value="07:30 PM">07:30 PM</nb-option>
+          <nb-option value="08:00 PM">08:00 PM</nb-option>
+          <nb-option value="08:30 PM">08:30 PM</nb-option>
+          <nb-option value="09:00 PM">09:00 PM</nb-option>
+          <nb-option value="09:30 PM">09:30 PM</nb-option>
+          <nb-option value="10:00 PM">10:00 PM</nb-option>
+          <nb-option value="10:30 PM">10:30 PM</nb-option>
+          <nb-option value="11:00 PM">11:00 PM</nb-option>
+          <nb-option value="11:30 PM">11:30 PM</nb-option>
+        </nb-select>
+      </nb-form-field>
+    </div>
+  </div>
+  <button *ngIf="workflow_builder ==1" nbButton status="primary" size="medium" class="next-step" (click)="nextStep()">
+    Next step
+    <nb-icon icon="chevron-right-outline" pack="eva"></nb-icon>
+  </button>
+
+</main>

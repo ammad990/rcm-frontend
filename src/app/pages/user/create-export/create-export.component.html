@@ -1,0 +1,584 @@
+
+<nb-card class="vh-height mb-0 pt-0 border-0 overflow-hidden">
+  <nb-card-header class="pt-0">
+    <div class="userHeader">
+      <h2>{{title}} <b *ngIf="userData && userData.deleted_at" class="text-danger" style="font-size: 20px;">(Deactivated)</b></h2>
+    </div>
+  </nb-card-header>
+  <nb-card-body [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="form-inline-group border-bottom" style="width: 99%; border-color: #acacac;">
+        <div class="form-control-group">
+          <label class="label" for="input-first-name"> First name: </label>
+          <input
+            nbInput
+            fullWidth
+            autofocus
+            type="text"
+            formControlName="first_name" id="input-first-name"
+            [readOnly]="!userPermissions && !myself"
+            [status]="userId
+             ? (userForm.get('first_name').invalid  ? 'danger' : 'success')
+             : userForm.get('first_name').touched ? (userForm.get('first_name').invalid  ? 'danger' : 'success') : 'basic'"
+            [attr.aria-invalid]="userForm.get('first_name').invalid && userForm.get('first_name').touched ? true : null"
+          >
+          <ng-template *ngIf="userId; else newUserFirstName">
+            <ng-container *ngIf="userForm.get('first_name').invalid">
+              <p class="error-message" *ngIf="userForm.get('first_name').errors?.required">
+                First name is required!
+              </p>
+            </ng-container>
+          </ng-template>
+          <ng-template #newUserFirstName>
+            <ng-container *ngIf="userForm.get('first_name').invalid && userForm.get('first_name').touched">
+              <p class="error-message" *ngIf="userForm.get('first_name').errors?.required">
+                First name is required!
+              </p>
+            </ng-container>
+          </ng-template>
+
+        </div>
+        <div class="form-control-group">
+          <label class="label" for="input-last-name"> Last name: </label>
+          <input
+            nbInput
+            fullWidth
+            autofocus
+            type="text"
+            formControlName="last_name"
+            id="input-last-name"
+            [readOnly]="!userPermissions && !myself"
+            [status]="userId
+              ? (userForm.get('last_name').invalid  ? 'danger' : 'success')
+              : userForm.get('last_name').touched ? (userForm.get('last_name').invalid  ? 'danger' : 'success') : 'basic'"
+            [attr.aria-invalid]="userForm.get('last_name').invalid && userForm.get('last_name').touched ? true : null"
+          >
+          <ng-template *ngIf="userId; else newUserLastName">
+            <ng-container *ngIf="userForm.get('last_name').invalid">
+              <p class="error-message" *ngIf="userForm.get('last_name').errors?.required">
+                Last name is required!
+              </p>
+            </ng-container>
+          </ng-template>
+          <ng-template #newUserLastName>
+            <ng-container *ngIf="userForm.get('last_name').invalid && userForm.get('last_name').touched">
+              <p class="error-message" *ngIf="userForm.get('last_name').errors?.required">
+                Last name is required!
+              </p>
+            </ng-container>
+          </ng-template>
+
+        </div>
+        <div class="form-control-group">
+          <label class="label position-relative" for="input-email"> Username (email):
+            <nb-icon
+              pack="eva"
+              icon="question-mark-circle-outline"
+              [nbPopover]="infoPopoverEmail"
+              nbPopoverTrigger="hover"
+              nbPopoverPlacement="right"></nb-icon>
+          </label>
+          <input
+            name="email"
+            nbInput
+            fullWidth
+            autofocus
+            type="email"
+            autocomplete="off"
+            formControlName="email"
+            id="input-email"
+            [readOnly]="!userPermissions && !myself"
+            [status]="
+              userId ? (userForm.get('email').invalid  ? 'danger' : 'success') :
+              userForm.get('email').touched ? (userForm.get('email').invalid  ? 'danger' : 'success') : 'basic'"
+            [attr.aria-invalid]="userForm.get('email').invalid && userForm.get('email').touched ? true : null"
+          >
+          <ng-template #infoPopoverEmail>
+            <nb-card class="mb-0 p-1" style="max-width: 500px;">
+              <nb-card-body class="mb-0 p-1">
+                <p><b>Username (email)</b></p>
+                <ul class="d-flex flex-column">
+                  <li>
+                    This is the email that this User will login with.
+                  </li>
+                  <li>
+                    <b>Tip</b>: if this User will be assigned Tasks, then try to <b>use a role-based email</b>,
+                    like <b>BOM</b>&#64;facility.com, <b>instead of a private email</b>, like <b>sally</b>&#64;facility.com.
+                  </li>
+                  <li>
+                    So that if this staff member leaves, you can keep the same email address for this User and in the
+                    Owner rules (e.g. BOM&#64;faciltiy.com), and just update this User's name (e.g. from Sally, to Bob).
+                    You won't need to delete this User and re-assign Tasks.
+                  </li>
+                </ul>
+              </nb-card-body>
+            </nb-card>
+          </ng-template>
+
+          <ng-template *ngIf="userId; else newUserEmail">
+            <ng-container *ngIf="userForm.get('email').invalid">
+              <p class="error-message" *ngIf="userForm.get('email').errors?.required">
+                Email is required!
+              </p>
+              <p class="error-message" *ngIf="userForm.get('email').errors?.pattern">
+                Email should be the real one!
+              </p>
+            </ng-container>
+          </ng-template>
+          <ng-template #newUserEmail>
+            <ng-container *ngIf="userForm.get('email').invalid && userForm.get('email').touched">
+              <p class="error-message" *ngIf="userForm.get('email').errors?.required">
+                Email is required!
+              </p>
+              <p class="error-message" *ngIf="userForm.get('email').errors?.pattern">
+                Email should be the real one!
+              </p>
+            </ng-container>
+          </ng-template>
+
+        </div>
+        <div class="form-control-group">
+          <label class="label" for="input-phone"> Phone (and extension): </label>
+          <input
+            nbInput
+            fullWidth
+            autofocus
+            type="text"
+            formControlName="phone"
+            id="input-phone"
+            [readOnly]="!userPermissions && !myself"
+            [status]="
+              userId
+                ? (userForm.get('phone').invalid  ? 'danger' : 'success')
+                : userForm.get('phone').touched ? (userForm.get('phone').invalid  ? 'danger' : 'success') : 'basic'
+            "
+            [attr.aria-invalid]="userForm.get('phone').invalid && userForm.get('phone').touched ? true : null"
+          >
+          <ng-template *ngIf="userId; else newUserPhone">
+            <ng-container *ngIf="userForm.get('phone').invalid">
+              <p class="error-message" *ngIf="userForm.get('phone').errors?.pattern">
+                Phone number should be at least 10 characters long
+              </p>
+            </ng-container>
+          </ng-template>
+          <ng-template #newUserPhone>
+            <ng-container *ngIf="userForm.get('phone').invalid && userForm.get('email').touched">
+              <p class="error-message" *ngIf="userForm.get('phone').errors?.pattern">
+                Phone number should be at least 10 characters long
+              </p>
+            </ng-container>
+          </ng-template>
+        </div>
+        <div class="form-control-group" *ngIf="!userId">
+          <label class="label" for="input-password"> Password: </label>
+          <input
+            [required]="true"
+            nbInput
+            fullWidth
+            autofocus
+            type="password"
+            autocomplete="new-password"
+            formControlName="password"
+            id="input-password"
+            [status]="userForm.get('password').touched ? (userForm.get('password').invalid  ? 'danger' : 'success') : 'basic'"
+            [attr.aria-invalid]="userForm.get('password').invalid && userForm.get('password').touched ? true : null"
+          >
+          <ng-container *ngIf="userForm.get('password').invalid && userForm.get('password').touched">
+            <p class="error-message" *ngIf="userForm.get('password').errors?.required">
+             Password is required!
+            </p>
+            <p class="error-message" *ngIf="userForm.get('password').errors?.pattern || userForm.get('password').errors.minlength">
+              {{config.passwordPatternError}}
+            </p>
+          </ng-container>
+        </div>
+        <div class="form-control-group" *ngIf="!userId">
+          <label class="label" for="input-confirm-password"> Confirm password: </label>
+          <input
+            [required]="true"
+            nbInput
+            fullWidth
+            autofocus
+            type="password"
+            formControlName="password_confirmation"
+            id="input-confirm-password"
+            [status]="userForm.get('password_confirmation').touched ? (userForm.get('password_confirmation').invalid  ? 'danger' : 'success') : 'basic'"
+            [attr.aria-invalid]="userForm.get('password_confirmation').invalid && userForm.get('password_confirmation').touched ? true : null"
+          >
+          <ng-container *ngIf="userForm.get('password_confirmation').invalid && userForm.get('password_confirmation').touched">
+            <p class="error-message" *ngIf="userForm.get('password_confirmation').errors?.required">
+              Confirm password is required!
+            </p>
+            <p class="error-message" *ngIf="userForm.get('password_confirmation').errors?.mustMatch">
+              Confirm password is not match password field!
+            </p>
+          </ng-container>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-control-group mb-3 pb-3 width-1000"
+
+        >
+          <h3>Website Role</h3>
+          <p>This is the role for using this Workflows website.  It determines what permissions they have on the site.</p>
+
+          <div class="permission-wrapper">
+            <!-- NEW PERMISSIONS AREA -->
+              <div class="form-check form-check-inline">
+                <label class="form-check-label" for="roleAdmin">
+                          <input
+                          class="form-check-input"
+                          type="radio"
+                          formControlName="role_id"
+                          id="roleAdmin" value="2">
+                          <span class="bold role">Admin</span><span class="text-muted"></span>
+                          <nb-icon
+                            pack="eva"
+                            icon="question-mark-circle-outline"
+                            class="info cursor ml-1"
+                            [nbPopover]="infoPopoverAdmin"
+                            nbPopoverTrigger="hover"
+                            nbPopoverPlacement="right"></nb-icon>
+                        </label>
+              </div>
+            <div class="form-check form-check-inline ml-3">
+               <input
+                  class="form-check-input"
+                  type="radio"
+                  formControlName="role_id"
+                  id="roleStaff" value="3">
+               <label class="form-check-label" for="roleStaff">
+                  <span class="bold">Staff</span><span class="text-muted"></span>
+                  <nb-icon
+                     pack="eva"
+                     icon="question-mark-circle-outline"
+                     class="info ml-1 cursor"
+                     [nbPopover]="infoPopoverStaff"
+                     nbPopoverTrigger="hover"
+                     nbPopoverPlacement="right"
+                     ></nb-icon>
+               </label>
+            </div>
+            <div class="permissions-area" >
+              <br>
+              <p class="permissions-title">Website Permissions</p>
+               <ngx-user-permissions
+               [userId]="userId"
+               [roleId]="changeRoleId ?? userData?.role[0].id"
+               (changePermission)="changePermission($event)"
+               [disabledAll]="disablePermissions()"
+               [permissions]="selectedPermissions">
+               </ngx-user-permissions>
+            </div>
+          </div>
+          <!-- NEW PERMISSIONS AREA -->
+        </div>
+        <div  class="mb-5 border-bottom" style="border-color: #acacac;">
+          <h3>Company Position</h3>
+          <p>This is the real-world position the User has in your Company.
+            It determines what Tasks they are assigned. They can have more than one position.</p>
+          <div *ngIf="!isAdmin">
+            <div  *ngFor="let position of editUserService.positions; let i = index "  class="row mb-3">
+              <div class="col-3 pl4">
+                <p class="mb-0"><span class="bold">{{ position.name }}</span></p>
+              </div>
+              <div class="col-9">
+                <div class="d-flex align-items-center">
+                  <ngx-choose-facility
+                    *ngIf="position.facilities"
+                    popoverPlacement="right"
+                    [facilities]="position.facilities"
+                    [disableAllFacilities]="disableAllFacilities"
+                    (onChecked)="editUserService.onCheckboxClick(this.userForm, $event, position.id)"
+                    [checkedFacilities]="position.checkedValue"
+                    [disabledFacilities]="position.disabledValues"></ngx-choose-facility>
+                  <ng-template #popoverPosition>
+                    <nb-card class="mb-0 p-1" style="max-width: 500px;">
+                      <nb-card-body class="mb-0 p-1">
+
+<!--                        <p><b>{{position.name === 'BOM' ? 'BOM (Business Office Administrator)' : position.name}}</b></p>-->
+<!--                        <ul class="d-flex flex-column">-->
+<!--                          <li *ngIf="position.name === 'BOM'; else firstLi ">-->
+<!--                            Can access the selected Facility.-->
+<!--                          </li>-->
+<!--                          <ng-template #firstLi>-->
+<!--                            <li>Can access the selected Facilities.</li>-->
+<!--                          </ng-template>-->
+<!--                          <li *ngIf="position.name === 'BOM'">-->
+<!--                            There can only be <b>one BOM per Facility</b>-->
+<!--                          </li>-->
+<!--                          <li *ngIf="position.name === 'BOM'">-->
+<!--                            If the Facility you want to assign is grayed out, then you need to first un-assign the existing BOM from this Facility.  Then the Facility will be available to re-assign.-->
+<!--                          </li>-->
+<!--                          <li *ngIf="position.name === 'Biller'">-->
+<!--                            There can be <b>multiple Billers per Facility</b>.-->
+<!--                          </li>-->
+<!--                          <li *ngIf="position.name === 'Administrator (NHA)'">-->
+<!--                            There can be <b>multiple Administrators per Facility</b>.-->
+<!--                          </li>-->
+<!--                          <li>Will be assigned Tasks in Workflows if the Owner rule is: "{{position.name}} for the Resident's Facility"</li>-->
+<!--                          <li>Owner rules are listed in the <a [routerLink]="['/pages/workflows-templates']" (click)="closeForm.emit(true)">Workflow Templates</a></li>-->
+<!--                        </ul>-->
+
+                          <p><b>{{position.name}}</b></p>
+                          <ul class="d-flex flex-column">
+                              <li>Can access the selected Facilities.</li>
+                              <li>There can be <b> {{ position.one_per_facility ?'only one':'multiple'}} {{position.name}}'s per Facility</b>.</li>
+                              <li>They will be assigned Tasks in a Workflow if the Owner Rule is: '{{position.name}} for the Patient's  Facility'</li>
+                          </ul>
+
+                      </nb-card-body>
+                    </nb-card>
+                  </ng-template>
+
+                  <nb-icon
+                    pack="eva"
+                    icon="question-mark-circle-outline"
+                    class="ml-3"
+                    [nbPopover]="popoverPosition"
+                    nbPopoverTrigger="hover"
+                    nbPopoverPlacement="right"
+                  ></nb-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p>You can add/edit Company Positions at <a [routerLink]="['/pages/settings']" target="_blank">Settings > Company Positions </a></p>
+        <div  class="mb-5 border-bottom" style="border-color: #acacac;">
+          <h3>Email preferences</h3>
+          <p>Choose which email notifications this User receives.</p>
+          <nb-toggle status="success" formControlName="email_notifications" [disabled]="!userAdmin" class="pl3">
+            <b>Task emails.</b>  Send an email when a Task is assigned, or is nearing the Due Date, or is Due Today.
+          </nb-toggle>
+        </div>
+      </div>
+
+      <div class="d-flex">
+        <button
+          nbButton
+          status="primary"
+          type="submit"
+          [disabled]="(!userForm.valid || sendEmailSubmit) || formVDisabler"
+          [nbSpinner]="buttonSubmit"
+          *ngIf="userPermissions"
+          nbSpinnerStatus="info"
+          class="mr-5"
+        > {{userData && (userData.deleted_at) ? 'Activate user' : 'SAVE USER'}}</button>
+        <button
+          nbButton
+          status="primary"
+          type="submit"
+          [disabled]="(!userForm.valid || sendEmailSubmit) || formVDisabler"
+          [nbSpinner]="buttonSubmit"
+          *ngIf="!userPermissions && userId && currentUser?.id && userId === currentUser?.id"
+          nbSpinnerStatus="info"
+          class="mr-5"
+        >SAVE USER</button>
+        <button
+          *ngIf="userData && (!userData.deleted_at && (userId && userAdmin))"
+          nbButton
+          status="info"
+          type="button"
+          (click)="resetInviteEmail()"
+          [nbSpinner]="sendEmailSubmit"
+          nbSpinnerStatus="info"
+          [disabled]="sendEmailSubmit"
+          [nbPopover]="resendInvitePopover"
+          nbPopoverTrigger="hover"
+        >Resend invite email</button>
+      </div>
+    </form>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #parentUserCreateWindow  let-ref="dialogRef">
+  <nb-card class="patient-user-window">
+    <nb-card-body class="no-overflow">
+      <div class='d-flex justify-content-end'>
+        <button nbButton status='control' size='small' (click) = 'ref.close()'>
+          <nb-icon pack='eva' icon='close'></nb-icon>
+        </button>
+      </div>
+      <ngx-create-patient-window
+        [user]="createdUser"
+        (onBack)="ref.close()"
+        (onSave)="onSubmit( true); ref.close()"
+      ></ngx-create-patient-window>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #infoPopoverStaff>
+  <nb-card class="mb-0 p-1">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Staff</b> can access:</p>
+      <ul class="mb-3">
+        <li>
+          <b>Their Facilities only</b> - the Facilities assigned to them under Company Position below.
+        </li>
+      </ul>
+
+      <p>Staff <b>cannot</b> access: </p>
+      <ul>
+        <li>
+          <b>Setting page</b> - add/edit site Settings
+        </li><li>
+          <b>Uploads page</b> - upload data files from practice software into Workflows
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #resendInvitePopover>
+  <nb-card class="mb-0 p-1" style="max-width: 400px;">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>This will send an email inviting the User to log in.</b></p>
+      <p><b>They will receive a new password in the email, with the option to choose their own password.</b></p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverAdmin>
+  <nb-card class="mb-0 p-1">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Admins</b> can access:</p>
+      <ul>
+        <li>
+          <b>All Facilities</b> or only the facilities they’re assigned to in a Company Position
+        </li>
+        <li>
+          <b>Setting page</b> - add/edit site Settings
+        </li>
+        <li>
+          <b>Uploads page</b> - upload data files from practice software into Workflows
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverAdmin1>
+  <nb-card class="mb-0 p-1" style="max-width: 500px;">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Workflow Templates contact person</b></p>
+      <ul class="d-flex flex-column">
+        <li>
+          <a [routerLink]="['/pages/workflows-templates']" (click)="closeForm.emit(true)">Workflow Templates</a>
+          are <b>pre-defined, customizable sets of Tasks</b>.
+          The Tasks are Triggered either automatically (via Trigger Rules) or manually, and assigned to Owners.
+        </li>
+        <li>
+          This is the <b>contact person for any questions or comments about the Workflows</b>.
+          For example, if you think a new Workflow Template should be added,
+          or any existing Workflow Template be edited, then contact this person.
+        </li>
+        <li>
+          Their name will appear on the <b><a [routerLink]="['/pages/ar-aging']" (click)="closeForm.emit(true)">AR Aging</a>
+          > Assign a Workflow</b> column. This person should have an overview of all the AR-related business processes in your company.
+          So that they can efficiently choose which Tasks gets assigned to which Owners.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverAdmin2>
+  <nb-card class="mb-0 p-1" style="max-width: 500px;">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Workflow Templates editor</b></p>
+      <ul class="d-flex flex-column">
+        <li>
+          <a [routerLink]="['/pages/workflows-templates']" (click)="closeForm.emit(true)">Workflow Templates</a>
+          are <b>pre-defined, customizable sets of Tasks</b>.
+          The Tasks are Triggered either automatically (via Trigger Rules) or manually, and assigned to Owners.
+        </li>
+        <li>
+          <b>The ability to edit the Workflow Templates is restricted</b>
+          to those Managers who have an overview of all the AR-related business processes in your company.
+          And they have a technical understanding of how Workflows work and are Triggered.
+        </li>
+        <li>
+          A Workflow Templates editor <b>can give permission to other Users to be Workflow Templates editors</b> as well.
+        </li>
+        <li>
+          The  <a [routerLink]="['/pages/workflows-templates']" (click)="closeForm.emit(true)">AR Proactive team</a>
+          is always able to edit the Workflow Templates.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverAdmin3>
+  <nb-card class="mb-0 p-1" style="max-width: 500px;">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Task Owner for any Tasks that are missing an Owner</b></p>
+      <ul class="d-flex flex-column">
+        <li>
+          <a [routerLink]="['/pages/workflows-templates']" (click)="closeForm.emit(true)">Workflow Templates</a>
+          have <b>customized rules for the Owner of each Task.</b>
+        </li>
+        <li>
+          For example, the rule could be <b>"Assign the Task to the BOM of the Patient's Facility"</b>.
+          If there's no User in your Company who is the BOM for that Patient's facility,
+          then the Task will be assigned to this Manager.
+        </li>
+        <li>
+          In other words, <b>this Manager will be prevent Tasks from becoming "ownerless"</b>.
+          The Manager should contact the Workflow Templates contact person so that the Onwer Rule can be fixed.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverStaff1>
+  <nb-card class="mb-0 p-1" style="max-width: 500px;">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Trigger Workflows</b></p>
+      <p><b>If this box is checked then</b></p>
+      <ul class="d-flex flex-column">
+        <li>This staff user will be able to trigger any Workflow anywhere on the site.</li>
+      </ul>
+      <p><b>If this box is not checked then</b></p>
+      <ul class="d-flex flex-column">
+        <li>This staff user will only be able to trigger Workflows associated with Residents, from the Workflows.</li>
+      </ul>
+
+      <p>(FYI: The staff user still cannot edit Workflow Templates. This is only for an Admin user. )</p>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverStaff2>
+  <nb-card class="mb-0 p-1" style="max-width: 500px;">
+    <nb-card-body class="mb-0 p-1">
+
+      <p><b>If this box is checked then</b></p>
+      <ul class="d-flex flex-column">
+        <li>This Staff user will be able to edit the color labels on the AR Aging page  (for bucket amounts) </li>
+        <li>The color labels are set for your whole company.  So any changes will be company-wide. </li>
+      </ul>
+
+        <p><b>If this box is unchecked then</b></p>
+        <ul class="d-flex flex-column">
+          <li>They will not be able to edit the color label text or color choice. </li>
+          <li>This Staff user will be still be able to see and select color labels for bucket amounts on the AR Aging page. </li>
+          <li>They will be able to re-order the appearance of color labels in their selector (this is a personal setting). </li>
+        </ul>
+
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #infoPopoverTaskDelete>
+  <nb-card class="mb-0 p-1" style="max-width: 500px;">
+    <nb-card-body class="mb-0 p-1">
+      <p><b>Delete Tasks</b></p>
+      <ul class="d-flex flex-column">
+        <li>
+          The user can delete Tasks that are assigned to anybody in the company. The user can do this on the <a [routerLink]="['/pages/inbox']" (click)="closeForm.emit(true)">Inbox page</a>, in the <b>Bulk update column</b>.
+        </li>
+        <li>
+          The user can grant this permission to other Admin users to delete Tasks.
+        </li>
+      </ul>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

@@ -1,0 +1,625 @@
+::ng-deep {
+  nb-checkbox {
+    .text {
+      text-wrap: nowrap;
+    }
+  }
+
+  .popoverBodyBlock {
+    max-width: 600px;
+  }
+
+  .popover-task-subtitle {
+    color: #6c757d;
+    padding-top: 3px;
+    font-size: 0.8rem;
+  }
+
+  .show-link a {
+    color: blue !important;
+    text-decoration: underline !important;
+  }
+}
+
+.pagination {
+  position: sticky;
+  display: block;
+  left: 0;
+  width: 540px;
+  z-index: 4;
+}
+
+.workflows-table {
+  ::ng-deep {
+    ngx-pagination {
+      position: absolute;
+      z-index: 2;
+    }
+
+    th.one-time-task .angular2-smart-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    table {
+      line-height: 1rem;
+
+      tr td {
+        position: relative;
+      }
+
+      tr.angular2-smart-row td {
+        border: 1px solid #edf1f7;
+      }
+
+      tr.angular2-smart-filters th {
+        border: 1px solid #edf1f7;
+      }
+
+      tr.angular2-smart-titles th {
+        padding: 15px !important;
+        font-size: 15px;
+        font-weight: bold;
+        white-space: nowrap;
+        background-color: #edf1f7 !important;
+        border: 1px solid #dadee4;
+
+        &.workflows-task-title {
+          font-size: 13px;
+          padding: 5px !important;
+
+          span.angular2-smart-sort.ng-star-inserted {
+            display: block;
+            max-width: 200px;
+            width: 100%;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            //font-weight: 600;
+          }
+        }
+
+        &.wf-status {
+          max-width: 200px;
+        }
+
+        &.wf-dd,
+        .wf-ar {
+          min-width: 110px;
+        }
+      }
+    }
+
+    tr td angular2-smart-table-cell {
+      p,
+      div.ng-star-inserted {
+        width: 100%;
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        border-radius: 3px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      p {
+        max-width: 350px;
+        padding: 5px !important;
+      }
+
+      div.ng-star-inserted {
+        max-width: 200px;
+        padding: 0 !important;
+      }
+    }
+
+    tr.angular2-smart-filters {
+      padding: 0;
+
+      .angular2-smart-th {
+        padding: 0 1px;
+        //border: none;
+        background-color: #f7f9fc;
+
+        &:nth-of-type(1) {
+          padding-left: 0 !important;
+        }
+
+        input {
+          background-color: #f7f9fc;
+          border-color: #e4e9f2;
+          border-radius: 3px;
+          height: 31px;
+          font-size: 13px;
+          -webkit-transition: background-color 0.4s;
+          -moz-transition: background-color 0.4s;
+          -ms-transition: background-color 0.4s;
+          -o-transition: background-color 0.4s;
+          transition: background-color 0.4s;
+
+          &:hover {
+            background-color: #edf1f7;
+          }
+        }
+      }
+    }
+  }
+}
+
+:host ::ng-deep angular2-smart-table {
+  angular2-smart-table-title {
+    span.angular2-smart-sort.ng-star-inserted {
+      max-height: 37px;
+      display: flex;
+      overflow: hidden;
+      padding: 0 5px;
+    }
+  }
+
+  .angular2-smart-titles {
+    th:first-child {
+      width: 50px;
+    }
+  }
+
+  .angular2-smart-actions {
+    display: none;
+
+    &.angular2-smart-action-multiple-select {
+      display: flex;
+      align-items: center;
+      height: auto;
+      min-height: 35px;
+      padding: 0;
+      border-bottom: none;
+      width: 50px;
+
+      input[type='checkbox'] {
+        height: auto;
+
+        &:active {
+          outline: none;
+        }
+
+        &:focus {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .angular2-smart-actions-title {
+    display: none;
+  }
+
+  tr {
+    td {
+      padding: 5px !important;
+      font-size: 14px !important;
+    }
+
+    th {
+      &.statuses {
+        max-width: 166px;
+        width: 166px;
+      }
+
+      &.max-120 {
+        min-width: 120px;
+        max-width: 120px;
+        padding: 0 !important;
+        text-align: center;
+      }
+
+      &.max-200 {
+        min-width: 200px;
+        max-width: 200px;
+        padding: 0 !important;
+        text-align: center;
+      }
+
+      &.max-90 {
+        min-width: 90px;
+        max-width: 90px;
+        padding: 0 !important;
+        text-align: center;
+      }
+
+      &.max-70 {
+        min-width: 70px;
+        max-width: 70px;
+        padding: 0 !important;
+        text-align: center;
+      }
+
+      &.text-break {
+        .angular2-smart-title .angular2-smart-sort {
+          white-space: normal !important;
+        }
+      }
+    }
+  }
+
+  .statusRow {
+    width: 100%;
+    height: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+
+    .done {
+      background-color: #00d68f;
+    }
+
+    .working {
+      background-color: #ffaa00;
+    }
+
+    .stuck {
+      background-color: #ff3d71;
+    }
+  }
+}
+
+.totalWorkflowsTable {
+  position: sticky;
+  background-color: #fff;
+  margin-top: -46px;
+  bottom: 0;
+  width: max-content;
+
+  tr {
+    td {
+      &.bulk {
+        width: 69px;
+      }
+
+      &.status {
+        width: 167px;
+      }
+
+      &.facility {
+        width: 250px;
+      }
+
+      &.company {
+        width: 250px;
+      }
+
+      &.employee {
+        width: 250px;
+      }
+
+      &.detail {
+        width: 250px;
+      }
+
+      &.resident {
+        width: 250px;
+      }
+
+      &.payer_name {
+        width: 250px;
+      }
+
+      &.payer_type {
+        width: 250px;
+      }
+
+      &.total,
+      &.subtotal {
+        background-color: #fff;
+        width: 145px;
+        font-size: 13px;
+        font-weight: normal;
+        color: #000;
+        text-align: left;
+        font-family: Open Sans,
+        sans-serif;
+        padding-left: 2px;
+
+        .bold {
+          font-weight: bold;
+        }
+
+        border-top: 1px solid #edf1f7;
+        border-left: 1px solid #edf1f7;
+      }
+
+      &.total {
+        border-bottom: 1px solid #edf1f7;
+      }
+
+      &.valueTotal {
+        width: 160px;
+        border-top: 1px solid #edf1f7;
+        border-left: 1px solid #edf1f7;
+        border-right: 1px solid #edf1f7;
+        font-size: 13px;
+        font-weight: bold;
+        color: #000;
+        text-align: center;
+        background-color: #fff;
+      }
+    }
+
+    &:first-child {
+      td {
+        &.valueTotal {
+          color: #666;
+        }
+      }
+    }
+
+    &:last-child {
+      td {
+        &.valueTotal {
+          border-bottom: 1px solid #edf1f7;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .ARPWorkflowTableBlock {
+    transform-origin: 0 0;
+    overflow: auto;
+
+    angular2-smart-table {
+      table {
+        border-collapse: separate;
+      }
+
+      thead {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+      }
+
+      &.freezingTable {
+        td,
+        th {
+          &:nth-child(-n + 4) {
+            position: sticky;
+          }
+        }
+      }
+    }
+  }
+}
+
+.icon-pin {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  background-image: url('/assets/images/unfreeze.svg');
+  margin-top: 0;
+}
+
+.icon-pin-off {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  background-image: url('/assets/images/unfreeze.svg');
+  margin-top: 0;
+}
+
+.freezeBtn {
+  margin-right: 12px;
+  width: 38px !important;
+  height: 40px !important;
+}
+
+.unfocus {
+  background-color: white !important;
+  border-color: #ffffff !important;
+  outline: none !important;
+}
+
+.focus {
+  background-color: #e5f4ff !important;
+  border-color: #e5f4ff !important;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+::ng-deep {
+  ngx-pagination {
+    position: sticky !important;
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    margin-top: 10px;
+
+    .d-flex.flex-row.mt-3 {
+      background: #ffffff;
+      margin-top: 0 !important;
+    }
+  }
+}
+
+.checkboxLabel {
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(143, 155, 179, 0.16);
+    color: #222b45;
+  }
+
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+
+.workflow-list-button {
+  margin-right: 8px;
+  text-transform: inherit !important;
+}
+
+.content-selection {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.question-icon {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+}
+
+.workflow-listed-question-card {
+  margin-bottom: 0;
+  max-width: 320px;
+
+  nb-card-header {
+    height: 32px;
+    display: flex;
+    align-items: center;
+  }
+
+  a {
+    color: #3366ff;
+    cursor: pointer;
+  }
+}
+
+.chooseBlock {
+  min-width: 450px;
+}
+
+.down-btn-custom {
+  margin-right: 30px;
+}
+
+::ng-deep {
+  .width-500 {
+    width: 500px;
+  }
+
+  .wrap {
+    word-wrap: break-word !important;
+  }
+}
+
+::ng-deep {
+  .dueDateWorkflowBlock {
+    border: 1px solid #d2d2d2;
+    box-shadow: 0 0 30px -9px #2d2d2d;
+    background-color: #fdfdfd;
+    padding: 10px;
+    border-radius: 5px;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 10000;
+    width: 400px;
+    white-space: normal;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 10px solid #fff;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &.show {
+      display: block;
+    }
+  }
+
+  .dueDateWorkflowBlock {
+    width: 470px;
+  }
+
+  th {
+    &.facility,
+    &.statuses,
+    &.resident,
+    &.detail,
+    &.due_date {
+      .angular2-smart-title {
+        display: flex !important;
+        justify-content: center !important;
+      }
+    }
+  }
+
+  th.ar-bucket span {
+    margin-left: 6px !important;
+  }
+
+  .dueDateInfo, .statusInfo {
+    cursor: pointer;
+    margin-left: 0;
+    color: #000;
+    font-size: 15px;
+    display: flex;
+    text-align: left;
+
+    img {
+      width: 18px;
+    }
+  }
+}
+
+.no-text {
+  color: grey;
+  text-align: center;
+  cursor: auto;
+}
+
+.associated-text {
+  font-weight: normal;
+  font-size: 12px;
+  color: grey;
+
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+
+::ng-deep {
+  .workflowList {
+    margin-top: 4px !important;
+
+    .ngx-pagination {
+      padding-left: 0 !important;
+    }
+
+    .ngx-pagination li {
+      font-size: 10px !important;
+    }
+
+    .mr-2 {
+      font-size: 0.8rem !important;
+    }
+  }
+
+  .workflowList .ml-5,
+  .mx-5 {
+    margin-top: 3px;
+    margin-left: 1rem !important;
+  }
+}
+
+
+.icon-height-1 {
+  height: 1rem !important;
+}

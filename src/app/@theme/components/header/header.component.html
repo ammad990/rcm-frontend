@@ -1,0 +1,141 @@
+<div class="header-container">
+  <div class="logo-container">
+    <a class="logo" href="#" (click)="navigateHome()"><img src="./assets/images/logo_1.png" alt="logo"></a>
+  </div>
+
+  <!-- Menu container -->
+  <div class="menu-container new-navigation">
+    <nav class="custom-menu">
+      <ul class="menu-list">
+        <li *ngFor="let item of menuItems" class="menu-item" [class.has-submenu]="item.children?.length">
+          <a
+            [routerLink]="item.link"
+            [routerLinkActive]="'active'"
+            class="menu-link"
+            [title]="item.title">
+            <span class="menu-title">{{ item.title }}</span>
+            <nb-icon *ngIf="item.children?.length" icon="chevron-down" class="menu-icon"></nb-icon>
+          </a>
+
+          <!-- Submenu -->
+          <ul *ngIf="item.children?.length" class="submenu">
+            <li *ngFor="let child of item.children" class="submenu-item">
+              <a
+                [routerLink]="child.link"
+                [routerLinkActive]="'active'"
+                class="submenu-link"
+                [title]="child.title">
+                {{ child.title }}
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="action-container">
+    <nb-actions size="medium">
+      <nb-action class="user-action border-0 p-0" *nbIsGranted="['view', 'user']">
+        <ngx-notification></ngx-notification>
+      </nb-action>
+      <nb-action class="user-action border-0 p-0 ml-3" *nbIsGranted = "['view', 'user']">
+        <div class="mr-3 supportIcon"
+             [nbPopover]="supportPopover"
+             nbPopoverTrigger="hover"
+             nbPopoverPlacement="bottom"
+             nbPopoverAdjustment="noop">?
+        </div>
+      </nb-action>
+      <nb-action class="user-action border-0 p-0" *nbIsGranted = "['view', 'user']">
+        <nb-user
+          [showName]="false"
+          [name]="commonFunctions.getUserName(user.first_name, user.last_name)"
+          [title]="user.company ? user.company.name + ' (id: '+ user.company.external_id + ')': ''"
+          [nbPopover]="userPopover"
+          [color]="userColorService.getHashByUser(user)"
+          nbPopoverTrigger="focus"
+          nbPopoverPlacement="bottom"
+          >
+        </nb-user>
+      </nb-action>
+    </nb-actions>
+  </div>
+</div>
+
+<ng-template #supportPopover>
+  <nb-card style="max-width: 250px;" class="mb-0">
+    <nb-card-body class="p-3 mb-0">
+      <div>
+        <p class="mb-2"><b>Support</b></p>
+        <p>
+          <nb-icon pack="eva" icon="question-mark-circle-outline" status="basic" class="mr-2"></nb-icon>
+          <span class="text-primary pointer" style="text-decoration: underline;" (click)="openSupportWindow()">Submit a request</span>
+        </p>
+      </div>
+      <hr>
+      <div>
+        <p class="mb-2"><b>Training</b></p>
+        <p class="mb-2">
+          <nb-icon pack="eva" icon="video" status="basic" class="mr-2"></nb-icon>
+          <a href="https://us02web.zoom.us/rec/share/voISjQ4ImDfiBN3OFnxO9hQu3k3Y3osvbkgyb7ONYKXCvFtQIL9lvvkSjiby7ffx.B3YqPUSWUEMPvsvN" target="_blank"
+             class="text-primary pointer">Training video watch here</a>
+          <span style="font-size: 12px; line-height: 1;">
+          (48 min, you can change the playback speed by clicking "Speed" bottom left)
+        </span>
+        </p>
+        <p class="mb-2">
+          <nb-icon pack="eva" icon="file-text-outline" status="basic" class="mr-2"></nb-icon>
+          <a href="https://docs.google.com/open?id=1mRQ9x_SqWT08BlL8C0FaEuRJSJ0l8j0aXy_zgRwbolA&authuser=rich%40arproactive.com&usp=drive_fs" target="_blank"
+             class="text-primary pointer">Overview slides</a>
+        </p>
+        <p class="mb-2">
+          <nb-icon pack="eva" icon="file-text-outline" status="basic" class="mr-2"></nb-icon>
+          <a href="https://docs.google.com/open?id=1TBWnGhI2ZdqbAWHqO9Yifa6jUkvdf_Kbo2gLmBUzZms&authuser=rich%40arproactive.com&usp=drive_fs" target="_blank"
+           class="text-primary pointer">In Detail slides</a>
+        </p>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #userPopover>
+  <nb-card class="mb-0 py-0">
+    <nb-card-header class="px-3 border-gray headerUserPopover">
+      <nb-user
+        size="medium"
+        [name]="commonFunctions.getUserName(user.first_name, user.last_name)"
+        [title]="userEmail"
+        [color]="userColorService.getHashByUser(user)">
+      </nb-user>
+    </nb-card-header>
+    <nb-card-body class="mb-0 pt-2 px-0 pb-0 switch-container" *ngIf="user.parent_users_companies && user.parent_users_companies.length > 0">
+      <p class="mb-2 d-flex align-items-center logo-container"><nb-icon pack="eva" icon="keypad-outline" class="logo"></nb-icon> <b>Switch company</b></p>
+
+      <nb-list style="max-height: 250px;">
+        <nb-list-item
+          *ngFor="let company of user.parent_users_companies"
+          [ngStyle]="{
+            backgroundColor: user.company.external_id === company.external_id ? '#f4f8ff' : 'initial',
+            cursor: user.company.external_id === company.external_id ? 'initial' : 'pointer',
+            color: user.company.external_id === company.external_id ? '#2f4482' : '#222b45',
+            fontWeight: user.company.external_id === company.external_id ? '700' : '400'}"
+          class="chooseCompany"  (click)="onChangeCompany(company)">
+          {{company.name}} (id: {{company.external_id}})
+        </nb-list-item>
+      </nb-list>
+    </nb-card-body>
+    <nb-card-footer>
+      <p class="mb-0 w-100 text-center text-primary"  style="cursor: pointer;" (click)="logout()">
+        <b>Log out <nb-icon pack="eva" icon="log-out"></nb-icon></b>
+      </p>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>
+<ng-template #supportWindow let-data let-ref="dialogRef">
+  <ngx-support [ref]="ref"></ngx-support>
+</ng-template>
+
+<!-- Old navigation location placeholder for tour -->
+<div id="old-navigation-location" class="old-nav-placeholder">
+  <div class="old-nav-indicator"></div>
+</div>

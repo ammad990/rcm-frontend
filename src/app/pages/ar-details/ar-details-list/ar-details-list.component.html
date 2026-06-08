@@ -1,0 +1,400 @@
+<div [nbSpinner]="loading" nbSpinnerStatus="primary" class="spinnerBgTransparent fullHeight no-overflow" nbSpinnerSize="giant">
+  <nb-card class="mb-0" >
+    <nb-card-header>
+      <!--    <div class="d-flex align-items-center justify-content-between arPageHeader" [ngClass]="{'hide': !tobBlockShow }">-->
+      <div class="d-flex flex-wrap align-items-center  arPageHeader">
+        <div class="d-flex align-items-center">
+          <h1 class="mr-4 mr-5 pageTitle">AR Aging <img src="/assets/images/micro.png" alt=""></h1>
+          <p class="mr-4 mr-5 mb-0" *ngIf="importData"> as of {{importData['exported_at']}}</p>
+          <ngx-search class="mr-4 mr-5" marginBottom="mb-0"
+                      [setValue]="arDetailsListService.arDetailsService.onPageSearch.getValue()"
+                      (onSearch)="onSearch($event)"></ngx-search>
+          <button nbButton status="primary" (click)="createTask(null)" class="pl-2" nbTooltip="Create a Task">
+            <nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> Task
+          </button>
+          <a class="d-none" #downloadZipLink></a>
+        </div>
+        <ngx-column-reorder *ngIf="arDetailsColumnSettings"
+          [columns]="arDetailsColumnSettings"
+          [originalColumns]="arOriginalColumns"
+          (onChange)="onColumnSettingsChangeAR($event)"
+          (onReorder)="onColumnReorder($event, null, true)"
+          pageTitle="Choose columns to display in your AR Aging"
+          [pageName]="'ARAging'"
+          nbTooltip="Show, hide and reorder columns."
+        ></ngx-column-reorder>
+
+       <span #freezeButton nbButton status="control" class="blueHover freezeBtn"  [class.focus]="isFreezingColumns"
+       (click)="freezeAction(!isFreezingColumns)"
+       [nbTooltip]="freezeIcon?.text"><i [class]="freezeIcon?.icon"></i></span>
+
+        <ngx-filter-menu class="ml-2 mr-2"
+                         filterType="ar-aging"
+                         [loader]="loading"
+                         [colorList]="colorList"
+                         [workflows]="workflows"
+                         (onFilterLoaded)="handleFilterLoaded($event)"
+                         (onSelectFilter)="onSelectFilter($event)"
+                         (onClearFilter)="onClearFilter($event)"
+                         (onCustomFilterApply)="onCustomFilterApply($event)"
+        ></ngx-filter-menu>
+        <ngx-bulk-update-color [enableHeader]="true"
+            [colorList]="colorList"
+            [showResetButton]="true"
+            [bucketColor]="multiColorBackground"
+            (onChangeColorLabel)="enableColorMode($event)"
+            (onChangeColor)="onBucketChangeColor($event);onBalanceUpdateColor($event)"
+            [disabled]="!this.edit_color_permissions"
+            [disabledText]="!edit_color_permissions? disabledText: null"
+            (onAddBulkNotes) = "enableBulkNotes($event)"
+            (onTriggerBulkWorkflow) = "enableBulkWorkflowTrigger($event)"
+        ></ngx-bulk-update-color>
+
+        <div class="ml-auto">
+<!--        <ngx-download-button [downloadLoading]="downloadLoading"-->
+<!--        (reportDownload)="reportDownload($event)"></ngx-download-button>-->
+          <ngx-export-report-button
+            [downloadLoading]="downloadLoading"
+            [(noteTypes)]="reportExportNoteTypes"
+            [(maximumNoteDownload)]="reportExportMaximumNoteDownload"
+            [(maximumUserNoteDownload)]="reportExportMaximumUserNoteDownload"
+            [(noteUsers)]="reportExportUser"
+            [(notePositions)]="reportExportPositions"
+            [(selectedDateFilter)]="reportSelectedDateFilter"
+            (exportReportPopupInit)="onExportReportPopupInit($event)"
+            (noteTypesChange)="onNoteTypesChange($event)"
+            (reportDownload)="reportDownload($event)"
+            (selectedDateFilterChange)="reportSelectedDateFilter = $event"
+            [showDateFilter]="true"
+            ></ngx-export-report-button>
+        </div>
+      </div>
+    </nb-card-header>
+    <nb-card-body class="ar-detail-table pr-0 pb-0 " id="arTableContainer">
+      <div class="bottomScrollDark  arPageTableBlock arPageZoom" [style.max-height]="arTableHeight" [style.min-height]="arTableHeight">
+        <div>
+          <angular2-smart-table
+            class="arDetailTable reorderableARTable d-block"
+            [class.hasBalanceWorkflow]="hasBalanceWorkflow"
+            [class.hasBalanceStatus]="hasBalanceStatus"
+            [class.hasBucketeWorkflow]="hasBucketeWorkflow"
+            [class.hasBucketeStatus]="hasBucketeStatus"
+            [ngClass]="hideColumns"
+            [class.freezingTable]="isFreezingColumns"
+            [class.hasFacility]="facility_shown"
+            [class.hasResident]="resident_shown"
+            [class.hasPayerDesc]="payer_desc_shown"
+            (contextmenu)="clearBulkUpdate($event)"
+            (userRowSelect)="onUserRowSelect($event)"
+            [source]="source"
+            [settings]="arDetailsTableService.tableSettings"
+            (custom)="onRowEdit($event)" #arAgingTableView></angular2-smart-table>
+            <table *ngIf="(toTable?.length > 0) && (!commonService.is24BucketCompany())" class="arDetailTable d-block customTable customtableFooter " [ngClass]="hideColumns">
+            <thead _ngcontent-jud-c299="" angular2-st-tbody="" _nghost-jud-c285="">
+            <tr *ngFor="let item of pageData.customTotal">
+              <th class="angular2-smart-th facility width-250-inline col-facility ng-star-inserted no-border" ></th>
+              <th class="angular2-smart-th resident width-250 col-resident ng-star-inserted no-border" ></th>
+              <th class="angular2-smart-th payer_desc col-payer_desc ng-star-inserted no-border" ></th>
+              <th class="angular2-smart-th payer_type col-payer_type ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th insurance col-insurance ng-star-inserted mb-0 total-margins">
+                {{ item.row_title }} <span style="font-weight:normal">{{ item.row_subtitle }} </span>
+              </th>
+              <th class="angular2-smart-th admit_date width-150 col-admit_date ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th discharged_date width-120 col-discharged_date ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th total col-total ng-star-inserted border right-align-totals customTotal" [nbPopover]="customTotalPopup" nbPopoverPlacement="right"
+                  [nbPopoverContext]="{title:item.row_title}" nbPopoverTrigger="hover" nbPopoverAdjustment="clockwise"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}" style="min-width:120px !important">{{ setCustomItem(item.balance) }}</th>
+              <th class="angular2-smart-th current text-center col-bucketSubTotal col-bucket_subTotal ng-star-inserted  right-align" style="min-width:162px !important"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_subTotal) }}</th>
+              <th class="angular2-smart-th current  col-current ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.current) }}</th>
+              <th class="angular2-smart-th bucket_30  col-bucket_30 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_30) }}</th>
+              <th class="angular2-smart-th bucket_60 col-bucket_60 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_60) }}</th>
+              <th class="angular2-smart-th bucket_90  col-bucket_90 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_90) }}</th>
+              <th class="angular2-smart-th bucket_120  col-bucket_120 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_120) }}</th>
+              <th class="angular2-smart-th bucket_150  col-bucket_150 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_150) }}</th>
+              <th class="angular2-smart-th bucket_180  col-bucket_180 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_180) }}</th>
+              <th class="angular2-smart-th bucket_210  col-bucket_210 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_210) }}</th>
+              <th class="angular2-smart-th bucket_240  col-bucket_240 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_240) }}</th>
+              <th class="angular2-smart-th bucket_270  col-bucket_270 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_270) }}</th>
+              <th class="angular2-smart-th bucket_300  col-bucket_300 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_300) }}</th>
+              <th class="angular2-smart-th bucket_330  col-bucket_330 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_330) }}</th>
+              <th class="angular2-smart-th bucket_360  col-bucket_360 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_360) }}</th>
+            </tr>
+            </thead>
+          </table>
+          <table *ngIf="(toTable?.length > 0) && (commonService.is24BucketCompany())" _ngcontent-kru-c299="" id="" ng-reflect-ng-class=""
+                 class="arDetailTable d-block customTable customtableFooter " [ngClass]="hideColumns">
+            <thead _ngcontent-jud-c299="" angular2-st-tbody="" _nghost-jud-c285="">
+            <tr *ngFor="let item of pageData.customTotal">
+              <th class="angular2-smart-th facility width-250-inline col-facility ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th resident width-250 col-resident ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th payer_desc col-payer_desc ng-star-inserted no-border total-margins"></th>
+              <th class="angular2-smart-th payer_type  col-payer_type ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th insurance  col-insurance ng-star-inserted mb-0 total-margins" >
+                {{ item.row_title }} <span style="font-weight:normal">{{ item.row_subtitle }} </span>
+              </th>
+              <th class="angular2-smart-th admit_date width-150 col-admit_date ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th discharged_date width-120 col-discharged_date ng-star-inserted no-border"></th>
+              <th class="angular2-smart-th total col-total ng-star-inserted border right-align-totals"
+                  [nbPopover]="customTotalPopup" nbPopoverPlacement="right" nbPopoverAdjustment="clockwise"
+                  [nbPopoverContext]="{title:item.row_title}" nbPopoverTrigger="hover"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}" style="min-width:120px !important">{{ setCustomItem(item.balance) }}</th>
+              <th class="angular2-smart-th current text-center col-bucketSubTotal col-bucket_subTotal ng-star-inserted  right-align" style="min-width:162px !important"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_subTotal) }}</th>
+              <th class="angular2-smart-th current col-current ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.current) }}</th>
+              <th class="angular2-smart-th bucket_30  col-bucket_30 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_30) }}</th>
+              <th class="angular2-smart-th bucket_60  col-bucket_60 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_60) }}</th>
+              <th class="angular2-smart-th bucket_90  col-bucket_90 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_90) }}</th>
+              <th class="angular2-smart-th bucket_120  col-bucket_120 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_120) }}</th>
+              <th class="angular2-smart-th bucket_150  col-bucket_150 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_150) }}</th>
+              <th class="angular2-smart-th bucket_180  col-bucket_180 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_180) }}</th>
+              <th class="angular2-smart-th bucket_210  col-bucket_210 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_210) }}</th>
+              <th class="angular2-smart-th bucket_240  col-bucket_240 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_240) }}</th>
+              <th class="angular2-smart-th bucket_270  col-bucket_270 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_270) }}</th>
+              <th class="angular2-smart-th bucket_300  col-bucket_300 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_300) }}</th>
+              <th class="angular2-smart-th bucket_330  col-bucket_330 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_330) }}</th>
+              <th class="angular2-smart-th bucket_360  col-bucket_360 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_360) }}</th>
+              <th class="angular2-smart-th bucket_390  col-bucket_390 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_390) }}</th>
+              <th class="angular2-smart-th bucket_420  col-bucket_420 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_420) }}</th>
+              <th class="angular2-smart-th bucket_450  col-bucket_450 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_450) }}</th>
+              <th class="angular2-smart-th bucket_480  col-bucket_480 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_480) }}</th>
+              <th class="angular2-smart-th bucket_510  col-bucket_510 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_510) }}</th>
+              <th class="angular2-smart-th bucket_540  col-bucket_540 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_540) }}</th>
+              <th class="angular2-smart-th bucket_570  col-bucket_570 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_570) }}</th>
+              <th class="angular2-smart-th bucket_600  col-bucket_600 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_600) }}</th>
+              <th class="angular2-smart-th bucket_630  col-bucket_630 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_630) }}</th>
+              <th class="angular2-smart-th bucket_660  col-bucket_660 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_660) }}</th>
+              <th class="angular2-smart-th bucket_690  col-bucket_690 ng-star-inserted  right-align"
+                  [ngClass]="{'darkgrey': item.row_title === 'Subtotal'}">{{ setCustomItem(item.bucket_690) }}</th>
+            </tr>
+            </thead>
+          </table>
+          <div *ngIf="dataNotFound" style="min-height: calc(100vh - (4.5rem + 271px));">
+            <p class="text-center mb-0 pt-3">
+              <span class="d-block"><b>No Balances found.</b></span>
+            </p>
+            <p class="text-center mb-0">
+              To broaden your search, remove the search terms under the column headings above (either next to the
+              magnifying glass
+              <nb-icon pack="eva" icon="search"></nb-icon>
+              , or the Payer dropdowns).
+            </p>
+          </div>
+        </div>
+        <ngx-pagination
+          *ngIf="pageData"
+          [per_page_length]="[25,100]"
+          [per_page]="pageData.per_page"
+          [current_page]="pageData.current_page"
+          [total]="pageData.total"
+          (onSetPerPage)="setPerPage($event); "
+          (onPageChange)="pageChange($event); "
+          id="workflowList"
+          class="detail-pagination"
+        >
+        </ngx-pagination>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</div>
+
+
+<ng-template #customTotalPopup let-data>
+  <nb-card class="mb-0" style="max-width: 400px">
+    <nb-card-body class="p-2">
+      <div class="customTotalPopup" *ngIf="data.title=='Total' ">
+        <p class="heading"><b>{{data.title}}</b></p>
+        <p></p>
+        <p>The Total row shows <b>the sum of the amounts in each column for all results (rows) on all pages.</b></p>
+        <p>The Total will <b>update</b> if you:</p>
+        <ul class="pl-4">
+          <li>
+            <b>Update your filter or search criteria</b> in the column headings. For example, if you select a different
+            Payer Type.
+          </li>
+        </ul>
+      </div>
+      <div class="customTotalPopup" *ngIf="data.title=='Subtotal' ">
+        <p class="heading"><b>{{data.title}}</b></p>
+        <p></p>
+        <p>The Subtotal row shows <b>the sum of the amounts in each column for all results (rows) currently displayed on
+          this page.</b></p>
+        <p>The Subtotal will <b>update</b> if you:</p>
+        <ul class="pl-4">
+          <li>
+            Go to a <b>different page of results</b>
+          </li>
+          <li>
+            <b>Update your filter or search criteria</b> in the column headings. For example, if you select a different
+            Payer Type.
+          </li>
+        </ul>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #balanceDetailWindow let-data let-ref="dialogRef">
+  <nb-card class="modal-mxw-1260 modal-radius">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button
+          [nbTooltip]="commonService.balanceModalTooltip()"
+          nbButton status="basic" size="small" (click)="balanceClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-balance-detail [statusList]="statusList" [balanceData]="chosenBalance"
+                          [colorList]="colorList"
+                          (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event"
+                          [focusNoteId]="highlightedNoteId"
+                          (onTaskRedirect)="redirectToTask($event, ref)"
+                          (onNewNote)="balanceNoteChanged = false; onBalanceNoteAdd($event)"
+                          (bucketWorkflowEvent)="onBucketAttach($event)"
+                          (onEditCurrentNote)="balanceNoteChanged = false; onBalanceNoteEdit($event)"
+                          (onColorChange)="onBalanceChangeColor($event)"
+                          (onCreateTaskForBalance)="onBalanceCreateTask($event,ref)"
+                          (onBalanceChangeColor)="onBucketChangeColor($event);onBalanceUpdateColor($event)"
+                          (onDeleteNote)="balanceNoteChanged = false; onBalanceNoteDelete($event)"></ngx-balance-detail>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #createEditTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onFormClose(ref, createTaskFormChange)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-create-task (onTaskSave)="onTaskCreate($event, ref);" (formChanged)="createTaskFormChange = $event"></ngx-create-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #editTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onFormClose(ref, taskNoteChanged)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-edit-task
+            [taskId]="taskEditId"
+            [dialogRef]="ref"
+            (onNewNote)="taskNoteChanged = false; onNewTaskNoteAdded($event)"
+            (onEditCurrentNote)="taskNoteChanged = false; onEditTaskCurrentNote($event)"
+            [importData]="importData"
+            (noteChanged)="taskNoteChanged = $event; checkPageClose = $event"
+      ></ngx-edit-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #backedDialog let-data let-ref="dialogRef">
+  <nb-card class="modal-mxw-1260 modal-radius">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button
+          [nbTooltip]="commonService.balanceModalTooltip()"
+          nbButton size="small" status="basic" (click)="onBucketClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-single-bucket
+        [importData]="importData"
+        [colorList]="colorList"
+        [statusList]="statusList"
+        [currentBucket]="currentBucket"
+        [focusNoteId]="highlightedBucketNoteId"
+        (noteChanged)="bucketNoteChanged = $event; checkPageClose = $event"
+        [balanceData]="balanceData"
+        (onColorChange)="saveBucketColor($event)"
+        (onBucketChangeColor)="onBucketChangeColor($event);onBalanceUpdateColor($event)"
+        (onNoteSave)="bucketNoteChanged = false; onBucketNoteAdd($event)"
+        (onNoteEdit)="bucketNoteChanged = false; onBucketNoteEdit($event)"
+        (onNoteDelete)="bucketNoteChanged = false; onBucketNoteDelete($event)"
+        (bucketWorkflowEvent)="onBucketAttach($event)"
+        (onTaskRedirect)="redirectToTask($event, ref)"
+        (onCreateTaskForBucket)="onBucketCreateTask($event,ref)"
+        >
+      </ngx-single-bucket>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #sortSettings let-data let-ref="dialogRef">
+  <nb-card class="container sortSetting" style="max-height: 80vh;">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute" style="top: 20px; right: 20px; z-index: 100;">
+        <button
+          nbTooltip="Close and mark Notes as read. (To leave the Notes as un-read, click anywhere outside of this popup.)"
+          nbButton size="tiny" status="basic" (click)="ref.close()">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-inbox-sort [settingHeader]="'arAging'" (onInboxSort)="onOptionClick($event)"
+                      (onRouter)="ref.close()"></ngx-inbox-sort>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #balanceErrorDialog let-data let-ref="dialogRef">
+  <nb-card style="max-width: 500px;" class="mb-0">
+    <nb-card-body class="mb-0 p-0">
+      <nb-card class="mb-0" status="danger">
+        <nb-card-header class="mb-0 px-3">
+          <h4 class="text-white">Error</h4>
+        </nb-card-header>
+        <nb-card-body class="mb-0 p-3">
+          Most likely this is because of amount of selected payers in your filter. Please try to not select more than
+          300 payers in one request.
+          To fix error click “Clear payers and reload” button, if it does not solve the issue try to clear your cookies
+          or contact support.
+        </nb-card-body>
+        <nb-card-footer class="mb-0 px-3">
+          <div class="text-right">
+            <button nbButton status="info" (click)="onBalanceError()">Clear payers and reload</button>
+          </div>
+        </nb-card-footer>
+      </nb-card>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

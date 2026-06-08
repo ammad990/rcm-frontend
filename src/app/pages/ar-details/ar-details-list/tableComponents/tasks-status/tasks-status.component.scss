@@ -1,0 +1,19 @@
+::ng-deep {
+  div.statusRow {
+    div.ng-star-inserted.statusItem {
+      width: 100%;
+      font-size: 13px!important;
+      line-height: 1.25!important;
+      border-radius: 0!important;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      &:first-child {
+        border-radius: 3px 0 0 3px!important;
+      }
+      &:last-child {
+        border-radius: 0 3px 3px 0!important;
+      }
+    }
+  }
+}

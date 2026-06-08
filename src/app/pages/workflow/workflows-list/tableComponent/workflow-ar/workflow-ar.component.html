@@ -1,0 +1,68 @@
+<div class="max-90 mx-auto wf-ar-main"
+[ngClass]="{'width-149': rowData.is_bucket,'width-134': !rowData.is_bucket}">
+  <div class="wf-ar-content"
+       *ngIf="rowData.balance.id; else elseWfArContent"
+       [ngStyle]="{'background': getBucketBalanceColor() ? getBucketBalanceColor() : '#fff'}"
+       (click)="onBalanceDetail.emit(rowData)" ><p class="mb-0">
+        <span class="d-block"
+        [nbTooltip]="tooltip"
+        [nbTooltipTrigger]="tooltip ? 'hover' : 'noop'"
+        [ngClass]="getBucketBalanceColor() &&  hexIsDark(getBucketBalanceColor())? 'white-color' : 'black-color'">{{renderValue}}</span>
+      </p>
+    <nb-badge
+      *ngIf="rowData.notes.length > 0"
+      [text]="rowData.notes.length"
+      [nbPopover]= "workflowARBadge"
+      nbPopoverTrigger="hover"
+      [status]="badgeStatus"
+      nbPopoverPlacement="bottom"
+      (click)="onBadgeClick($event, !markAsRead)"
+    ></nb-badge>
+  </div>
+  <ng-template #workflowARBadge>
+    <div class="badge-div">
+      <nb-card class="mb-0" *ngFor="let note of rowData.notes"
+               (click)="onBalanceDetail.emit(rowData)">
+        <nb-card-body>
+          <div class="fa-w-300 d-flex justify-content-between">
+            <p class="noteText" [innerHTML]='note.text'></p>
+            <p class="noteDate">{{ clearDate(note.created_at) | dateAgo }}</p>
+            <p class="noteOwner">{{note.noteOwner}}</p>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+  </ng-template>
+
+  <ng-template #elseWfArContent>
+    <div class="wf-ar-content"
+         [style]="{background: background}"><p class="mb-0">
+          <span [ngClass] ="(isCreditAmount) ? 'creditAmountClass' : ''">{{renderValue}}</span>
+        </p>
+    </div>
+  </ng-template>
+  <ng-template #arPopover>
+    <nb-card class="mb-0">
+      <nb-card-body class="p-1" *ngIf="rowData.balance.payer">
+        <div *ngIf="rowData.balance.payer">
+          <div class="mb-1 d-flex" >
+            <p style="width: 150px;" class="mr-2 mb-0">Payer desc: </p>
+            <p class="mb-0"> <b>{{rowData.balance.payer.desc}}</b> </p>
+          </div>
+          <div class="mb-1 d-flex">
+            <p style="width: 150px;" class="mr-2 mb-0">Payer code: </p>
+            <p class="mb-0"> <b>{{rowData.balance.payer.code}}</b> </p>
+          </div>
+        </div>
+        <div class="mb-1 d-flex" *ngIf="rowData.balance.insurance">
+          <p style="width: 150px;" class="mr-2 mb-0">Insurance: </p>
+          <p class="mb-0"> <b>{{rowData.balance.insurance}}</b> </p>
+        </div>
+      </nb-card-body>
+      <nb-card-footer class="p-1">
+        <button type="button" nbButton size="small" status="primary" (click)="onBalanceDetail.emit(rowData)"> Balance Detail </button>
+      </nb-card-footer>
+    </nb-card>
+  </ng-template>
+</div>

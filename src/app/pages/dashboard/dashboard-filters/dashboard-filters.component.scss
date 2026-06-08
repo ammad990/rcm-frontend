@@ -1,0 +1,213 @@
+::ng-deep {
+  .custom-filter-sidebar {
+    padding: 0 9px;
+    nb-select {
+      .select-button {
+        span {
+          color: #2f4586 !important;
+          font-weight: 600 !important;
+        }
+        nb-icon {
+          background-color: #ffffff !important;
+          color: #000000 !important;
+        }
+      }
+    }
+  }
+
+  .shareView {
+    border-bottom: 2px solid #edf1f7 !important;
+    button.status-basic {
+      background-color: #fff !important;
+      border-color: #fff !important;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: inherit !important;
+    }
+    button.status-primary {
+      text-transform: inherit !important;
+      font-size: 12px !important;
+    }
+    button.status-basic:hover {
+      color: #3366ff !important;
+    }
+    nb-icon {
+      height: 1rem !important;
+      margin-right: 3px !important;
+    }
+  }
+}
+
+.filter-collapsed {
+  max-width: 3%;
+  width: 100%;
+  position: relative;
+  border-color: #929ec0 !important;
+  button {
+    justify-content: center !important;
+  }
+}
+
+.filter-btn {
+  cursor: pointer;
+  writing-mode: vertical-lr;
+  margin-left: 11px;
+  padding-top: 25px;
+  nb-icon {
+    transform: rotate(90deg);
+    width: 22px;
+    height: 22px;
+    color: #3366ff;
+  }
+  span {
+    font-size: 17px;
+    font-weight: 700;
+    color: #3366ff;
+    padding-top: 7px;
+  }
+}
+
+.optionListTitle, .facilityCode {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25rem !important;
+}
+::ng-deep {
+  .filter-toggle-tooltip {
+    .arrow {
+      right: 20px !important;
+    }
+  }
+  .filter-container {
+    div.item {
+      padding: 22px;
+    }
+    .save-filter-block {
+      border-bottom: 1px solid #edf1f7 !important;
+    }
+  }
+  .text-save-filter {
+    line-height: 24px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+  }
+  .save-img {
+    margin-right: 10px !important;
+  }
+  .saved-filter-item {
+    border-bottom: 1px solid #edf1f7 !important;
+    .saved-filter-title {
+      font-weight: 600 !important;
+      cursor: pointer !important;
+    }
+  }
+  .filter-expanded {
+    max-width: 21%;
+    width: 100%;
+    position: relative;
+    button {
+      justify-content: end !important;
+    }
+    ngx-dashboard-filters {
+      div.filter-btn {
+        writing-mode: unset !important;
+        margin: 0 !important;
+        padding: var(--button-filled-medium-padding) !important;
+        nb-icon {
+          transform: rotate(0deg) !important;
+          width: 18px !important;
+          height: 18px !important;
+          vertical-align: text-top !important;
+        }
+        span {
+          font-size: 15px !important;
+          font-weight: 600 !important;
+        }
+      }
+    }
+  }
+  .column-filter-card .checklist {
+     max-width: unset !important;
+     margin: unset !important;
+  }
+  .cdk-overlay-pane {
+    padding: 0 17px;
+  }
+  .nb-form-field-limited-width.nb-form-field-size-medium, .nb-form-field-control-with-suffix [nbInput].size-medium {
+    max-width: 100% !important;
+  }
+}
+
+.filter-button-overlay {
+  padding: 0 17px;
+  button {
+    padding: 0.7rem 0.6rem 0.5rem 1.2rem !important;
+    color: #2f4586 !important;
+    font-weight: 600 !important;
+    background-color: #f7f9fc !important;
+    border: 1px solid #e4e9f2 !important;
+    border-radius: var(--card-border-radius);
+    nb-icon {
+      background-color: #ffffff !important;
+    }
+    .funnel-icon {
+      font-size: 16px !important;
+    }
+  }
+  button:hover {
+    background-color: #f7f9fc !important;
+    border-color: #e4e9f2 !important;
+  }
+}
+
+.item-border-bottom {
+  border-color: #edf1f7;
+}
+
+.filter-save-form {
+  padding: 24px;
+  position: relative;
+  min-height: 270px;
+  overflow: auto;
+
+  .form-group {
+    label {
+      color: #8f9bb3;
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+  }
+
+  .form-footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(34, 43, 69, 0.16);
+    padding: 12px 18px;
+
+    button {
+      text-transform: capitalize !important;
+
+      &.status-basic {
+        background-color: transparent !important;
+        border-color: transparent !important;
+      }
+    }
+  }
+
+}
+.filter-collapsed {
+  .filter-toggle-btn {
+    width: 100%;
+  }
+}
+
+.filter-expanded {
+  .filter-toggle-btn {
+    width: 60px;
+  }
+}
+

@@ -1,0 +1,111 @@
+::ng-deep {
+  
+  [nbInput].status-basic {
+  border-color: #3366ff !important;
+  }
+  
+  nb-popover {
+    box-shadow: 0 0 12px -6px #2d2d2d !important;
+  }
+  .select-workflow-popover {
+    transform: translateY(10px) !important;
+    nb-card-body {
+      &::-webkit-scrollbar {
+        height: 9px !important;
+        width: 6px;
+      }
+      &::-webkit-scrollbar-track {
+        background: #edf1f7;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: #8f9bb3;
+        border-radius: 20px;
+        border: 2px solid #8f9bb3;
+        margin: 2px;
+        transition: 0.3s ease-in-out;
+        &:hover {
+          transition: 0.3s ease-in-out;
+          background-color: #8f9bb3;
+        }
+      }
+    }
+    .arrow {
+      display: none;
+    }
+  }
+
+  .chooseBlock {
+    max-height: 305px !important;
+    width: 360px !important;
+  }
+  .mh-200 {
+    max-height: 200px !important;
+  }
+  .no-scroll {
+    overflow: hidden !important;
+  }
+}
+
+.workflow-list-button {
+  text-align: left;
+  text-transform: inherit !important;
+  justify-content: space-between !important;
+  background-color: #f7f9fc !important;
+  border: 1px solid #e4e9f2 !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #8f9bb3 !important;
+}
+.selectedWfLabel {
+  justify-content: center !important;
+  font-weight: 600 !important;
+  color: #222b45 !important;
+  nb-icon {
+    color: #8f9bb3 !important;
+  }
+}
+
+.checkboxLabel {
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(143, 155, 179, 0.16);
+    color: #222b45;
+  }
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+.help-icon {
+  margin-left:5px;
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+  left: auto;
+  right: 0;
+  cursor: pointer;
+  color:#a1abc0;
+}
+.wf-detail {
+  font-size: 15px !important;
+  font-weight: 600;
+}
+.associated-text {
+  font-weight: normal;
+  font-size: 12px;
+  color: grey;
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+.content-selection {
+  min-height: 280px !important;
+  max-height: 280px !important;
+  overflow: auto;
+}

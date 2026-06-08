@@ -1,0 +1,201 @@
+@import 'mention-note-span';
+
+.isResizable {
+  overflow-x: hidden;
+  overflow-y: auto;
+  resize: both;
+  height: 65px;
+  margin-bottom: 5px;
+}
+
+::ng-deep {
+  .custom-popover nb-popover {
+    position: relative;
+
+    .arrow {
+      display: none !important;
+    }
+  }
+}
+
+::ng-deep {
+  nb-list {
+    nb-list-item.mention-list-item:hover:not(.facility-no-access),
+    nb-list-item.mention-list-item:hover:not(.facility-no-access) .user-container {
+      cursor: pointer;
+    }
+
+    nb-list-item:has(nb-user[selected='1']), nb-list-item.mention-selected:not(.facility-no-access) {
+      background-color: #3366ff;
+      background-clip: padding-box;
+
+      ::ng-deep {
+        .user-name {
+          color: white;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  nb-list-item {
+    padding: 5px !important;
+  }
+}
+
+::ng-deep {
+  .user-picture {
+    color: white !important;
+    font-weight: 700 !important;
+  }
+}
+
+::ng-deep {
+  .mentionCreate {
+    max-width: 410px;
+  }
+}
+
+::ng-deep {
+  .mentionUser {
+    max-height: 230px;
+    overflow-y: scroll;
+  }
+}
+
+::ng-deep {
+  [contenteditable=true]:empty::before {
+    content:attr(data-ph);
+    color: #8f9bb3;
+    font-style: normal;
+    font-weight: 400;
+    white-space: pre;
+  }
+  .cke_inner {
+    display: none !important;
+  }
+}
+::ng-deep {
+  .custom-image-main {
+    background-image: none !important;
+  }
+
+  .isResizable.mentionNoteDiv {
+    height: fit-content;
+  }
+
+  .mentionNoteDiv {
+    font-weight: normal !important;
+    background-color: #ffffff;
+    max-width: 100%;
+    white-space: pre-wrap;
+    a {
+      color: #3366ff !important;
+    }
+
+    figure {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0;
+      max-width: 95%;
+      &::after {
+        content: 'X';
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        background-color: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        padding: 5px;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 1;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+    img {
+      border: 2px solid #3366ff;
+      border-radius: 4px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .container-image {
+      display: flex;
+      gap: 0.5rem;
+
+      & img {
+        max-width: 400px;
+      }
+    }
+    .resize-image {
+      width: 4px;
+      border-radius: 6px;
+      background-color: #3366ff;
+      margin: 8px 0;
+      cursor: ew-resize;
+    }
+
+  }
+
+  nb-layout-header.fixed {
+    z-index: 1000 !important;
+  }
+  .download-image-button {
+    position: fixed;
+    z-index: 1032;
+    top: 1rem;
+    right: 4rem;
+    color: #ffffff;
+
+    nb-icon {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+  }
+}
+
+
+.container-image {
+  & img {
+    max-width: 400px;
+  }
+}
+.text-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.mention-list-item {
+  height: 40px;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+::ng-deep {
+  .custom-popover {
+    transition: none !important;
+    animation: none !important;
+    position: fixed !important;
+    will-change: top, left !important;
+    margin: 0 !important;
+
+    & > div, & * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    &.nb-overlay-top, &.nb-overlay-bottom {
+      transition: none !important;
+      margin: 0 !important;
+      transform: none !important;
+    }
+  }
+}

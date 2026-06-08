@@ -1,0 +1,90 @@
+<nb-card class="mb-0" style="max-width: 400px" *ngIf="type=='workflow'">
+  <nb-card-header class="p-2">
+    <b>Trigger</b>
+  </nb-card-header>
+  <nb-card-body class="p-2">
+    <p>Workflows can be triggered either <b>automatically or manually</b>.</p>
+    <ul class="pl-4">
+      <li>
+        An <b>automatic Trigger</b>  will trigger the Workflow anytime the conditions in the Trigger are met.
+        Click "edit" to edit the conditions for this Workflow's Trigger.  Automatic triggers are highly recommended
+        because then there are no (or few) balances that are in "Needs Workflow" status with no one working them.
+      </li>
+      <li>
+        A <b>manual trigger</b> means that you (or an Admin) manually trigger the Workflow from the
+        <a [routerLink]="['/pages/ar-aging']">AR Aging</a> screen. You can use this option if you're not sure what
+        automatic trigger to create.
+      </li>
+    </ul>
+  </nb-card-body>
+</nb-card>
+
+<nb-card class="max-height max-width" *ngIf="type=='tasks'">
+  <nb-card-header class="">
+    <b class="weight-700 font-18">Task Trigger</b>
+  </nb-card-header>
+  <nb-card-body class="">
+    <b class="weight-700 font-18">Intro</b>
+    <p class="margin-left margin-top font-13">When a Task triggers,
+      <b>the Task is created and appears in the Task Inbox</b>
+       and on the Workflows page. The Assignee is notified by email of the new Task.
+    <p class="margin-left margin-top font-13">
+      Tasks inside a Workflow can only be triggered
+      <b>after</b>
+      the Workflow (that contains the Tasks) is triggered. Therefore, you set a:
+    </p>
+    <ol class="list">
+      <li>
+        <b>Workflow Trigger</b>
+        (which triggers first) and is set at the Workflow level on this page.
+      </li>
+      <li>
+        <b>Task Trigger</b>
+        (which triggers afterwards) and is set in this column.  Each Task in the Workflow can have it's own Task Trigger.
+      </li>
+    </ol>
+
+    <b class="weight-700 font-18">Types of Task Triggers</b>
+    <p class="margin-left margin-top font-13">Tasks can be triggered in one of three ways.</p>
+    <ol class="list">
+      <li>
+        <b>When this Workflow triggers.</b>
+        This is the default. It means that as soon as the Workflow triggers, the Task will be assigned to the Assignee.
+        <b>Select this option if you aren't sure what to select.</b>
+      </li>
+      <li>
+        <b>A number of days after the Workflow triggers.</b>
+        This means that the system will wait a set number of days after the Workflow triggers, and only then trigger the Task.
+      </li>
+      <li>
+        <b>When another Task in this Workflow changes status.</b>
+        This means that the system will wait for another Task to change to  a particular status before triggering this Task. For example, the Trigger for Task 2 could to wait for Task 1 to be 'Done'.
+      </li>
+    </ol>
+    <p class="margin-left margin-top font-13">
+      <b>A Task can only be triggered once.</b>
+        Even if the trigger conditions are met again. (Following the example in point 3 above:  if Task 1 was 'Done', then changed to 'Working', and then back to 'Done', it will <b>not</b> cause Task 2 to trigger again.)
+    </p>
+
+    <b class="weight-700 font-18">The benefit of setting a Task Trigger</b>
+    <p class="margin-left margin-top font-13">The default is that Tasks trigger when the Workflow triggers.  However, if may be beneficial to select one of the other triggers.  The benefits are:</p>
+    <ol class="list">
+      <li>
+        <b>Teammates' Tasks Inboxes are cleaner.</b>
+        They only contain Tasks that are <b>actually ready to be worked on.</b>  For example, if a Task is due 30 days after the Workflow triggers, but only takes 5 days to complete, select to trigger the task 25 days after the Workflow triggers.  This will keep the user's Inbox uncluttered.
+      </li>
+      <li>
+        <b>Users not so overwhelmed</b>
+        because Tasks are triggered gradually, rather all at once.
+      </li>
+      <li>
+        <b>Due dates are more attainable and fair.</b>
+        For example, if Task 1 takes too long, it will not unfairly affect the Due Date for Task 2 (for example).
+      </li>
+    </ol>
+    <b class="weight-700 font-18">How the Due Date relates to the Task Trigger</b>
+    <p class="margin-left margin-top font-13">The <b>Due Date</b> of the Task is <b>determined by the Task Due Date</b> (in the next column).</p>
+    <p class="margin-left font-13">It is calculated as the number of days after the Task is triggered (for whichever Task Trigger you select.)</p>
+    <p class="margin-left font-13">The Due Date is informational, and tells teammate when they are expected to complete Tasks. </p>
+  </nb-card-body>
+</nb-card>

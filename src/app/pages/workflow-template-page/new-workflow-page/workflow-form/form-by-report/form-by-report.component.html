@@ -1,0 +1,31 @@
+<ngx-header-card></ngx-header-card>
+<h2>By a report from your software</h2>
+<ul>
+  <li>We export reports from your EMR (or other software), and bring them into AR Proactive.</li>
+  <li>You select which fields (columns) in the Excel/CSV we should look in, and what values we should look for.  If they meet your conditions we will trigger your Workflow.</li>
+</ul>
+<footer>
+  <div class="container-select-next-button">
+    <div class="container-select">
+      <nb-select placeholder="Select your software" fullWidth [selected]="selectedSoftware" (selectedChange)="onSelect($event)">
+        <nb-option value="PCC" >PointClickCare.com (PCC)</nb-option>
+        <nb-option value="CR">CentralReach.com (CR)</nb-option>
+        <nb-option value="DKS">Klein Software (DKS)</nb-option>
+        <nb-option value="CC">Clinicient (CC)</nb-option>
+        <nb-option value="HP">Healthpac (HP)</nb-option>
+        <nb-option value="HCS">Optimal Therapy (HCS)</nb-option>
+      </nb-select>
+    </div>
+    <button nbButton status="primary" size="medium" class="next-step" (click)="nextStep()">
+      Next step
+      <nb-icon icon="chevron-right-outline" pack="eva"></nb-icon>
+    </button>
+  </div>
+  <button class="my-software" nbTooltip="Contact us at workflows@arproactive.com to request an integration to another software that you don't see listed." >
+    <img src="/assets/images/workflow-types/shuttle.png" alt>
+    <div class="text">
+      <h4>Connect with  my software</h4>
+      <p>Create a new connection</p>
+    </div>
+  </button>
+</footer>

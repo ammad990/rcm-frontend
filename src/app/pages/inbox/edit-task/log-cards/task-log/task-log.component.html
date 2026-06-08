@@ -1,0 +1,49 @@
+<nb-card  *ngIf="log" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center p-0 w-100">
+    <div class="log-icon d-block" style="width: 50px;">
+      <img src="./assets/images/arrow_circle_right.svg" class="pr-2">
+    </div>
+    <div class="log-content w-100 p-2" [class.highlightedNote]="log.id == highlightNoteId">
+      <div class="content w-100 mb-2">
+        <p class="mb-0" style="white-space: pre-line" *ngIf="!showNoteEdit else editNoteView;">
+          <b class="text-small">
+            <span [innerHTML]="log.message | safeHtml"></span>
+          </b>
+        </p>
+        <ng-template #editNoteView>
+          <div>
+            <ngx-mention-note
+              [facilityDetails]="facilityDetails"
+              [parent]="this"
+              [width]="'852px'"
+              [height]="'240px'"
+              [initHTML]="log.message"
+              (keydownControlEnter)="editNote.emit({noteId: log.id, message: mentionNote.value})"
+              #mentionNote
+            ></ngx-mention-note>
+            <div class="d-flex justify-content-end">
+              <div class="d-flex">
+                <button nbButton status="danger" size="small" class="font-weight-bold mr-3 pointer" (click)="showNoteEdit = false">Cancel</button>
+                <button nbButton status="primary" size="small" class="font-weight-bold pointer"
+                        (click)="editNote.emit({noteId: log.id, message: mentionNote.value})">{{mentionNote.value === '' ? 'DELETE' : 'SAVE'}}</button>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        <div class="d-flex justify-content-between">
+          <!--          <p class="mb-0">-->
+          <!--            Note imported from Practice Software, written:-->
+          <!--          </p>-->
+        </div>
+      </div>
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <p class="mb-0">Type: <span [ngStyle]="{'color': '#4065f6'}">{{log.category}}</span></p>
+        <div class="author d-flex align-items-end justify-content-end text-right">
+          <span class="text-muted mx-3 small timestamp task-logs" [nbTooltip]="dateCreate.time">{{dateCreate.ago | dateAgo}}</span>
+          <b *ngIf="log.created_by">{{log.created_by}}</b>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+

@@ -1,0 +1,111 @@
+<ng-container (click)="$event.stopPropagation()">
+  <nb-card class="nb-card-small-width select-trigger-card m-0">
+    <nb-card-body class="card-container">
+      <div class="header">
+        <h2>Trigger this Task when...</h2>
+        <img src="assets/images/question-mark-circle-outline.svg" class="ml-2 pointer infoIconSize"
+        [nbPopover]="triggerPopover" nbPopoverTrigger="hover" nbPopoverPlacement="bottom"
+        />
+      </div>
+      <br>
+      <p *ngIf="items.length == 0">Select a condition below to trigger this Task.</p>
+      <nb-select placeholder="Select a trigger" [(selected)]="typeSelected" *ngIf="items.length == 0" (selectedChange)="onSelectChange($event)">
+        <nb-option value="1" (click)="$event.stopPropagation()">When this Workflow triggers</nb-option>
+        <nb-option value="2" (click)="$event.stopPropagation()">A number of days after this Workflow triggers</nb-option>
+        <nb-option value="3" (click)="$event.stopPropagation()" *ngIf="taskCount.length >1">When another Task in this Workflow changes status</nb-option>
+      </nb-select>
+      <div *ngFor="let item of items; let i =index">
+        <div class="selectedOption" *ngIf="item.typeSelected ==1">
+        <p>When this Workflow triggers</p>
+        <nb-icon
+          icon="trash-2-outline"
+          class="trash-icon"
+          ngxTooltip="Remove this condition"
+          (click)="$event.stopPropagation();removeItems(item)"
+        >
+        </nb-icon>
+      </div>
+        <span *ngIf="i >0">
+          <br class="and-condition"> AND <br>
+          <br>
+        </span>
+        <ng-container *ngIf="item.type == 'days'; then triggerDaysTemplate"></ng-container>
+        <ng-container *ngIf="item.type == 'status'; then triggerStatusTemplate"></ng-container>
+        <ng-template #triggerDaysTemplate>
+        <div class="container-selectors" *ngIf="item.typeSelected == 2">
+          <div class="container-days-selector">
+            <span class="description">It is</span>
+            <div class="container-input" ngxTooltip="Enter the number of days. Can be any number from 1 to 2,000.">
+              <input
+                type="number"
+                class="number_input"
+                [(ngModel)]="item.triggerDays"
+                (blur)="onChangeTriggerDays(item)"
+                min="1"
+                max="2000"
+              />
+              <div class="arrows" (click)="$event.stopPropagation()">
+                <nb-icon icon="chevron-up-outline" (click)="$event.stopPropagation();plusNumberDays(item)"></nb-icon>
+                <nb-icon icon="chevron-down-outline" (click)="$event.stopPropagation();minusNumberDays(item)"></nb-icon>
+              </div>
+            </div>
+            <span class="description">day after this Workflow triggers</span>
+            <nb-icon
+              icon="trash-2-outline"
+              class="trash-icon"
+              ngxTooltip="Remove this condition"
+              (click)="$event.stopPropagation();removeItems(item)"
+            ></nb-icon>
+          </div>
+        </div>
+        </ng-template>
+        <ng-template #triggerStatusTemplate>
+          <div class="container-selectors">
+            <div class="container-days-selector triggerDaysWrap">
+              <span class="description">Task # </span>
+              <div class="inline-table">
+                <nb-select class="triggerItems" [(selected)]="item.taskItem" size="small" (selectedChange)="orderChange($event)">
+                  <nb-option *ngFor="let task of taskOrders; let id = index" [value]="task" (click)="$event.stopPropagation()" [disabled]="task == currentTask.order || isValueSelected(task)">
+                    {{ task }}
+                  </nb-option>
+                </nb-select>
+              </div>
+              <span class="description"> is in status </span>
+              <div class="status-btn" [nbPopover]="taskStatusRef" nbPopoverTrigger="click" nbPopoverPlacement="bottom">
+              <button nbButton status="primary" [style.background]="item.color"  type="button" class="mb-0 task-status width-110 no-border" >
+                {{ item.statusName }}
+              </button>
+              <nb-icon class="middle" icon="arrow-ios-downward-outline" pack="eva"></nb-icon>
+            </div>
+              <ng-template #taskStatusRef>
+                <div class="mt-2 ml-2 mr-2 mb-1 width-120">
+                  <div *ngFor="let status of statusList">
+                    <button *ngIf="status.name !== item.statusName" nbButton status="primary" [style.background]="status.color" (click)="statusChange(item, status)" type="button" class="mb-1 task-status width-120 no-border">
+                      {{ status.name }}
+                    </button>
+                  </div>
+                </div>
+              </ng-template>
+              <nb-icon icon="trash-2-outline" class="trash-icon" nbTooltip="Remove this condition" (click)="$event.stopPropagation();removeItems(item)"></nb-icon>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+      <br>
+      <a *ngIf="items.length != taskCount.length && typeSelected >1 && !showAddDropdown" class="blue" (click)="$event.stopPropagation();addOptions()">Add another condition</a>
+      <div>
+      <span class="and-condition" *ngIf="showAddDropdown">AND<br><br></span>
+      <nb-select placeholder="Select a trigger" *ngIf="showAddDropdown" (selectedChange)="addOptionSelectedChange($event)">
+        <nb-option value="2" (click)="$event.stopPropagation()" [disabled]="daysOptionsDisabled">A number of days after this Workflow triggers</nb-option>
+        <nb-option value="3" (click)="$event.stopPropagation()" [disabled]="statusOptionsDisabled">When another Task in this Workflow changes status</nb-option>
+      </nb-select>
+    </div>
+      <div class="footer">
+        <button nbButton status="primary" (click)="onSaveTriggerType()" [disabled]="!typeSelected">Save</button>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-container>
+<ng-template #triggerPopover>
+  <ngx-trigger-workflow-popover type='tasks'></ngx-trigger-workflow-popover>
+</ng-template>

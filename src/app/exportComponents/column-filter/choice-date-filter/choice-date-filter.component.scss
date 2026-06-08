@@ -1,0 +1,23 @@
+ol {
+  list-style: none;
+  margin-left: -32px;
+  margin-bottom: 0;
+}
+
+.choice-dates {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #f2f6ff;
+  margin: 10px 22px;
+  padding: 10px 0;
+}
+
+nb-card-footer {
+  padding: 0 12px;
+  margin: 0;
+}
+
+.ml-21px {
+  margin-left: 20px;
+}

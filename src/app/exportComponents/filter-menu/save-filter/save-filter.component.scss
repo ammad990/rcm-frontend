@@ -1,0 +1,70 @@
+.item-border-bottom {
+  border-color: #edf1f7;
+}
+
+.text-13 {
+  font-size: 13px !important;
+}
+
+.filter-save-form {
+  padding: 24px;
+  position: relative;
+  overflow: auto;
+
+  .form-group {
+    label {
+      color: #8f9bb3;
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+  }
+
+  .form-footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(34, 43, 69, 0.16);
+    padding: 12px 18px;
+
+    button {
+      text-transform: capitalize !important;
+
+      &.status-basic {
+        background-color: transparent !important;
+        border-color: transparent !important;
+      }
+    }
+  }
+}
+.savefilterView , .saveHiddenColumn {
+  margin-left: 5px;
+  width: 18px;
+  cursor: pointer;
+  vertical-align: text-top;
+}
+::ng-deep {
+  .savefilterViewPopup {
+    margin: 10px;
+    max-width: 250px;
+    p {
+      font-size: 13px !important;
+    }
+  }
+  .saveHiddenColumnPopup {
+    margin: 10px;
+    max-width: 310px;
+  }
+  .saveHiddenColumnPopupList {
+    padding-inline-start: 20px;
+    li {
+      margin-top: 20px;
+      font-size: 13px !important;
+    }
+  }
+}
+.ml5 {
+  margin-left: 5px !important;
+}

@@ -1,0 +1,137 @@
+<div>
+  <p>Allow this Workflow to re-trigger for a {{commonFunctions.getAttachedTo(workflowData.attached_to)}} <b>only if</b> they meet the following criteria.
+This prevents the Workflow re-triggering multiple times for a {{commonFunctions.getAttachedTo(workflowData.attached_to)}}.
+</p>
+<hr>
+<p>
+  Only trigger this Workflow <b>if...</b>
+<ng-container *ngTemplateOutlet="retriggerHelper; context: { type: 'general' }"></ng-container>
+</p>
+  <div *ngFor="let rule of developerRules" class="radio-container">
+  <input *ngIf="rule.type && rule.type!='workflow_non_archived'" type="radio"
+         name="rule"
+         [value]="rule.id"
+         [(ngModel)]="selectedRuleId"
+         (change)="onSelectRule(rule.id)"
+         class="radio-input"
+         [ngClass]="{'customTop': rule.type === 'workflow_detail'}"
+         >
+  <ng-container *ngIf="rule.type === 'workflow_active'">
+   <label class="radio-label">
+    <span class="label_desc" (click)="onSelectRule(rule.id)">
+     The {{commonFunctions.getAttachedTo(rule.attached_to)}} does <b>not</b> have this workflow <b>active</b> already.
+   </span>
+     <ng-container *ngTemplateOutlet="retriggerHelper; context: { type: rule.type }"></ng-container>
+   </label>
+ </ng-container>
+
+ <ng-container *ngIf="rule.type === 'workflow_active_inactive'">
+   <label class="radio-label">
+     <span class="label_desc" (click)="onSelectRule(rule.id)">
+     The {{commonFunctions.getAttachedTo(rule.attached_to)}} does <b>not</b> have this workflow <b>active or inactive</b> already. In order words, <b>never re trigger.</b>
+   </span>
+     <ng-container *ngTemplateOutlet="retriggerHelper; context: { type: rule.type }"></ng-container>
+   </label>
+ </ng-container>
+
+  <ng-container *ngIf="rule.type === 'workflow_detail'">
+   <label class="radio-label custom-top-margin">
+    <span class="label_desc" (click)="onSelectRule(rule.id)">
+     The {{commonFunctions.getAttachedTo(rule.attached_to)}} does <b>not</b> have this workflow <b>with the same Report Details</b> already.
+   </span>
+     <ng-container *ngTemplateOutlet="retriggerHelper; context: { type: rule.type }"></ng-container>
+     <br>
+     <span *ngIf="rule.type =='workflow_detail'" class="trigger-disclaimer">First, save a
+     <a (click)="reportsLink()" class="report-link">Report Detail</a>
+    to be associated with the Workflow. Then come back and select this option.</span>
+   </label>
+   </ng-container>
+  <ng-container *ngIf="rule.type === 'admit_date'">
+   <label class="radio-label">
+     The {{commonFunctions.getAttachedTo(rule.attached_to)}} does <b>not</b> have this workflow <b>active or inactive</b> already for this admit date </label>
+     <ng-container *ngTemplateOutlet="retriggerHelper; context: { type: rule.type }"></ng-container>
+  </ng-container>
+</div>
+
+<ng-template #retriggerHelper let-type="type">
+  <nb-icon
+    pack="eva"
+    icon="question-mark-circle-outline"
+    class="help-icon margin-left-10"
+    [nbPopover]="getPopupType(type)"
+    nbPopoverTrigger="hover"
+    nbPopoverPlacement="bottom">
+  </nb-icon>
+</ng-template>
+
+<!-- Generat Instructions template -->
+<ng-template #general>
+  <div class="retrigger-help">
+  <p>Only trigger this Workflow if</p>
+    <ul>
+      <li>
+        These options tell our system what to do if this Workflow has already been triggered before.
+      </li>
+      <li>
+        This is to prevent triggering the Workflow multiple times on the same {{commonFunctions.getAttachedTo(workflowData.attached_to)}}.
+      </li>
+    </ul>
+  </div>
+</ng-template>
+<!-- Workflow active template -->
+<ng-template #workflow_active let-type="type">
+  <div class="retrigger-help">
+  <p>The {{commonFunctions.getAttachedTo(workflowData.attached_to)}} does not have this workflow active already.</p>
+    <ul>
+      <li>
+        Select this option when a {{commonFunctions.getAttachedTo(workflowData.attached_to)}} can only have one of these workflow active at a time.
+      </li>
+      <li>
+        A Workflow is "active" if it contains at least one imcomplete task. Meaning, some Tasks are not yet "Done" (or "Not needed").
+      </li>
+    </ul>
+  </div>
+</ng-template>
+<!-- Workflow active or inactive template -->
+<ng-template #workflow_active_inactive let-type="type">
+  <div class="retrigger-help">
+  <p>The {{commonFunctions.getAttachedTo(workflowData.attached_to)}} does not have this workflow active or inactive already.</p>
+    <ul>
+      <li>
+        Select this option when a {{commonFunctions.getAttachedTo(workflowData.attached_to)}} can only have this workflow triggered once in its lifetime.
+      </li>
+      <li>
+        A Workflow is "active" if it contains at least one imcomplete task. Meaning, some Tasks are not yet "Done" (or "Not needed").
+      </li>
+      <li>
+        A Workflow is "Inactive" if
+        <ul class="custom-padding">
+          <li>
+            all its Tasks are completed (i.e set to "Done" or "Not needed" by the users).
+          </li>
+          <li>
+            The workflow has been archived because the Balance (or Bucket) among changed to $0.00(i.e it got paid).
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</ng-template>
+<!-- Workflow details template -->
+<ng-template #workflow_detail let-type="type">
+  <div class="retrigger-help">
+  <p>The {{commonFunctions.getAttachedTo(workflowData.attached_to)}} does not have this workflow with the same Report Details already.</p>
+    <ul>
+      <li>
+        Select this option if a {{commonFunctions.getAttachedTo(workflowData.attached_to)}} can have multiple workflows (say, running in parallel) but each one must have different Report Details (Other workflows types are not relevant to this criteria).
+      </li>
+      <li>
+        Forexample if there's an existing Workflow(either active or inactive) with detail of "Admit date: <b>1/1/2023</b> then a <b>second</b> workflow the same Admit date: <b>1/1/2023 will</b> not trigger. But a second workflow with Admit date: <b>5/31/2023 will</b> trigger"
+      </li>
+      <li>
+        A Workflow is "active" if it contains at least one incomplete Task. Meaning some Tasks are not yet "Done"(or "Not needed"). A Workflow is "Inactive" if all its Tasks are complete(i.e Done" or "Not needed").
+      </li>
+    </ul>
+  </div>
+</ng-template>
+</div>

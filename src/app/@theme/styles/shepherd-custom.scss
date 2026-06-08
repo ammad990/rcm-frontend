@@ -1,0 +1,145 @@
+.shepherd-theme-custom {
+  background: white;
+  border-radius: 4px;
+  max-width: 370px;
+  width: 90%;
+  box-shadow: 0 8px 24px 0 rgba(34, 43, 69, 0.16), 0 -8px 24px 0 rgba(34, 43, 69, 0.16);
+
+  .shepherd-content .shepherd-header {
+    display: flex;
+    justify-content: space-between;
+    background-color: #fff !important;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+
+    .shepherd-title {
+      margin: 0;
+      color: #000;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .shepherd-cancel-icon {
+      background: none;
+      border: none;
+      font-size: 1.65rem;
+      color: #000;
+      cursor: pointer;
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: #495057;
+      }
+    }
+  }
+
+  .shepherd-text {
+    padding: 1rem;
+    margin: 0;
+    color: #2e3a59;
+    line-height: 1.4;
+    font-size: 0.95rem;
+    background-color: #fff;
+
+    .shepherd-content {
+      background-color: #fff;
+      p {
+        margin: 0;
+        color: #2e3a59;
+        line-height: 1.4;
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  &.shepherd-step-left {
+    border-left: 5px solid #3366ff;
+    margin-left: 20px;
+  }
+  &.shepherd-step-top {
+    border-top: 5px solid #3366ff;
+    margin-top: 20px;
+  }
+
+  .shepherd-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem 1.5rem;
+
+    .shepherd-progress {
+      color: #6c757d;
+      font-size: 0.875rem;
+    }
+
+    .shepherd-button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      font-size: 0.875rem;
+
+      &.shepherd-pagination {
+        color: #79859c;
+        background-color: transparent !important;
+        cursor: default;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0;
+        margin: 0;
+        text-transform: uppercase;
+        &:hover {
+          background-color: transparent !important;
+          cursor: default;
+        }
+      }
+
+      &.shepherd-button-primary {
+        background-color: #3366ff;
+        color: white;
+
+        &:hover {
+          background-color: #1843c3;
+        }
+      }
+
+      &.shepherd-button-secondary {
+        background-color: #6c757d;
+        color: white;
+
+        &:hover {
+          background-color: #5a6268;
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+// Shepherd backdrop styling
+.shepherd-modal-overlay-container {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.shepherd-highlight {
+  border-radius: 4px;
+}
+
+.shepherd-arrow {
+  &::before {
+    background: #3366ff !important;
+  }
+}

@@ -1,0 +1,119 @@
+<nb-card *ngIf="log" class="p-0 border-0 mb-3">
+  <nb-card-body class="d-flex flex-row align-items-center p-0 w-100">
+    <div class="log-icon d-block" style="width: 50px;">
+      <nb-icon
+        status="info"
+        [pack]="currentNote.icon.pack"
+        [icon]="currentNote.icon.icon"
+        style="font-size: 40px;"
+        [ngStyle]="{'color': currentNote.icon.color}"
+        [nbTooltip]="currentNote.icon.tooltip"
+      ></nb-icon>
+    </div>
+    <div class="log-content w-100 p-2" [class.highlightedNote]="log.id == highlightNoteId">
+      <div class="content w-100 mb-2 noteMessage">
+        <p class="mb-0" *ngIf="!showNoteEdit else editNoteView;">
+          <b class="text-small noteContainer" [ngxColorize]="log.note" [innerHTML]="log.note" (click)="clickNoteDiv($event)"></b>
+        </p>
+        <ng-template #editNoteView>
+          <div>
+            <ngx-mention-note
+              [showTextEditor] ="showTextEditor"
+              [facilityDetails]="facilityDetails"
+              [parent]="this"
+              [width]="'852px'"
+              [height]="'fit-content'"
+              [initHTML]="log.note"
+              (input)="onNoteChange(mentionNote.value)"
+              (htmlChange)="onNoteChange($event || mentionNote.value)"
+              (keydownControlEnter)="saveNote(mentionNote.value)"
+              (noteChanged)="noteChanged.emit($event)"
+              #mentionNote
+            ></ngx-mention-note>
+            <div class="d-flex  mt-3 justify-content-between">
+              <div class="d-flex">
+                <p class="mb-0"> Remind me to follow up on this Note on
+                  <input id="editTaskDue" nbInput [nbDatepicker]="editDueDate" [(ngModel)]="dueDate"
+                  placeholder="Pick Due Date"
+                  class="ml-3"
+                  autocomplete="off"
+                  [nbPopover]="dueDateTooltip"
+                  nbPopoverTrigger="hover" >
+                  <nb-datepicker
+                    #editDueDate
+                    [min]="today"
+                    [format]="config.dateFormat"
+                    (dateChange)="setDueDate($event)">
+                  </nb-datepicker>
+                </p>
+              </div>
+              <div class="d-flex">
+                <button nbButton status="danger" size="small" class="font-weight-bold mr-3 pointer"
+                        (click)="cancelEdit()">Cancel
+                </button>
+                <button nbButton status="primary" size="small" class="font-weight-bold pointer"
+                        (click)="saveNote(mentionNote.value)" [disabled]="!isChanged && !isDueDateChanged">{{mentionNote.value === '' ? 'DELETE' : 'SAVE'}}</button>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+      <div class="d-flex flex-row justify-content-between align-items-center">
+        <p class="mb-0">
+          <span class="text-muted" style="font-size: 12px">{{log.payer_desc ? log.payer_desc : ''}} &nbsp;</span>
+          <span class="dot-before text-muted small"
+                nbTooltip="The Bucket date with which this Bucket note is associated."
+                nbTooltipPlacement="bottom">
+            <span *ngIf="log.bucket_date">{{log.bucket_date | date : "MMM ''YY"}}</span>
+            <span *ngIf="!log.bucket_date">Unknown bucket date</span>
+          </span>
+          <span class="dot-before text-muted small" *ngIf="log.bucket_balance && log.bucket_balance !== null"
+                nbTooltip="The Bucket amount when this Bucket note was entered."
+                nbTooltipPlacement="bottom"
+          >
+            {{log.bucket_balance| currency: 'USD' :'symbol':'1.2-2'}}
+          </span>
+        </p>
+        <div class="author d-flex align-items-end justify-content-end text-right">
+         <span *ngIf="!log.note.match(regex)">
+           <span class="text-muted mx-2 small pointer text-decoration-underline" nbTooltip="Edit note"
+                 (click)="onEditNote()"
+                 *ngIf="(log.user.id && currentUserId) && ( currentUserId === log.user.id)">Edit</span>
+           <span class="text-muted mx-2 small pointer text-decoration-underline" nbTooltip="Delete note"
+                 (click)="editNote.emit({noteId: log.id, message: '', type: 'bucket'})"
+                 *ngIf="(log.user.id && currentUserId) && ( currentUserId === log.user.id)">Delete</span>
+         </span>
+          <span class="text-muted mx-3 small timestamp bucket-notes"
+                [nbTooltip]="dateCreate.time + '. This is when the note was saved'">
+            {{dateCreate.ago | dateAgo}}
+          </span>
+          <span class="text-muted mr-3 small"
+                nbTooltipPlacement="bottom"
+                [nbTooltip]="dateCreate.time + '. This is when the note was updated.'"
+                *ngIf="log.updated_at_formatted && (log.created_at_formatted  !== log.updated_at_formatted); else checkEdit">(edited)</span>
+          <ng-template #checkEdit>
+            <span *ngIf="showEditedText" class="text-muted mr-3 small" [nbTooltip]="'Right now'">(edited)</span>
+          </ng-template>
+          <b>{{commonFunctions.getUserName(log.user.first_name, log.user.last_name)}}</b>
+        </div>
+      </div>
+    </div>
+    <ng-template #dueDateTooltip>
+      <nb-card class="mb-0 dueDateCard">
+        <nb-card-body class="p-1 mb-0">
+          <p class="mb-1">Select/update a date on which you want to be reminded about this Note</p>
+          <p class="mb-0">
+            This will create/update Task to appear in your Task Inbox. It will have a Due Date of the date you select here.</p>
+        </nb-card-body>
+      </nb-card>
+    </ng-template>
+  </nb-card-body>
+</nb-card>
+<ng-image-fullscreen-view
+    [images]="imageObject"
+    [show]="showFullScren"
+    (close)="closeEventHandler()">
+  </ng-image-fullscreen-view>
+<a [href]="urlDownloadImage | safe" *ngIf="showFullScren" download="my-image.jpg" class="download-image-button">
+  <nb-icon icon="cloud-download-outline"></nb-icon>
+</a>

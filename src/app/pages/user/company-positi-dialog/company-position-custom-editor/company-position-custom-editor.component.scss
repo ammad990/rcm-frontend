@@ -1,0 +1,27 @@
+.user-button {
+  justify-content: space-between;
+  font-weight: bold;
+  text-transform: none;
+  padding: 0 1.125rem !important;
+  & p {
+    margin: 0;
+    font-weight: bold;
+    padding: 8px 0 !important;
+  }
+}
+.checkboxLabel {
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(143, 155, 179, 0.16);
+    color: #222b45;
+  }
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}

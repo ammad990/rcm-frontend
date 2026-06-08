@@ -1,0 +1,161 @@
+<div>
+  <div>
+    <button nbButton size="medium" [nbTooltip]="showFilters ? 'Hide filter panel':'Show filter panel' " nbTooltipClass="filter-toggle-tooltip" (click)="toggleFilterView()" class="float-right mt-1 border-0 bg-white filter-toggle-btn">
+      <i class="fas" [class]="showFilters ? 'fa-angle-right': 'fa-angle-left'"></i>
+    </button>
+    <div class="filter-btn w-75" (click)="toggleFilterView()">
+      <nb-icon icon="funnel-outline"></nb-icon>
+      <span>Filter</span>
+    </div>
+  </div>
+  <div *ngIf="showFilters">
+    <!-- Start filter -->
+    <div cdkOverlayOrigin class="filter-button-overlay mb-3" #triggerFacility="cdkOverlayOrigin" (click)="togglePopoverOpen(0)">
+      <button class="w-100 text-left border-0"> Facility
+        <nb-icon pack="eva" [icon]="hasFilter(0) ? 'funnel':'chevron-down-outline'" class="icon-indicate float-right align-text-bottom" [class.funnel-icon]="hasFilter(0)"></nb-icon>
+      </button>
+    </div>
+
+    <div cdkOverlayOrigin class="filter-button-overlay mb-3" #triggerPayerType="cdkOverlayOrigin" (click)="togglePopoverOpen(1)">
+      <button class="w-100 text-left border-0"> Payer Type
+        <nb-icon pack="eva" [icon]="hasFilter(1) ? 'funnel':'chevron-down-outline'" class="icon-indicate float-right align-text-bottom" [class.funnel-icon]="hasFilter(1)"></nb-icon>
+      </button>
+    </div>
+
+    <div cdkOverlayOrigin class="filter-button-overlay" #triggerPayerName="cdkOverlayOrigin" (click)="togglePopoverOpen(2)">
+      <button class="w-100 text-left border-0"> Payer Name
+        <nb-icon pack="eva" [icon]="hasFilter(2) ? 'funnel':'chevron-down-outline'" class="icon-indicate float-right align-text-bottom" [class.funnel-icon]="hasFilter(2)"></nb-icon>
+      </button>
+    </div>
+
+    <div>
+      <ng-container #dasbhoardFilterContainer>
+        <div class="filter-container"></div>
+      </ng-container>
+        <div class="d-flex justify-content-between shareView px-3 py-3" *ngIf="isComponentLoaded">
+          <div>
+            <button nbButton (click)="btnClearAllFilter($event)" class="pl-1 pr-1">Clear all filters</button>
+          </div>
+          <div [nbSpinner]="loaderShareFilterView" nbSpinnerStatus="primary">
+            <button nbButton outline nbTooltipClass="filter-toggle-tooltip" status="primary" class="pl-1 pr-1" nbTooltip="Get a link to this filtered view of the report" nbTooltipPlacement="bottom" (click)="btnOnShareFilterView($event)">
+              <nb-icon icon="link-2-outline"></nb-icon>
+              Share filter view
+            </button>
+          </div>
+        </div>
+        <ngx-gl-code [glCodes]="glCodes"></ngx-gl-code>
+    </div>
+
+    <!-- Facility  -->
+    <ng-template
+      cdkConnectedOverlay cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+      [cdkConnectedOverlayHasBackdrop]="true" [cdkConnectedOverlayOrigin]="triggerFacility"
+      [cdkConnectedOverlayOpen]="overlayStates[0]" [cdkConnectedOverlayPositions]="positions"
+      [cdkConnectedOverlayWidth]="triggerFacility.elementRef.nativeElement.offsetWidth + 'px'"
+
+      (detach)="overlayStates[0] = false" (backdropClick)="onBackDropClick(0)">
+      <nb-card class="shadow column-filter-card w-100">
+        <nb-card-body class="p-0 m-0">
+          <!-- Start Filtering -->
+          <ngx-filter>
+            <div class="filter">
+              <ngx-choice-filter [choiceElements]="facilityList" [selectedChoiceElement]="selectedChoicesFacility"
+                [resetfilteredChoiceElements]="resetFilter" [autoApply]="autoFilter"
+                (onChecked)="onCheckedChoiceFilter($event,0)">
+              </ngx-choice-filter>
+              <ng-content select=".filter"></ng-content>
+            </div>
+          </ngx-filter>
+        </nb-card-body>
+        <nb-card-footer class="bottom-buttons">
+          <div class="d-flex justify-content-between">
+            <div>
+              <button size="small" class="clear-filter" (click)="btnOnClearFilter(0)" nbButton [disabled]="disableClearFilterBtnFacility">
+                Clear filter
+              </button>
+            </div>
+            <div>
+              <button size="small" nbButton (click)="btnOnCancel(0)">Cancel</button>
+              <button size="small" nbButton (click)="btnOkEvent(0)" status="primary">Ok</button>
+            </div>
+          </div>
+        </nb-card-footer>
+      </nb-card>
+    </ng-template>
+    <!--  -->
+
+    <!-- Payer Type -->
+    <ng-template
+      cdkConnectedOverlay cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+      [cdkConnectedOverlayHasBackdrop]="true" [cdkConnectedOverlayOrigin]="triggerPayerType"
+      [cdkConnectedOverlayOpen]="overlayStates[1]" [cdkConnectedOverlayPositions]="positions"
+      [cdkConnectedOverlayWidth]="triggerPayerType.elementRef.nativeElement.offsetWidth + 'px'"
+      (detach)="overlayStates[1] = false" (backdropClick)="onBackDropClick(1)">
+      <nb-card class="shadow column-filter-card w-100">
+        <nb-card-body class="p-0 m-0">
+          <!-- Start Filtering -->
+          <ngx-filter>
+            <div class="filter">
+              <ngx-choice-filter [autoApply]="autoFilter"
+                [choiceElements]="choiceElementsPayerType" [selectedChoiceElement]="selectedChoicesPayerType"
+                (onChecked)="onCheckedChoiceFilter($event,1)">
+              </ngx-choice-filter>
+              <ng-content select=".filter"></ng-content>
+            </div>
+          </ngx-filter>
+        </nb-card-body>
+        <nb-card-footer class="bottom-buttons">
+          <div class="d-flex justify-content-between">
+            <div>
+              <button size="small" class="clear-filter" (click)="btnOnClearFilter(1)" nbButton [disabled]="disableClearFilterBtnPayerType">
+                Clear filter
+              </button>
+            </div>
+            <div>
+              <button size="small" nbButton (click)="btnOnCancel(1)">Cancel</button>
+              <button size="small" nbButton (click)="btnOkEvent(1)" status="primary">Ok</button>
+            </div>
+          </div>
+        </nb-card-footer>
+      </nb-card>
+    </ng-template>
+    <!--  -->
+
+    <!-- Payer Name -->
+    <ng-template
+    cdkConnectedOverlay cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+    [cdkConnectedOverlayHasBackdrop]="true" [cdkConnectedOverlayOrigin]="triggerPayerName"
+    [cdkConnectedOverlayOpen]="overlayStates[2]" [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayWidth]="triggerPayerName.elementRef.nativeElement.offsetWidth + 'px'"
+    (detach)="overlayStates[2] = false" (backdropClick)="onBackDropClick(2)">
+    <nb-card class="shadow column-filter-card w-100">
+      <nb-card-body class="p-0 m-0">
+        <!-- Start Filtering -->
+        <ngx-filter>
+          <div class="filter">
+            <ngx-choice-filter [autoApply]="autoFilter"
+              [choiceElements]="choiceElementsPayerName" [selectedChoiceElement]="selectedChoicesPayerName"
+              (onChecked)="onCheckedChoiceFilter($event,2)">
+            </ngx-choice-filter>
+            <ng-content select=".filter"></ng-content>
+          </div>
+        </ngx-filter>
+      </nb-card-body>
+      <nb-card-footer class="bottom-buttons">
+        <div class="d-flex justify-content-between">
+          <div>
+            <button size="small" class="clear-filter" (click)="btnOnClearFilter(2)" nbButton [disabled]="disableClearFilterBtnPayerName">
+              Clear filter
+            </button>
+          </div>
+          <div>
+            <button size="small" nbButton (click)="btnOnCancel(2)">Cancel</button>
+            <button size="small" nbButton (click)="btnOkEvent(2)" status="primary">Ok</button>
+          </div>
+        </div>
+      </nb-card-footer>
+    </nb-card>
+    </ng-template>
+    <!-- end of filter -->
+  </div>
+</div>

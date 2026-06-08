@@ -1,0 +1,30 @@
+.highlightedNote {
+    border: 2px solid #ffc94d !important;
+    background: var(--transparent-warning-8, rgba(255, 170, 0, 0.08)) !important;
+}
+::ng-deep {
+  .log-content {
+    p {
+      white-space: pre-wrap;
+    }
+  }
+  .container-note {
+    overflow-wrap: break-word;
+    img {
+      cursor: pointer;
+      max-width: 400px;
+    }
+    .download-image-button {
+      position: fixed;
+      z-index: 1032;
+      top: 1rem;
+      right: 4rem;
+      color: #ffffff;
+
+      nb-icon {
+        font-size: 1.5rem;
+        color: #ffffff;
+      }
+    }
+  }
+}

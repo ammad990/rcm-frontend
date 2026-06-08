@@ -1,0 +1,60 @@
+<h5 class="mb-3">Bucket Note Counter: change it to read (no color)</h5>
+
+<div class="row mb-3">
+  <div class="offset-1 col-9">
+    <p class="font-18"><b>when a Bucket is paid</b> ($0.00) <b>or has a credit balance</b> (less than $0.00)</p>
+  </div>
+  <div class="col-2">
+    <nb-toggle [(checked)]="state1" (change)="switchChange(state1,'state1')"></nb-toggle>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="offset-1 col-9">
+    <p class="font-18"><b>when a Bucket is paid</b> ($0.00) but <b>not</b> when it has a credit balance (less
+      than $0.00)</p>
+  </div>
+
+  <div class="col-2">
+    <nb-toggle [(checked)]="state2" (change)="switchChange(state2,'state2')"></nb-toggle>
+  </div>
+</div>
+
+<div class="row">
+  <div class="offset-1 col-8">
+    <ul class="ml-n4 text-secondary fw-light">
+      <li> With this setting turned on, the system will automatically mark Bucket Notes as seen (white color) when <br>
+        the
+        bucket is paid ($0.00 or credit balance). This helps keep your AR Aging clean and focused.
+      </li>
+      <li> Leave this setting off, if you’re prefer to manually set Notes to read.
+      </li>
+      <li>
+        Background: when other Users add Notes to a bucket (current, 30, 60 etc.) you will see a Note counter appear
+        <br>
+        with a
+        red color on the Bucket on your AR Aging page. This is to alert you of new Notes waiting to be read.
+      </li>
+    </ul>
+  </div>
+  <div class="col-3 d-flex justify-content-center">
+    <div class="setting-gif-box">
+      <p class="text-uppercase text-center font-weight-bold mb-0">
+        How the note counter will behave
+      </p>
+      <div class="text-center">
+        <img *ngIf="!state1 && !state2" class="" src="assets/gif/settings/bucket-note/both-switches-off.gif" alt="">
+        <img *ngIf="state1" src="assets/gif/settings/bucket-note/top-switches-on.gif" alt="">
+        <img *ngIf="state2" src="assets/gif/settings/bucket-note/bottom-switches-on.gif" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="offset-1 col-10">
+    <div class="text-center">
+      <button nbButton size="giant" [disabled]="!isChange" (click)="btnSaveNoteCounter()" status="primary">Save</button>
+    </div>
+  </div>
+</div>

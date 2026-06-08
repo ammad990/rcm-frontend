@@ -1,0 +1,371 @@
+.c-number {
+  //min-width: 85px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+.c-workflowName {
+  display: flex;
+  align-items: center;
+  .name {
+    display: block;
+    width: 378px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5;
+    font-size: 17px;
+  }
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.workflowTemplateRow td {
+  height:48px;
+}
+.workflowTemplateRow td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #d5d9e0;
+
+}
+.workflowTemplateRow {
+  background-color: #fff;
+  nb-icon {
+    font-size: 25px !important;
+    cursor: pointer;
+  }
+}
+.saveButton {
+  margin-top: -32px;
+  //position: absolute;
+  //bottom: 10px;
+  //right: 5px;
+  //z-index: 2;
+}
+.selectBlock {
+  position: relative;
+  //padding-right: 20px;
+  .questionIcon {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+  }
+}
+.task_heading {
+  font-size: 30px;
+  line-height: 40px;
+}
+.task_description {
+  font-size: 15px;
+  line-height: 24px;
+}
+.position-right {
+  float:right;
+}
+.taskConfirmation nb-card-footer {
+  border:none !important;
+}
+.taskConfirmation nb-card-header {
+  border:none !important;
+}
+.mtop-0 {
+  margin-top:0 !important;
+}
+.working-bg {
+    background: #ffaa00;
+    padding: 4px 6px;
+    margin-left: 3px;
+    margin-right: 3px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight:bold;
+}
+.need-bg {
+    background: #00d68f;
+    padding: 4px 6px;
+    margin-left: 3px;
+    margin-right: 3px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight:bold;
+}
+.mb-3 {
+  margin-bottom:3px !important;
+}
+.mb-10 {
+  margin-bottom:10px !important;
+}
+.collapsing {
+  -webkit-transition: none;
+  transition: none;
+  display: none;
+}
+.mouse-hover {
+  display: none;
+}
+.c-workflowName:hover .mouse-hover {
+  display: block;
+}
+.pad-bottom-0 {
+  padding-bottom:0 !important;
+}
+.margin-bottom-0 {
+  margin-bottom:0 !important;
+}
+.close-bg {
+  background-color: #f6f7f9 !important;
+  border:1px solid #8f9bb3 !important;
+}
+.close-color {
+  color: #8f9bb3 !important;
+}
+.max-width-775 {
+  max-width: 775px;
+}
+.width-785 {
+  width:785px;
+}
+.float-left {
+  float: left;
+}
+.change-btn {
+  float: right;
+  margin-right: 5px;
+  margin-bottom: 0;
+  line-height:48px;
+}
+.change-btn a {
+    padding: 5px;
+    color: #3366ff;
+    border: 1px solid #3366ff;
+    font-size: 0.875rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.change-btn .help-icon {
+  margin-left:10px;
+  color:grey;
+  cursor:pointer;
+}
+.change-trigger-popup {
+  width: 500px;
+  max-width: 500px;
+}
+.change-trigger-popup .header {
+  background:#3366ff;
+}
+.change-trigger-popup .content {
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+  width: 50px;
+  float: right;
+}
+.change-trigger-popup .content .close {
+    background: #3366ff;
+    border: 1px solid #3366ff;
+    color: #fff;
+}
+.change-trigger-popup .content .close .close-icon {
+  margin-top: -1.125rem !important;
+  margin-right: -10px !important;
+}
+.color-white {
+  color: #fff;
+}
+.grey-settings {
+  color: grey;
+  margin-top: 20px;
+}
+.border-footer {
+  border-top: 1px solid #edf1f7 !important;
+}
+.settingPopup {
+  width: 800px;
+  max-width: 800px;
+}
+.settingPopup .header {
+  border-bottom: 1px solid #edf1f7 !important;
+  padding: 13px 8px 0 31px;
+}
+.settingPopup .header .content {
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+}
+.settingPopup .header .close {
+  background: #fff;
+  border: 1px solid #fff;
+}
+.settingPopup .close-icon {
+  margin-top:-1.125rem !important;
+}
+.custom-head {
+  width:50%;
+  color: #3366ff;
+}
+.mg-3 {
+  margin-right:3px;
+}
+.settingPopup .body {
+  background: #f2f6ff;
+}
+.settingPopup .body {
+  background: #f2f6ff;
+}
+.schedule-content {
+  width:51.5%;
+  background: #fff;
+}
+.changeTriggerHelp {
+  width: 455px;
+  margin: 5px;
+}
+.changeTriggerHelp p {
+  font-size:13px;
+  margin:10px;
+}
+.changeTriggerHelp a {
+  color: #4176dd;
+  font-weight:bold;
+  cursor: pointer;
+  text-decoration:none;
+}
+.grey-bg {
+  background: #f7f9fc;
+}
+.triggerRulesSelect {
+  display:block;
+}
+.creator-select {
+  display:block;
+  min-width:270px;
+}
+::ng-deep {
+  .triggerRulesSelect .select-button {
+    border: 1px solid #3366ff !important;
+    color: #3366ff !important;
+    text-align: center !important;
+  }
+  .triggerRulesSelect .select-button:hover {
+    background:#3366ff !important;
+    color: #fff !important;
+  }
+  .triggerRulesSelect nb-icon:hover {
+    color: #fff !important;
+  }
+}
+.grey-bg {
+  background: #f7f9fc;
+}
+.wt-action p {
+  cursor:pointer;
+}
+.workflowActions a {
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:bold;
+  radius: 4px;
+}
+.m-10 {
+  margin: 10px;
+}
+.center {
+  text-align: center;
+}
+.mg-0 {
+  margin:0;
+}
+.copyAction {
+  color:#3366ff;
+  margin-right:10px;
+}
+.pad-10 {
+  padding:10px;
+}
+.text-gray_new {
+  color: #8f9bb3;
+}
+.wt-creator-width {
+  min-width:296px;
+}
+.wt-action-width {
+  min-width:80px;
+}
+.mb-35 {
+  margin-bottom: 35px;
+  border:1px solid red;
+}
+.no-decoration {
+  color: #3366ff;
+  text-decoration: none;
+}
+.mr-1 {
+  margin-right: -0.7rem !important;
+}
+.shadow-custom {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.block {
+  display:block;
+}
+.setup-trigger {
+  background: #ffaa00;
+}
+.transparent-close {
+  background: transparent !important;
+  border: none !important;
+}
+.right {
+  float:right;
+}
+.custom-cancel {
+  background: #f7f9fc;
+}
+.custom-retrigger-head {
+  width:65%;
+  color: #3366ff;
+  font-size:22px;
+  margin-bottom: 0;
+  line-height: 48px;
+}
+.retrigger-dialog {
+  width:1100px;
+}
+.pad-0 {
+  padding-bottom:0;
+  padding-top:0;
+}
+.rules-scroll {
+  max-height:600px;
+}
+.custom-test {
+  background-color: #3366ff !important;
+  border-color: #3366ff !important;
+  color: #ffffff !important;
+}
+.blue-color {
+  color: #1a34b8 !important;
+}
+.switch_heading {
+  font-size: 20px;
+  line-height: 20px;
+}
+.switch-popup {
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+}
+.flex {
+  display: flex;
+  justify-content: space-between;
+}
+.wf-trigger-td {
+  min-width:275px;
+}
+::ng-deep nb-tooltip {
+  white-space: pre-line;
+}

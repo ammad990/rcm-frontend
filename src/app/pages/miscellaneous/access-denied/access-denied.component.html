@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="mx-auto layout">
+      <div class="text-card d-flex">
+        <div class="header">Oops!</div>
+        <div class="title" *ngIf="!type">You don’t have permission to view this file attachment.</div>
+        <div class="title" *ngIf="type === 'information'">You don’t have permission to view this information.</div>
+        <div class="description" *ngIf="!type">This is because you don’t have access to the Facility
+          with which this attachment is associated.
+          To view the attachment, ask an Admin user to download it and email it to you.
+          Or ask an Admin user to give you access to the Facility.
+          You can see Admins on the <a [routerLink]="" (click)="goToUsers()">Users Page</a>.</div>
+        <div class="description" *ngIf="type === 'information'">This is because you don’t have access to the Facility
+          with which this information is associated.
+          To view the information, ask an Admin user to download it and email it to you.
+          Or ask an Admin user to give you access to the Facility.
+          You can see Admins on the <a [routerLink]="" (click)="goToUsers()">Users Page</a>.</div>
+        <div class="buttons-container mx-auto">
+          <div class="buttons-element">
+            <button nbButton (click)="goToTaskInbox()" type="button" status="primary" class="button-taskinbox">
+              <img src="./assets/images/task_inbox.svg">&nbsp;Task Inbox
+            </button>
+            <button nbButton (click)="goToARAging()" type="button" status="primary" class="button-araging">
+              <img src="./assets/images/ar_aging.svg">&nbsp;AR Aging
+            </button>
+          </div>
+        </div>
+      </div>
+      <nb-card class="image-card image-layout">
+        <nb-card-body>
+          <img src="./assets/images/access_denied.svg">
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</div>

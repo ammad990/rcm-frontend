@@ -1,0 +1,61 @@
+.dashboardMainCard {
+ // max-height: calc(100vh - 78px);
+}
+::ng-deep {
+  .ngx-charts {
+    height: 500px;
+  }
+  .chartDownloadBtn {
+    background-color: #38abfb!important;
+    border-color: #38abfb!important;
+  }
+  .bar, .arc-group .arc {
+    cursor: auto!important;
+  }
+  .minH-500 {
+    min-height: 500px;
+  }
+  .maxW-400 {
+    max-width: 400px;
+  }
+}
+::ng-deep {
+  .ngx-charts-tooltip-content.animate {
+    transition: none !important;
+  }
+}
+.zoomed-iframe {
+  width: 100%; /* iframe width */
+  height: 900px; /* iframe height */
+  transform-origin: 0 0; /* transformation origin */
+  transform: scale(1); /* iframe to 150% */
+}
+::ng-deep {
+  .reportClass {
+    height: 45rem;
+    iframe {
+      border-width: 0;
+    }
+  }
+}
+
+.report-expanded, .report-collapsed, .filter-collapsed, .filter-expanded {
+  width: 100%;
+  position: relative;
+}
+
+.report-expanded {
+  max-width: calc(100% - 50px);
+  padding-left: 15px;
+}
+.report-collapsed {
+  max-width: 75%;
+  padding-left: 15px;
+}
+.filter-collapsed {
+  max-width: 50px;
+  border-color: #929ec0 !important;
+}
+.filter-expanded {
+  max-width: 24%;
+}

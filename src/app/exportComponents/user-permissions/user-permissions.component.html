@@ -1,0 +1,88 @@
+<div >
+   <table>
+      <ng-container *ngFor="let module of groupedPermissions">
+         <ng-container *ngFor="let group of module.groups; let groupIndex = index; let last = last">
+            <!-- Row with permission title -->
+            <tr >
+               <!-- First Column: either the permission title or the module name -->
+               <td class="module-title"
+                [class.indented]="group.permissions[0].title"
+                [class.border-top]="!group.permissions[0].title"
+                [ngStyle]="last ? {'border-bottom': '1px solid #e0e0e0'} : null"
+                >
+               {{ group.permissions[0].title || module.module }}
+               </td>
+               <!-- Left Permission Cell -->
+               <ng-container *ngIf="getPermissionByPosition(group.permissions, 'left') as leftPerm">
+                 <td class="left-border"
+                     [attr.colspan]="leftPerm.key === 'access_all_mention' ? 3 : null"
+                     [ngClass]="leftPerm.key === 'access_all_mention' ? 'full-column' : 'left-column'">
+                   <div class="checkbox-wrapper d-flex align-items-center justify-between"
+                        [ngClass]="{ 'disabled': disabledPermissions(group.permissions) }">
+                     <input type="checkbox"
+                            class="key_{{leftPerm.key}} {{leftPerm?.allow == 1 ? 'checked': 'unchecked'}}"
+                            [checked]="leftPerm?.allow == 1"
+                            (change)="onChangePermissions($event, leftPerm)">
+                     <label [ngClass]="leftPerm.key === 'access_all_mention' ? 'label-full' : 'label-left'">
+                       {{ leftPerm.label }}
+                     </label>
+                     <div 
+                     class="tooltip-area-left" 
+                     [ngClass]="leftPerm.key === 'access_all_mention' ? 'relative-tooltip' : ''"
+                          *ngIf="leftPerm.tooltip"
+                          >
+                       <nb-icon
+                         pack="eva"
+                         icon="question-mark-circle-outline"
+                         class="info ml-3 pointer"
+                         [nbPopover]="tooltipTemplate"
+                         nbPopoverTrigger="hover"
+                         nbPopoverPlacement="top"
+                         (mouseenter)="showTooltip(leftPerm.tooltip)">
+                       </nb-icon>
+                     </div>
+
+                   </div>
+                 </td>
+               </ng-container>
+
+               <!-- Right Permission Cell -->
+                <ng-container *ngIf="getPermissionByPosition(group.permissions, 'right') as rightPerm; else emptyRight">
+                     <td class="left-border right-column">
+                     <div class="checkbox-wrapper d-flex align-items-center justify-between" [ngClass]="{ 'disabled': disabledPermissions(group.permissions) }">
+                        <input type="checkbox"
+                        class="key_{{rightPerm.key}} {{rightPerm?.allow == 1 ? 'checked': 'unchecked'}}"
+                        [checked]="rightPerm?.allow == 1" (change)="onChangePermissions($event, rightPerm)">
+                        <label class="label-right">{{ rightPerm.label }}</label>
+                        <div class="tooltip-area-right m-l-90" *ngIf="rightPerm.tooltip">
+                           <nb-icon
+                           pack="eva"
+                           icon="question-mark-circle-outline"
+                           class="info ml-3 pointer"
+                           [nbPopover]="tooltipTemplate"
+                           nbPopoverTrigger="hover"
+                           nbPopoverPlacement="top"
+                           (mouseenter)="showTooltip(rightPerm.tooltip)"
+                           ></nb-icon>
+                        </div>
+                     </div>
+                  <ng-template #emptyRight>
+                     <div class="empty-cell">{{rightPerm.key}}</div>
+                  </ng-template>
+               </td>
+               </ng-container>
+            </tr>
+         </ng-container>
+      </ng-container>
+   </table>
+</div>
+<ng-template #loading>
+   <div class="empty-cell">Loading...</div>
+</ng-template>
+<ng-template #tooltipTemplate>
+   <nb-card class="mb-0">
+      <nb-card-body class="mb-0 py-2 px-3 tooltip-wrapper">
+         <div class="tooltip-content" [innerHTML]="currentTooltipHtml"></div>
+      </nb-card-body>
+   </nb-card>
+</ng-template>

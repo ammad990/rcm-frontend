@@ -1,0 +1,21 @@
+<div class="single-position">
+    <div class="d-flex pointer p-2 border-bottom justify-content-between">
+      <span class="mr-3 name" >{{position.name}}</span>
+      <span style="min-width: 70px;" class="d-flex">
+        <nb-icon
+          pack="eva"
+          icon="edit-outline"
+          class="mr-2 d-block single-position-icon single-edit"
+          (click)="onTriggerEdit.emit(position.id);"
+          nbTooltip="Edit"
+        ></nb-icon>
+        <nb-icon
+          pack="eva"
+          icon="trash-2-outline"
+          class="mr-2 d-block single-position-icon single-delete"
+          (click)="onTriggerDelete.emit(position.id)"
+          nbTooltip="Delete"
+        ></nb-icon>
+      </span>
+    </div>
+</div>

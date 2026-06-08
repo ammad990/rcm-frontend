@@ -1,0 +1,238 @@
+<div class='text-center mt-1'>
+
+  <nb-checkbox [checked]='checkStatus' (checkedChange)='onCheckedFilter($event)' class=''></nb-checkbox>
+  <nb-icon pack='eva' icon='arrow-ios-downward-outline' (click)="resetCounter()" [nbPopover]='statusRef'
+           nbPopoverPlacement='bottom'
+           nbPopoverTrigger='click'
+           class='ml-1'
+           style="cursor: pointer;"
+  ></nb-icon>
+  <ng-template #statusRef>
+    <div style='width: 355px;' class="afterCloseButtonContent">
+      <nb-tabset>
+        <nb-tab tabTitle="Status" class="p-0">
+          <nb-card class="p-0 m-0" *ngIf="tableName === 'inbox' && checkStatus">
+            <nb-card-header class="py-2 px-2 m-0">
+              <p class="mb-1"><b>
+                You selected all {{ bulkUpdatesService.inbox.checkedTasks.length }} Tasks on this page
+              </b></p>
+              <nb-checkbox (checkedChange)="onAllCheck($event);" class="allCheckbox"
+                           *ngIf="bulkUpdatesService.inbox.total > 25">
+                Do you want to select all {{ bulkUpdatesService.inbox.total }} Tasks on all pages that match the current
+                filter?
+              </nb-checkbox>
+            </nb-card-header>
+          </nb-card>
+          <nb-card>
+            <nb-card-header class='px-2 py-2' [innerHTML]="headerText">
+            </nb-card-header>
+            <nb-card-body class='px-2'>
+              <div *ngIf='statusList'>
+                <ng-container *ngFor='let status of statusList'>
+                  <p *ngIf="status.enabled">
+                    <button
+                      [disabled]="!editPermissions"
+                      nbButton
+                      status='primary'
+                      fullWidth
+                      class="border-0"
+                      [ngStyle]="{'background': status.color}"
+                      (click)='onStatesChange(status.code)'
+                    >{{ status.name }}
+                    </button>
+                  </p>
+                </ng-container>
+              </div>
+              <div *ngIf='tableName === "workflow"'>
+                <nb-radio-group [(ngModel)]='selectedRadio' [disabled]="!editPermissions">
+                  <nb-radio value='0'
+                  [disabled]="!editPermissions || !showOnlyUserStatus()" *ngIf="showOnlyUserStatus() || showAllUserStatus()"
+                  >Update <b>only my</b> Tasks in each Workflow
+                  </nb-radio>
+                  <nb-radio value='1'
+                  [disabled]="!editPermissions || !showAllUserStatus()" *ngIf="showAllUserStatus()"
+                  >Update <b>all</b> Tasks in each Workflow</nb-radio>
+                </nb-radio-group>
+              </div>
+              <div *ngIf='tableName != "workflow"'>
+                <nb-radio-group [(ngModel)]='selectedRadio' [disabled]="!editPermissions">
+                  <nb-radio value='0'
+                  [disabled]="!editPermissions || !showOnlyUserStatus()" *ngIf="showOnlyUserStatus() || showAllUserStatus()"
+                  >Update <b>only my</b> Tasks
+                  </nb-radio>
+                  <nb-radio value='1'
+                  [disabled]="!editPermissions || !showAllUserStatus()" *ngIf="showAllUserStatus()"
+                  >Update <b>all</b> Tasks 
+                </nb-radio>
+                </nb-radio-group>
+              </div>
+            </nb-card-body>
+          </nb-card>
+        </nb-tab>
+        <nb-tab tabTitle="Assignee" class="p-0" *ngIf="this.tableName && this.tableName === 'inbox'">
+          <nb-card class="p-0 m-0" *ngIf="tableName === 'inbox' && checkStatus">
+            <nb-card-header class="py-2 px-2 m-0">
+              <p class="mb-1"><b>
+                You selected all {{ bulkUpdatesService.inbox.checkedTasks.length }} Tasks on this page
+              </b></p>
+              <nb-checkbox (checkedChange)="this.forAllUserTasks = $event;" class="allCheckbox"
+                           *ngIf="bulkUpdatesService.inbox.total > 25">
+                Do you want to select all {{ bulkUpdatesService.inbox.total }} Tasks on all pages that match the current
+                filter?
+              </nb-checkbox>
+            </nb-card-header>
+          </nb-card>
+          <nb-card class="mb-0">
+            <nb-card-header class='px-2'>
+              <p class="mb-0">
+                <b>Change the Assignee of the selected Tasks to: </b>
+              </p>
+            </nb-card-header>
+            <nb-card-body class='px-2'>
+              <ngx-user-search-list
+                [data]=ownerObj.users
+                [selectedItem]="selectedUser"
+                [message]="'Select Assignee'"
+                [classStyle]="'bulk-owner'"
+                [userType]="true"
+                [disabled]="!editPermissions"
+                (onSelect)="onListSelect($event)"
+              >
+              </ngx-user-search-list>
+              <div >
+                <nb-radio-group [(ngModel)]='selectedOwnerRadio' [disabled]="!editPermissions">
+                  <nb-radio value='0'
+                  [disabled]="!editPermissions || !showOnlyUserStatus()" *ngIf="showOnlyUserStatus() || showAllUserStatus()"
+                  >Update <b>only my</b> Tasks</nb-radio>
+                  <nb-radio value='1'
+                  [disabled]="!editPermissions || !showAllUserStatus()" *ngIf="showAllUserStatus()"
+                  >Update <b>all</b> Tasks</nb-radio>
+                </nb-radio-group>
+              </div>
+              <button
+                nbButton
+                status="primary"
+                class="mt-3"
+                [disabled]='!(ownerObj.selectedUser && ownerObj.selectedUser !== "")'
+                (click)="onOwnerUpdate(ownerObj.selectedUser)"
+              >Next
+              </button>
+            </nb-card-body>
+          </nb-card>
+        </nb-tab>
+        <nb-tab tabTitle="Delete" class="p-0" *ngIf="this.tableName && this.tableName === 'inbox'">
+          <nb-card class="p-0 m-0" *ngIf="tableName === 'inbox' && checkStatus">
+            <nb-card-header class="py-2 px-2 m-0">
+              <p class="mb-1"><b>
+                You selected all {{ bulkUpdatesService.inbox.checkedTasks.length }} Tasks on this page
+              </b></p>
+              <nb-checkbox [disabled]="!deletePermissions"
+                           (checkedChange)="this.forAllUserTasks = $event;" class="allCheckbox"
+                           *ngIf="bulkUpdatesService.inbox.total > 25">
+                Do you want to select all {{ bulkUpdatesService.inbox.total }} Tasks on all pages that match the current
+                filter?
+              </nb-checkbox>
+            </nb-card-header>
+          </nb-card>
+          <nb-card class="mb-0">
+            <nb-card-body class='px-2'>
+              <div>
+                <nb-radio-group [(ngModel)]='selectedDeleteRadio'
+                                [disabled]="!deletePermissions">
+                  <nb-radio value='0'
+                  [disabled]="!deletePermissions || !showOnlyUserDelete()" *ngIf="showOnlyUserDelete() || showAllUserDelete()">
+                  Delete <b>only my</b> Tasks</nb-radio>
+                  <nb-radio value='1'
+                  [disabled]="!deletePermissions || !showAllUserDelete()" *ngIf="showAllUserDelete()"
+                  >Delete <b>all</b> Tasks</nb-radio>
+                </nb-radio-group>
+              </div>
+              <button
+                *ngIf='deletePermissions'
+                nbButton
+                status="primary"
+                class="mt-3"
+                [disabled]='!selectedDeleteRadio || bulkUpdatesService.inbox.checkedTasks.length == 0'
+                (click)="onDeleteTasks()"
+              >Delete
+              </button>
+            </nb-card-body>
+          </nb-card>
+        </nb-tab>
+        <nb-tab tabTitle="Delete" 
+          class="p-0" 
+          [disabled] = "!deleteWorkflowPermissions"
+          *ngIf="this.tableName && this.tableName === 'workflow'">
+          <nb-card *ngIf="bulkUpdatesService.workflow.checkedWorkflows.length === 0" class="mb-0">
+            <nb-card-body class="p-2" *ngIf="bulkUpdatesService.workflow.checkedWorkflows.length === 0">
+              <div class="font-weight-bold">
+                Select some checkboxes in the "Bulk update" column to delete workflows.
+              </div>
+              <div class="text-center pt-3">
+                <button nbButton disabled>Next</button>
+              </div>
+            </nb-card-body>
+          </nb-card>
+
+          <nb-card
+            *ngIf="bulkUpdatesService.workflow.checkedWorkflows.length > 0 && bulkUpdatesService.workflow.checkedWorkflows.length == bulkUpdatesService.workflow.perPage">
+            <nb-card-body class="p-3">
+              <div class="font-weight-bold mb-3">
+                You selected all {{ bulkUpdatesService.workflow.checkedWorkflows.length }} Workflows on this page.
+              </div>
+              <div class="d-flex gap-2">
+                <div>
+                  <nb-checkbox [(ngModel)]="deleteAllWorkflows">
+                  </nb-checkbox>
+                </div>
+                <div>
+                  <p class="mb-0 ml-2" role="button" (click)="deleteAllWorkflows = !deleteAllWorkflows">Do you want to select all {{ bulkUpdatesService.workflow.total }}
+                    Workflows <br> on all pages that match the current filter ?</p>
+                </div>
+              </div>
+               <ng-container *ngTemplateOutlet="deleteWorkflowOptions"></ng-container>
+              <div class="text-center pt-4 pb-0">
+                <button (click)="onDeleteWorkflows()" nbButton status="primary">Next</button>
+              </div>
+            </nb-card-body>
+          </nb-card>
+
+          <nb-card
+            *ngIf="bulkUpdatesService.workflow.checkedWorkflows.length > 0 && bulkUpdatesService.workflow.checkedWorkflows.length < bulkUpdatesService.workflow.perPage">
+             <nb-card-body class="p-3">
+              <div class="font-weight-bold mb-3">
+                <ng-container *ngTemplateOutlet="deleteWorkflowOptions"></ng-container>
+              </div>
+              <div class="text-center">
+              <button (click)="onDeleteWorkflows()" nbButton status="primary">Next</button>
+            </div>
+            </nb-card-body>
+          </nb-card>
+        </nb-tab>
+      </nb-tabset>
+    </div>
+  </ng-template>
+</div>
+<ng-template #deleteNotAllowed>
+  <nb-card class="popover-dark">
+    <nb-card-body class="p-0">
+      <div class='popover-content'>
+        <span>
+          You Do not have permission to delete Tasks. Only Admin users who have permission to delete Tasks can do so. The Users page tells you who has permission.
+        </span>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #deleteWorkflowOptions>
+  <div>
+    <nb-radio-group [value]="selectedDeleteRadio" (valueChange)="WorkflowDeleteOption($event)">
+      <nb-radio value='0'
+      [disabled]="!deleteWorkflowPermissions">
+      Delete <b>only</b> Workflows created by me</nb-radio>
+      <nb-radio value='1'
+      [disabled]="!showAllUserWOrkflowDelete()"
+      >Delete <b>all</b> Workflows</nb-radio>
+  </nb-radio-group>
+  </div>
+</ng-template>

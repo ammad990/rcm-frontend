@@ -1,0 +1,9 @@
+::ng-deep {
+	.user-modal-table table {
+		width: -webkit-fill-available !important;
+	}
+	.user-modal-table {
+		max-height: 230px;
+		overflow-x: hidden !important;
+	}
+}

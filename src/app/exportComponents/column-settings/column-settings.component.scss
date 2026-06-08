@@ -1,0 +1,29 @@
+.bl-settings {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 5px;
+    margin-bottom:5px;
+}
+.cb-settings {
+    margin-left: 30px;
+    margin-bottom: 0;
+}
+.mr-5 {
+    margin-left:5px;
+}
+.show-hide-button {
+  padding: 0 !important;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  nb-icon {
+    margin-right: 0 !important;
+  }
+  &.status-control:hover {
+    background-color: #e5f4ff!important;
+  }
+}

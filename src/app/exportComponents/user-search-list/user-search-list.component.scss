@@ -1,0 +1,74 @@
+.select-button {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background-color: #f7f9fc;
+  border-color: #e4e9f2;
+  color: #222b45;
+  cursor: pointer;
+  padding: 0.4rem;
+  border: 1px solid #e4e9f2;
+  nb-icon {
+    color: #8f9bb3;
+  }
+}
+::ng-deep {
+  .inbox-owner {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 0.5rem;
+    color: #222b45;
+    width:160px !important;
+    height: 25px !important;
+    padding: 0.4375rem 2.2rem 0.4375rem 1.125rem !important;
+  }
+  .bulk-owner {
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 0.5rem;
+    color: #222b45;
+    width:320px !important;
+    height: 25px !important;
+    padding: 0.4375rem 2.2rem 0.4375rem 1.125rem !important;
+  }
+}
+.edit-task {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 0.5rem;
+    color: #222b45;
+    width:320px !important;
+    height: 25px !important;
+    padding: 0.4375rem 2.2rem 0.4375rem 1.125rem !important;
+}
+.greyTitle {
+  color: #8f9bb3 !important;
+}
+.content-selection {
+  overflow: auto;
+  max-height: 300px;
+}
+.checkboxLabel {
+  font-size: 0.8375rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(143, 155, 179, 0.16);
+    color: #222b45;
+  }
+  &.selected {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+.max-height-200 {
+  max-height: 200px;
+}
+.width-250 {
+  width: 250px;
+}

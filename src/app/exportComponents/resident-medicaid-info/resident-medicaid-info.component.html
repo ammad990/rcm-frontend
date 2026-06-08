@@ -1,0 +1,49 @@
+<ng-container *ngIf="!residentDetails; else residentMode">
+  <ng-container *ngIf="medicaidId">
+    <ng-container *ngTemplateOutlet="idDisplayTemplate; context: { 
+      label: 'Medicaid ID', 
+      value: medicaidId, 
+      resident: false 
+    }"></ng-container>
+  </ng-container>
+  <ng-container *ngIf="medicareBeneficiaryId">
+    <ng-container *ngTemplateOutlet="idDisplayTemplate; context: { 
+      label: 'Medicare Beneficiary ID', 
+      value: medicareBeneficiaryId, 
+      resident: false 
+    }"></ng-container>
+  </ng-container>
+</ng-container>
+
+<ng-template #residentMode>
+  <ng-container *ngIf="medicaidId">
+    <ng-container *ngTemplateOutlet="idDisplayTemplate; context: { 
+      label: 'Medicaid ID', 
+      value: medicaidId, 
+      resident: true 
+    }"></ng-container>
+  </ng-container>
+  <ng-container *ngIf="medicareBeneficiaryId">
+    <ng-container *ngTemplateOutlet="idDisplayTemplate; context: { 
+      label: 'Medicare Beneficiary ID', 
+      value: medicareBeneficiaryId, 
+      resident: true 
+    }"></ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #idDisplayTemplate let-label="label" let-value="value" let-resident="resident">
+  <div [ngClass]="resident ? 'd-flex mb-2 col-6' : 'd-flex flex-row'">
+    <p [ngClass]="resident ? 'mr-2 mb-1 resident-p' : 'mb-1 mr-3 mid-custom-p'">{{ label }}<span *ngIf="resident">:</span></p>
+    <p [ngClass]="resident ? 'mb-1 d-flex' : 'mb-1'">
+      {{ value }}
+      <span 
+        class="copy-icon" 
+        [ngClass]="resident ? 'ml-2' : ''" 
+        [nbTooltip]="getHighlight(label)" 
+        (click)="commonFunctions.copytoClipBoard(value)">
+        <nb-icon icon="copy-outline"></nb-icon>
+      </span>
+    </p>
+  </div>
+</ng-template>

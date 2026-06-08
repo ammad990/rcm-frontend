@@ -1,0 +1,25 @@
+<nb-card class="mb-0" style="max-width: 400px">
+  <nb-card-header class="p-2">
+    <b>Re-order Workflows</b>
+  </nb-card-header>
+  <nb-card-body class="p-2">
+    <p>Drag and drop to re-order Workflows, and thereby change the order of their triggering.</p>
+    <ul class="pl-4">
+      <li> Workflows that are attached to a <b>Balance</b> are triggered in a <b>specific order</b>.</li>
+      <li> The order number determines <b>which Workflow triggers first</b>.
+        Only one Workflow can be attached to a Balance at a time.
+      </li>
+      <li>
+        For example, if a particular Balance satisfies the Automatic Trigger rule for both Workflow #1 and #2,
+        then Workflow #1 will always Trigger (and not Workflow #2), because #1 is before #2.
+        To change the behavior, drag #2 to be before #1.
+      </li>
+    </ul>
+    <p>
+      <i>
+        (Side point: multiple Workflows can be attached to a single Patient at the same time.
+        Therefore the order of Patient-attached Workflows is not relevant, since they all get triggered.)
+      </i>
+    </p>
+  </nb-card-body>
+</nb-card>

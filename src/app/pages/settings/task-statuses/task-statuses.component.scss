@@ -1,0 +1,42 @@
+.task-status {
+  max-width: 45rem;
+  .task-drag {
+    cursor: move;
+    max-height: 1.5rem;
+  }
+  .task-tag {
+    min-width: 10rem;
+    min-height: 2rem;
+    font-size: 0.9rem;
+  }
+  .toggle-text {
+    font-weight: 600;
+    margin-left: 0.5rem;
+  }
+  .toggle-icon {
+    color: gray;
+    max-width: 1rem;
+  }
+}
+.statuses-submit {
+  text-align: end;
+  max-width: 45rem;
+}
+.hint-popup {
+  max-width: 39rem;
+  li {
+    font-size: small;
+    span {
+      font-size: medium;
+    }
+  }
+}
+::ng-deep {
+  .toggle-tooltip nb-tooltip {
+    max-width: 13.5rem;
+    text-align: center;
+  }
+  nb-toggle label {
+    margin-bottom: 0;
+  }
+}

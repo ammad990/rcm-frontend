@@ -1,0 +1,33 @@
+<div class="d-flex justify-content-between">
+  <div class="text-center px-3 filter-summery">
+    {{filterText}}
+  </div>
+  <ngx-column-filter *ngIf="showSortIcon"
+                     [itemType]="column?.id"
+                     [sortingElements]="sortingElements"
+                     [selectedSortingItem]="sorted"
+                     [showTextSearch]="showTextSearch"
+                     [searchString]="this.inputControl.value"
+                     [choiceElements]="choiceElements"
+                     [selectedChoiceElement]="checkedChoiceElements"
+                     (onChoiceChecked)="onSelectionChange($event)"
+                     (onSorting)="onSortSet($event.type)"
+                     (onTextSearch)="this.inputControl.setValue($event)"
+                     [autoTriggered] = "false"
+                     [pageName]="'inbox'"
+                     [htmlEntities]="column?.id === 'detail'"
+                     [virtualScrolling]="column?.id === 'detail'"
+  >
+  </ngx-column-filter>
+
+  <ngx-column-filter *ngIf="!showSortIcon"
+                     [itemType]="column?.id"
+                     [showTextSearch]="true"
+                     [searchString]="this.inputControl.value"
+                     (onTextSearch)="this.inputControl.setValue($event)"
+                     [pageName]="'inbox'"
+  >
+
+  </ngx-column-filter>
+
+</div>

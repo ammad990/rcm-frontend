@@ -1,0 +1,12 @@
+::ng-deep {
+  tr:has(.filter-ar-details) {
+    visibility: collapse;
+
+    ngx-column-filter {
+      position: absolute;
+      visibility: visible;
+      top: -38px;
+      right: 8px;
+    }
+  }
+}

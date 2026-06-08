@@ -1,0 +1,29 @@
+<nb-card style="max-width: 900px">
+  <nb-card-header>
+    <p><b>Heads up!</b></p>
+    <p>You're about to add Task #{{newTask.order}} "{{newTask.name}}".</p>
+  </nb-card-header>
+  <nb-card-body>
+    <div *ngIf="workflowData.tasks_template.length > 0">
+      This will create instances of this Task in User's Inboxes.
+      This is because there are currently active instances of this Workflow.
+      This will increase User's Task load.
+    </div>
+    <p><b>Here's what will happen:</b></p>
+    <ul class='text-gray'>
+      <li> New Tasks will appear in user's Task Inbox and Workflow screen.</li>
+      <li>These new Tasks will have status "Working".</li>
+      <li>
+        The new Tasks will appear in both future Workflows that will get triggered, and in any currently existing
+        Workflows that have already been triggered.
+      </li>
+      <li class="mt-3">
+        Unsure if this is right for you?  Contact <a href='mailto: workflows@arproactive.com'>workflows&#64;arproactive.com</a>.
+      </li>
+    </ul>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton (click)='onCancel.emit(true)' status='primary' class='mr-3'>Close</button>
+    <button nbButton (click)='onDelete.emit(workflowData.id)' status='danger' class='mr-3'>Delete</button>
+  </nb-card-footer>
+</nb-card>

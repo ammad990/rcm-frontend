@@ -1,0 +1,39 @@
+<div class="container-form-bucket">
+  <h2>Bucket associated</h2>
+  <ul>
+    <li>Select this option if the Tasks in the <b>Workflow should be associated with Buckets.</b></li>
+    <li>A Bucket is <b>one of the Current, 30-day, 60-day, or 90-day dollar amounts etc. on a row on the <a [routerLink]="['/pages/ar-aging']" target="_blank">AR Aging page.</a></b> (A Balance is the sum of these buckets.)  It tells you the dollar amount owed by a Payer, <b>for a particular Patient, for a particular DOS (date of service).</b></li>
+    <li>For example, a <b>Medicare Unpaid 90-day Workflow</b> or an <b>Aetna Timely Filing 180-day Workflow,</b> which are associated with Buckets.</li>
+    <li><b>Select below which Bucket</b> to associate the Workflow with.</li>
+    <li>If you want the workflow to be related to a <b>whole Balance (and relevant to all the Buckets in that Balance),</b> then select a Balance workflow.</li>
+  </ul>
+  <p>Select which buckets the Workflow should be associated with: </p>
+  <div class="box-checkboxes">
+    <div class="left">
+      <nb-checkbox status="basic" [checked]="selectAll" (checkedChange)="allBuckets($event)">All Buckets</nb-checkbox>
+
+      <div *ngFor="let bucket of buckets.slice(section_start, section_1);let i = index">
+        <nb-checkbox status="basic" [checked]="bucketsSelecteds.includes(bucket)" (checkedChange)="selectBucket($event, bucket);">{{ bucket }} {{ getBucketLabel(bucket, true) }}</nb-checkbox>
+      </div>
+    </div>
+    <div class="right">
+      <div *ngFor="let bucket of buckets.slice(section_1,section_2);let i = index">
+        <nb-checkbox status="basic" [checked]="bucketsSelecteds.includes(bucket)" (checkedChange)="selectBucket($event, bucket);">{{ bucket }} {{ getBucketLabel(bucket)}}</nb-checkbox>
+      </div>
+    </div>
+    <div class="right" *ngIf="is24BucketCompany">
+      <div *ngFor="let bucket of buckets.slice(section_2,section_3);let i = index">
+        <nb-checkbox status="basic" [checked]="bucketsSelecteds.includes(bucket)" (checkedChange)="selectBucket($event, bucket);">{{ bucket }} {{ getBucketLabel(bucket) }}</nb-checkbox>
+      </div>
+    </div>
+    <div class="right" *ngIf="is24BucketCompany">
+      <div *ngFor="let bucket of buckets.slice(section_3,section_4);let i = index">
+        <nb-checkbox status="basic" [checked]="bucketsSelecteds.includes(bucket)" (checkedChange)="selectBucket($event, bucket);">{{ bucket }} {{ getBucketLabel(bucket) }}</nb-checkbox>
+      </div>
+    </div>
+  </div>
+  <button nbButton status="primary" size="medium" class="next-step" [disabled]="!bucketsSelecteds.length" (click)="nextStep()">
+    Next step
+    <nb-icon icon="chevron-right-outline" pack="eva"></nb-icon>
+  </button>
+</div>

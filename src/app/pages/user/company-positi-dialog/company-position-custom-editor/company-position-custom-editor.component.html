@@ -1,0 +1,40 @@
+<div *ngIf="isSingle && isSingle === 1; else isMultiple">
+  <button
+    class="user-button"
+    nbPopoverPlacement="bottom"
+    nbPopoverTrigger="click"
+    fullWidth
+    (click)="beforeOpenPopOver()"
+    [nbPopover]="popoverWorkflows" nbButton status="basic" size="medium">
+    <p *ngIf="!selectedUser" class="no-selecteduser text-center text-danger">None</p>
+    <p *ngIf="selectedUser" class="selecteduser">{{commonFunctions.getUserName(selectedUser?.first_name, selectedUser?.last_name)}}</p>
+    <nb-icon icon="chevron-down-outline"></nb-icon>
+  </button>
+</div>
+<ng-template #popoverWorkflows>
+  <nb-card class="chooseBlock mb-0 p-1">
+    <nb-card-body *ngIf="users" class="mb-0 p-1">
+      <nb-form-field class="mb-2">
+        <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+        <input #textSearch nbInput fullWidth [formControl]="searchControl" placeholder="Search User"
+          class="form-control border checkboxSearch" type="text">
+      </nb-form-field>
+      <div class="content-selection">
+        <div class="border-bottom" style="max-height: 150px;">
+          <p (click)="onCellChange([])" class="mb-0 text-danger checkboxLabel">Select None</p>
+        </div>
+        <div *ngFor="let user of filterUsers(users)" style="max-height: 150px;">
+          <p (click)="onCellChange([user.id])" [innerHTML]="formatUser(user)" class="mb-0 checkboxLabel"
+            [class.selected]="selectedUser && selectedUser?.id === user.id"></p>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #isMultiple>
+  <div *ngIf="users">
+    <ngx-choose-users [users]="users" [checkedUsers]="currentUser" (onChecked)="onCellChange($event)">
+    </ngx-choose-users>
+  </div>
+</ng-template>

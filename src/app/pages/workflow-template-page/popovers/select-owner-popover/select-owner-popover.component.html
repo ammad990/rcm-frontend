@@ -1,0 +1,33 @@
+<nb-card  class="nb-card-small-width m-0">
+    <nb-card-body>
+        <div>
+            <p>
+                Select the type of Owner rule you want for this Task:
+            </p>
+            <nb-tabset fullWidth>
+                <nb-tab class="p-0" tabTitle="Company Position" [active]="!selectedRule || selectedRule?.owner_type === 'position'">
+                    <ngx-select-owner-position
+                        [positions]="positions"
+                        [selectedRule]='selectedRule'
+                        (save)="createOrUpdateRule($event)"
+                    ></ngx-select-owner-position>
+                </nb-tab>
+                <nb-tab class="p-0" tabTitle="User" [active]="selectedRule?.owner_type === 'user'">
+                    <ngx-select-owner-tab-user
+                        [users]="users"
+                        [selectedRule]='selectedRule'
+                        (save)="createOrUpdateRule($event)"
+                    ></ngx-select-owner-tab-user>
+                </nb-tab>
+                <nb-tab class="p-0" tabTitle="Custom Rule" [active]="(selectedRule && !selectedRule.owner_type) || selectedRule?.owner_type === 'custom'">
+                    <ngx-select-owner-custom-rule
+                        [rules]="rules"
+                        [selectedRule]='selectedRule'
+                        (onTriggerCustomRule)="openCustomRuleDialog($event)"
+                        (save)="saveRule($event)"
+                    ></ngx-select-owner-custom-rule>
+                </nb-tab>
+            </nb-tabset>
+        </div>
+    </nb-card-body>
+</nb-card>

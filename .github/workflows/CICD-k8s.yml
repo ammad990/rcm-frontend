@@ -1,0 +1,106 @@
+name: Staging Build/Deploy (frontend)
+
+on:
+  push:
+    branches:
+      - 'staging'
+      #- 'master'
+
+  workflow_dispatch:
+    inputs:
+      # container_version:
+      #   description: 'Branch (or Commit hash) to build'
+      #   required: true
+      #   default: 'staging'
+      build_container:
+        type: boolean
+        description: 'Build the container and push to the Registry'
+        required: true
+        default: true
+      deploy_container:
+        type: boolean
+        description: 'Deploy Container (update manifests)'
+        required: true
+        default: false
+
+concurrency:
+  group: frontend-container-build-k8s-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  Containers-Build-Push:
+    runs-on: ubuntu-latest
+    environment: "${{ github.ref_name == 'master' && 'master' || 'staging' }}"
+    steps:
+
+    - name: Checkout with ref
+      uses: actions/checkout@v4
+      # with:
+      #   ref: ${{ inputs.container_version || github.ref_name }}
+
+    - name: Check the version
+      run: |
+        #printenv
+        echo "inputs.release_version: ${{ inputs.release_version == '' && 'This is not a manual run' || inputs.release_version }}"
+        echo "release_ver_sha=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        echo "the Env name:${{ vars.THE_ENV_NAME }}"
+        echo "CURRENT_ENV: ${{ github.ref_name == 'master' && 'prod' || 'staging' }}"
+        ###   exporting env vars   ###
+        echo "CURRENT_COMMIT_HASH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        echo "release_ver_sha = $(git rev-parse HEAD)"
+        #the_branch=${{ inputs.container_version == '' && github.ref_name || inputs.container_version }}
+        the_branch=${{ github.ref_name }}
+        echo "the_branch=${the_branch,,}" >> "$GITHUB_ENV"
+        echo "CURRENT_ENV=${{ github.ref_name == 'master' && 'prod' || 'staging' }}" >> "$GITHUB_ENV"
+
+    - name: Set up QEMU
+      if: github.event_name != 'workflow_dispatch' || inputs.build_container
+      uses: docker/setup-qemu-action@v2
+
+    - name: Set up Docker Buildx
+      if: github.event_name != 'workflow_dispatch' || inputs.build_container
+      uses: docker/setup-buildx-action@v2
+
+    - name: Setup Digital Ocean CLI - doctl
+      if: github.event_name != 'workflow_dispatch' || inputs.build_container
+      uses: digitalocean/action-doctl@v2.3.0
+      with:
+        token: ${{ secrets.DOCTL_TOKEN }}
+
+    - name: Docker Login
+      if: github.event_name != 'workflow_dispatch' || inputs.build_container
+      run: |
+        doctl registry login
+        echo "CURRENT_COMMIT_HASH: ${{ env.CURRENT_COMMIT_HASH }}"
+
+    - name: Build and push for K8s on Hetzner
+      if: github.event_name != 'workflow_dispatch' || inputs.build_container
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        file: Dockerfile.staging
+        platforms: linux/amd64
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+        push: true
+        tags: |
+          registry.digitalocean.com/ar-app/k8s-${{ env.CURRENT_ENV }}-app:latest,
+          registry.digitalocean.com/ar-app/k8s-${{ env.CURRENT_ENV }}-app:${{ env.CURRENT_COMMIT_HASH }},
+          registry.digitalocean.com/ar-app/k8s-${{ env.CURRENT_ENV }}-app:${{ env.the_branch }}
+    outputs:
+      commit_hash: ${{ env.CURRENT_COMMIT_HASH }}
+      the_env: ${{ env.CURRENT_ENV }}
+
+  Deploy-k8s:
+    needs:
+      - Containers-Build-Push
+    uses: AR-Proactive/workflows-manifest/.github/workflows/update_tags.yml@main
+    if: (github.ref_name != 'master' && github.event_name != 'workflow_dispatch') || inputs.deploy_container
+    secrets: inherit
+    with:
+      component: frontend
+      tag: ${{ needs.Containers-Build-Push.outputs.commit_hash }}
+      environment: ${{ needs.Containers-Build-Push.outputs.the_env }}

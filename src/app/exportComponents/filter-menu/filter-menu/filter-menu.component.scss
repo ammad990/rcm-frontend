@@ -1,0 +1,31 @@
+.filter-menu {
+  background: #ffffff;
+  border: 1px solid #3366ff;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+
+  &.active {
+    background-color: #3366ff;
+    color: #ffffff;
+  }
+}
+
+.filter-block {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+::ng-deep {
+  nb-tooltip .content {
+    white-space: pre-line !important;
+    max-width: 14rem !important;
+  }
+  .filter-inbox-tooltip {
+    nb-tooltip {
+      white-space: pre-line !important;
+      min-width: 320px !important;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+name: Prod Deploy (frontend)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_container:
+        type: boolean
+        description: 'Deploy Container (update manifests)'
+        required: false
+        default: false
+
+concurrency:
+  group: frontend-prod-deploy-k8s-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  Check-Version:
+    runs-on: ubuntu-latest
+    environment: master
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Check the version
+      run: |
+        #printenv
+        echo "release_ver_sha=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        echo "the Env name:${{ vars.THE_ENV_NAME }}"
+        echo "CURRENT_ENV: ${{ github.ref_name == 'master' && 'prod' || 'staging' }}"
+        ###   exporting env vars   ###
+        echo "CURRENT_COMMIT_HASH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        echo "release_ver_sha = $(git rev-parse HEAD)"
+        #the_branch=${{ inputs.container_version == '' && github.ref_name || inputs.container_version }}
+        the_branch=master
+        echo "the_branch=${the_branch,,}" >> "$GITHUB_ENV"
+        echo "CURRENT_ENV=prod" >> "$GITHUB_ENV"
+
+    outputs:
+      commit_hash: ${{ env.CURRENT_COMMIT_HASH }}
+      the_env: ${{ env.CURRENT_ENV }}
+
+  Deploy-k8s:
+    needs:
+      - Check-Version
+    uses: AR-Proactive/workflows-manifest/.github/workflows/update_tags.yml@main
+    secrets: inherit
+    with:
+      component: frontend
+      tag: ${{ needs.Check-Version.outputs.commit_hash }}
+      environment: ${{ needs.Check-Version.outputs.the_env }}

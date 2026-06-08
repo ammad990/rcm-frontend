@@ -1,0 +1,143 @@
+    <div class="m-0">
+      <div #popoverContainer></div>
+      <div class="accordion" id="showAccordionWF" *ngIf="collapse">
+        <div class="card-accordion">
+          <div>
+            <img data-handle src="./assets/images/task_status_drag.svg" data-handle class="task-drag" nbTooltip="Drag and drop to change the order of this panel. You ordering of the pannel will be remembered for next time.">
+            <div *ngIf="loading" class="d-block accordion-spinner" [nbSpinner]="loading" nbSpinnerStatus="primary" ></div>
+            <button *ngIf="!loading" class="expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#wfInfo" (click)="toggle();">
+              <img class="arrow" [src]="showAccordion == true ? './assets/images/down-arrow.png' : './assets/images/right-arrow.png'">
+            </button>
+            <span class="title">Workflows</span>
+            <div class="header-actions" *ngIf="showAccordion == true">
+              <button class="workflow-list-button ml-3" nbPopoverPlacement="bottom" nbPopoverTrigger="click" (click)="beforeOpenPopOver()" [nbPopover]="popoverWorkflows" nbButton status="primary" size="medium">
+                {{ residentWorkflow?.name ? residentWorkflow?.name : 'Selected Workflow' }}
+                <nb-icon icon="chevron-down-outline"></nb-icon>
+              </button>
+              <ngx-column-settings class="ml-1" [columns]="displayColumnSettings" *ngIf="displayColumnSettings" (onChange)="onColumnSettingsChange($event)" nbTooltip="Show/Hide columns"></ngx-column-settings>
+            </div>
+            <!-- Make expand on right area -->
+            <div class="accordion-expand expand-btn acc-cursor {{showAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#wfInfo" (click)="toggle();"></div>
+          </div> 
+        </div>
+      </div>
+    </div>
+    <div id="wfInfo" class="collapse" data-parent="#showAccordionWF">
+      <div class="card-body">
+        <ng-container *ngTemplateOutlet="wfContent"></ng-container>
+      </div>
+    </div>
+<ng-template #wfContent>
+  <div #widgetsContent   [class.ARPWorkflowTableBlock]="pageData?.data.length > 0" 
+     [class.overflow-auto]="pageData?.data.length > 0"
+     [style.min-height]="pageData?.data.length > 0 ? workflowTableHeight:'10vh'" style.max-height="40vh">
+    <angular2-smart-table (userRowSelect)="onUserRowSelect($event)" *ngIf="pageData && rWService.setting"
+      class="workflows-table d-block" [class.freezingTable]="isFreezingColumns" [source]="rWService.source"
+      [settings]="rWService.setting" [class.hasTotal]="total > 0" #workflowTableView>
+    </angular2-smart-table>
+  </div>
+  <div *ngIf="dataNotFound" class="no-data">
+    <p class="text-center mb-0 pt-3">
+      <span class="d-block"><b>No Workflows found.</b></span>
+    </p>
+  </div>
+
+</ng-template>
+      <ng-template #popoverWorkflows>
+        <nb-card class="chooseBlock mb-0 p-1" nbSpinnerStatus="primary">
+          <nb-card-body class="mb-0 p-1">
+            <nb-form-field class="mb-2">
+              <nb-icon nbPrefix pack="eva" icon="search"></nb-icon>
+              <input #textSearch nbInput fullWidth [formControl]="searchControl"
+                class="form-control border checkboxSearch" placeholder="Search workflows" type="text">
+              <nb-icon pack="eva" icon="question-mark-circle-outline" nbPopoverPlacement="right"
+                nbPopoverTrigger="hover" class="question-icon" [nbPopover]="workflowListedQuestion"></nb-icon>
+              <ng-template #workflowListedQuestion>
+                <nb-card class="workflow-listed-question-card">
+                  <nb-card-header>Don't see your Workflow listed?</nb-card-header>
+                  <nb-card-body>
+                    <p>
+                      This list only shows Workflows that have been triggered.
+                    </p>
+                    <p>
+                      If the Workflow you're looking for has not yet been triggered, it will not appear here yet.
+                    </p>
+                    <p>
+                      On the <a [routerLink]="['/pages/workflows-templates']" target="_blank"> Workflow Templates
+                        page </a>, you can see a list of all templates, even before they've been triggered.
+                    </p>
+                  </nb-card-body>
+                </nb-card>
+              </ng-template>
+
+            </nb-form-field>
+            <div class="content-selection">
+              <div
+                *ngIf="(!filterWorkflows(workflowNames)) || (filterWorkflows && filterWorkflows(workflowNames).length === 0)">
+                <p class="mb-0 checkboxLabel no-text">No Workflows</p>
+              </div>
+              <div *ngFor="let item of filterWorkflows(workflowNames)" class="mh-200">
+                <p (click)="onSelectedChange(item)" class="mb-0 checkboxLabel"
+                  [class.selected]="residentWorkflow?.name === item.name && residentWorkflow?.id === item.id">
+                  <span [innerHTML]="highlightSearch(item?.name, searchControl?.value)"> </span>
+                  <span class="associated-text"
+                    [class.selected]="residentWorkflow?.name === item.name && residentWorkflow?.id === item.id"
+                    *ngIf="item?.attached_to"> ({{ commonService.getAttachedTo(item.attached_to) }}
+                    Associated)</span>
+                </p>
+              </div>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </ng-template>
+<ng-template #editDialogTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small"
+          nbTooltip="Close and mark Notes as read. (To leave the Notes as un-read, click anywhere outside of this popup.)"
+          (click)="taskEditId ? onCloseTaskEdit(ref) : balanceClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-edit-task *ngIf="taskEditId" [importData]="importData" [taskId]="taskEditId"
+        (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event" (onEditTask)="onTaskEditData($event)"
+        (onCloseEdit)="onCloseTaskEdit(ref)" (onNewNote)="onNewTaskNoteAdded($event)" (onEditCurrentNote)="onEditTaskCurrentNote($event)" (onBalanceDetail)="onBalanceDetail($event)"
+        (onBucketDetailModal)="onBucketDetail($event)"></ngx-edit-task>
+      <ngx-edit-task *ngIf="!taskEditId" [importData]="importData"
+        (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event" [taskId]="rWService.taskOpen.taskId"
+        (onEditTask)="onTaskEditData($event)" (onCloseEdit)="onCloseTaskEdit(ref)"
+        (onBalanceDetail)="onBalanceDetail($event)" (onNewNote)="onNewTaskNoteAdded($event)" (onEditCurrentNote)="onEditTaskCurrentNote($event)" (onBucketDetailModal)="onBucketDetail($event)"></ngx-edit-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #balanceDetailWindow let-data let-ref="dialogRef">
+  <nb-card class="modal-mxw-1260 modal-radius">
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button
+          [nbTooltip]="commonService.balanceModalTooltip()"
+          nbButton status="basic" size="small" (click)="onEditClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <div *ngIf="!is_bucket">
+        <ngx-balance-detail [balanceData]="rWService.balanceDetailId ? rWService.balanceDetailId : selectedItemBalance"
+          [statusList]="rWService.statusList" [colorList]="colorList"
+          (onNewNote)="onBalanceNoteAdded($event)" (onEditCurrentNote)="onBalanceNoteEdited($event)"
+          (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event"
+          (onTaskRedirect)="redirectToTask($event, ref)" (onCreateTaskForBalance)="onBalanceCreateTask($event,ref)"
+          (onColorChange)="onBalanceChangeColor($event)"></ngx-balance-detail>
+      </div>
+      <div *ngIf="is_bucket">
+        <ngx-single-bucket [importData]="importData" [statusList]="rWService.statusList"
+          [currentBucket]="workflowBucket" (onNoteSave)="onBucketNoteAdd($event)"
+          (onNoteEdit)="onEditBucketNote($event)" (noteChanged)="balanceNoteChanged = $event; checkPageClose = $event"
+          (onNoteDelete)="onBucketNoteDelete($event)" [colorList]="colorList" (onColorChange)="saveBucketColor($event)"
+          (bucketWorkflowEvent)="onBucketAttach($event)" (onTaskRedirect)="redirectToTask($event, ref)"
+          (onCreateTaskForBucket)="onBucketCreateTask($event,ref)"
+          (onBucketChangeColor)="onBucketChangeColor($event)"></ngx-single-bucket>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

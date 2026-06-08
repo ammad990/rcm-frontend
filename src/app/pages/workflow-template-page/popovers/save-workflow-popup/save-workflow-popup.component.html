@@ -1,0 +1,28 @@
+<nb-card class="save-popup">
+  <nb-card-header class="pad-bottom-0">
+    <div class="d-flex justify-content-end custom-alignment">
+    <button
+          nbTooltip="Close"
+          (click)="cancel()"
+          nbButton size="medium" status="basic" class="no-bg" ><nb-icon pack="eva" icon="close" class="close-color"></nb-icon>
+        </button>
+    </div>
+    <p class="task_heading"><b>Your trigger is saved, but not set to trigger automatically</b></p>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="task_description">
+      You saved your trigger, but did not turn it on to trigger automatically. You can come back later and turn on the trigger automatically.  To do this, click the Trigger for this Workflow, and then click “Next” below, until get the option to turn on the trigger.
+    </p>
+    <p class="task_description">In the meantime, your workflow can be triggered manually.</p>
+    
+  </nb-card-body>
+  <nb-card-footer class="mb-10 no-border">
+    <button nbButton  class='mr-3 no-bg red-bg' (click)="cancel()">Go back</button>
+    <button nbButton
+    (click)="save()"
+    nbButton status="primary"
+    class="saveButton position-right mr-3 mtop-0"
+    
+    >GOT IT</button>
+  </nb-card-footer>
+</nb-card>

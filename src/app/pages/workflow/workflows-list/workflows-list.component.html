@@ -1,0 +1,43 @@
+<nb-card class="mb-0 no-overflow">
+  <nb-card-body #workflowPage class="pb-0 pr-0">
+    <ngx-resident-workflow
+      [facilityList]="facilityList"
+      [showCreateTaskBtn]="true"
+      [showTriggerBtn]="!!commonFunctions.currentUser"
+      (onCreateTask)="onTaskCreate()"
+      (onTableChange)="onTableChange()"
+      [workflow]="paramWorkflow"
+      [companyId]="commonFunctions.currentUser?.company?.external_id"
+      [selectedStatuses]="workflowDefaultStatuses"
+    >
+    <!-- //0 - Not Yet Triggered, -1 - Deleted (Statuses) -->
+      <h1 class="m-0 mr-4 workflow-title">
+        Workflows
+        <img
+          src="/assets/images/run-men.png"
+          alt="Men running"
+          class="run-men"
+        />
+      </h1>
+    </ngx-resident-workflow>
+  </nb-card-body>
+</nb-card>
+<ng-template #createEditTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <button
+        class="close-popup"
+        nbButton
+        size="tiny"
+        status="basic"
+        (click)="closeDialog(ref)"
+      >
+        <nb-icon pack="eva" icon="close"></nb-icon>
+      </button>
+      <ngx-create-task
+        (onTaskSave)="onTaskSave($event, ref)"
+        (formChanged)="isTaskCreateFormChange = $event"
+      ></ngx-create-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>

@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between filter-ar-details">
+   <div class="text-center px-3 filter-summery">
+    <span *ngIf="checkedChoiceElements?.length == 0"></span>
+    <span *ngIf="checkedChoiceElements?.length  ==1">{{getElementById(checkedChoiceElements[0])}}</span>
+    <span *ngIf="checkedChoiceElements?.length > 1">{{checkedChoiceElements?.length}}
+      Facilities</span>
+  </div>
+  <ngx-column-filter
+    [itemType]="column?.id"
+    [sortingElements]="sortingElements"
+    [selectedSortingItem]="sorted"
+    (onSorting)="onSortSet($event.type)"
+    [choiceElements]=choiceElements
+    [selectedChoiceElement]="checkedChoiceElements"
+    (onChoiceChecked)="onSelectionChange($event)"
+    [showTextSearch]="isResidentFilter"
+    [searchString]="this.inputControl.value"
+    (onTextSearch)="this.inputControl.setValue($event)"
+    [autoTriggered] = "false"
+  ></ngx-column-filter>
+</div>

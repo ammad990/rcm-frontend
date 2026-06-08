@@ -1,0 +1,70 @@
+<nb-card class="mb-0 newWorkflowPage arPageZoomNewWorkflow" [nbSpinner]="loading" nbSpinnerStatus="primary" nbSpinnerSize="giant">
+  <nb-card-header>
+    <a
+      nbButton
+      status="primary"
+      outline
+      size="medium"
+      class="new-workflow-link"
+      [routerLink]="['/pages/workflows-templates']"
+    >
+      <nb-icon icon="chevron-left-outline" pack="eva"></nb-icon>
+      Back to Workflows
+    </a>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="header">
+      <div class="title">
+        <h1 class="mr-5">Which report in {{ nameReport }} should trigger this Workflow?</h1>
+      </div>
+      <div class="list">
+        <p >
+          Below are the reports from your software that can be used to trigger a {{ commonFunctions.getAttachedTo(params?.attached_to) }}-based workflow. This is
+          because these reports contain fields (columns) related to {{ commonFunctions.getAttachedTo(params?.attached_to) }}.
+        </p>
+      </div>
+    </div>
+    <div class="container-next-step-button">
+      <button
+        nbButton
+        status="primary"
+        size="medium"
+        class="next-step"
+        (click)="nextStep()"
+        [disabled]="!optionChecked"
+      >
+        Next step
+        <nb-icon icon="chevron-right-outline" pack="eva"></nb-icon>
+      </button>
+    </div>
+  </nb-card-body>
+  <nb-card-footer>
+    <div class="reports_footer leftScrollDark">
+    <nb-radio-group class="report-options"  [(value)]="optionChecked">
+      <nb-radio
+        *ngFor="let option of optionReport; let i = index"
+        [class.active]="optionChecked === option.id"
+        [value]="option"
+      >
+        <div class="report-option">
+          {{ option.name }}
+          <ul>
+            <li *ngFor="let desc of option.description">{{ desc }}</li>
+          </ul>
+        </div>
+      </nb-radio>
+    </nb-radio-group>
+    <div class="disclaimer">
+      <img src="/assets/images/disclaimer-reports.png" alt />
+      <div class="container-text">
+        <p ngNonBindable>
+          Don’t see your report listed? It’s either because the report you want does not contain patient fields
+          (columns), so it cannot be used for a Patient-based workflow. Or because we don’t have an existing
+          integration to the report. Still have questions?
+        </p>
+        <button nbButton status="primary" size="medium" class="next-step">CONTACT-US</button>
+      </div>
+    </div>
+  </div>
+  </nb-card-footer>
+</nb-card>

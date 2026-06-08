@@ -1,0 +1,131 @@
+<div class="d-flex">
+  <div
+    class="task-order py-2 px-1 task-column text-center"
+    [ngClass]="{'justify-content-center': cantEdit, 'justify-content-between': !cantEdit }"
+  >
+    <ng-content></ng-content>
+    <p class="mb-0 w-100 text-center" [ngClass]="{'mr-2': cantEdit}">{{index + 1}}</p>
+  </div>
+  <div class="task-name p-2 task-column d-flex justify-content-between align-items-center">
+    <p class="mb-0 pr-3" *ngIf="!nameEditShow; else nameEdit">
+      <b>{{task.name}}</b>
+    </p>
+    <ng-template #nameEdit>
+        <textarea
+          nbInput
+          #singleTaskName
+          [formControl]="taskNameModel"
+          cdkTextareaAutosize
+          cdkAutosizeMinRows="2"
+          class="p-0 pl-1 w-100 mr-1 " style="max-width: 100%;"
+          [status]="nameStatusLabel"
+        ></textarea>
+    </ng-template>
+    <div class="task-icons d-flex">
+      <nb-icon
+        pack="eva" icon="edit" class="text-gray mr-2" nbTooltip="Edit name"
+        (click)="onEditTaskName()" *ngIf="!nameEditShow && !cantEdit"
+      ></nb-icon>
+      <nb-icon
+        pack="eva" icon="checkmark-outline" class="text-gray mr-2 check" nbTooltip="Save name"
+        (click)="nameEditShow = false; onEditNameConfirm()" *ngIf="nameEditShow && !cantEdit"
+      ></nb-icon>
+      <nb-icon
+        pack="eva" icon="close-outline" class="text-gray mr-2 cancel" nbTooltip="Cancel editing name"
+        (click)="nameEditShow = false; onCancelEditName()" *ngIf="nameEditShow && !cantEdit"
+      ></nb-icon>
+      <nb-icon
+        *ngIf="!cantEdit"
+        pack="eva" icon="close-circle-outline" class="text-gray cancel" nbTooltip="Delete task"
+        (click)="onTaskDeleteOpen.emit(task)"
+      ></nb-icon>
+    </div>
+  </div>
+  <div class="task-description p-2 task-column d-flex justify-content-between align-items-center">
+      <p
+          class="mb-0 pr-3 w-100 text-break desc-show"
+          *ngIf="!descriptionEditShow; else descEdit"
+          [innerHTML]="task.description"
+      ></p>
+    <ng-template #descEdit>
+      <ngx-image-text-area
+              [parent]="this"
+              [width]="'100%'"
+              [height]="'60px'"
+              [initHTML]="task.description"
+              [(ngModel)]="descriptionModel"
+              #singleTaskDescription
+              class="p-0 pl-1 w-100 mr-1"
+      ></ngx-image-text-area>
+      <!-- <textarea
+        #singleTaskDescription
+        type="text" nbInput
+        (change)="onEditDescriptionConfirm()"
+        [(ngModel)]="descriptionModel"
+        cdkTextareaAutosize
+        cdkAutosizeMinRows="2"
+        class="p-0 pl-1 w-100 mr-1" style="max-width: 100%;"
+        (keydown.control.enter)="onEditDescriptionConfirm(true)"
+        ngxTooltip="Click 'Ctrl + Enter' for confirm"
+      ></textarea> -->
+    </ng-template>
+    <div class="d-flex task-icons" style="min-width: 25px; cursor: pointer;">
+      <nb-icon
+        pack="eva" icon="edit" class="text-gray" nbTooltip="Edit description"
+        (click)="editDescription()" *ngIf="!descriptionEditShow && !cantEdit"
+      ></nb-icon>
+      <nb-icon
+        pack="eva" icon="checkmark-outline" class="text-gray mr-2 check" nbTooltip="Save description"
+        (click)="descriptionEditShow = false; onEditDescriptionConfirm()" *ngIf="descriptionEditShow"
+      ></nb-icon>
+      <nb-icon
+        pack="eva" icon="close-outline" id="edit_desc" class="text-gray cancel" nbTooltip="Cancel editing description"
+        (click)="descriptionEditShow = false; onDescriptionCancel()" *ngIf="descriptionEditShow"
+      ></nb-icon>
+    </div>
+  </div>
+  <div class="task-owner_rule p-2 task-column d-flex align-items-center">
+    <ngx-task-owner-rules
+      class="w-100"
+      [cantEdit]="cantEdit"
+      [taskRule]="task.owner_rule"
+      [ownerRulesList]="ownerRulesList"
+      [positions] = "positions"
+      [users] = "users"
+      (onEditTaskRules)="onEditRuleOpen(task)"
+      (onNewRule)="onRuleEdit($event)"
+      (onTriggerOwner)="onTriggerOwnerOpen($event)"
+    ></ngx-task-owner-rules>
+  </div>
+  <div class="task-trigger p-2 task-column d-flex align-items-center">
+    <ngx-task-trigger-rules [task] = "task" [taskCount]="taskCount" (onTaskRulesUpdated)="onTaskRulesUpdated($event)" class="w-100"></ngx-task-trigger-rules>
+  </div>
+
+
+  <div class="task-due_date p-2 task-column  d-flex justify-content-between align-items-center">
+    <p class="mb-0 w-100 text-center" *ngIf="!dueDateEditShow; else dueDateEdit">
+      <ngx-due-date-trigger
+      [items]="{due_date: task.due_date, due_date_type: task.due_date_type}"
+      [disabled]=true
+      (saveDueDateTriggerType)=onChangeDueDateItems($event)
+      >
+      </ngx-due-date-trigger>
+    </p>
+    <ng-template #dueDateEdit>
+      <ngx-due-date-trigger [items]="{due_date: dueDateModel, due_date_type: dueDateTypeModel}"
+      [disabled]=false
+      (saveDueDateTriggerType)=onChangeDueDateItems($event)
+      >
+      </ngx-due-date-trigger>
+    </ng-template>
+    <div style="min-width: 25px; cursor: pointer;" class="d-flex task-icons">
+      <nb-icon pack="eva" icon="edit" class="text-gray" nbTooltip="Edit due date"
+               (click)="editDueDate()" *ngIf="!dueDateEditShow && !cantEdit"></nb-icon>
+      <nb-icon
+        pack="eva" icon="checkmark-outline" class="text-gray mr-2 check" nbTooltip="Save due date"
+        (click)="dueDateEditShow = false; onEditDueDateConfirm(true)" *ngIf="dueDateEditShow"
+      ></nb-icon>
+      <nb-icon pack="eva" icon="close-outline" class="text-gray cancel" nbTooltip="Cancel editing due date" (click)="dueDateEditShow = false; onDueDateCancel()" *ngIf="dueDateEditShow"></nb-icon>
+    </div>
+  </div>
+</div>

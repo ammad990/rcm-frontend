@@ -1,0 +1,706 @@
+<nb-card class="vh-height">
+  <nb-card-header class="task-modal-header"
+  >TASK DETAIL
+    <a *ngIf="task" class="float-right mb-0 mr-5 text-decoration-none" nbTooltipClass="copy-link-tooltip"
+      (click)="copyLink($event,task.id)" nbTooltipPlacement="top"
+      nbTooltip="Copy a link to this Task to your clipboard. Then share the link with your teammates.">
+      <div class="copy-link-text">
+        <nb-icon icon="link" class="line-height-1 v-align-top"></nb-icon> Copy Link
+      </div>
+    </a>
+  </nb-card-header>
+  <nb-card-body id="mentionNotePopupMainBody" [nbSpinner]="taskLoader" nbSpinnerSize="giant" nbSpinnerStatus="primary" class="p-2">
+    <div class="container m-0">
+      <div class="accordion" id="accordionTaskInfo" *ngIf="task">
+        <div class="card">
+            <div class="card-header-custom card-header acc-cursor {{taskInfoAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#taskInfo"  (click)="!taskInfoAccordion;toggleAccordionVisibility('info');">
+              <span class="task-name ml-3">{{task.name}}
+                <img src="./assets/images/bolt.svg"
+                *ngIf="task && task.workflow"
+                class="bolt-ico"
+                [nbPopover]="workflowAssociatedTask" nbPopoverTrigger="hover" nbPopoverPlacement="top">
+              </span>
+              <ng-template #workflowAssociatedTask>
+                <div class="badge-div">
+                  <nb-card class="mb-0">
+                    <nb-card-body>
+                      Task <b>{{task.order}}</b> of <b>{{task.workflow.tasks}}</b> in the <b> <a class="text-decoration-none" role="button" (click)="openWorkfowPage($event,task.workflow,workflowResidentName,task.association_label)">{{task.workflow.name}}</a></b> workflow
+                    </nb-card-body>
+                  </nb-card>
+                </div>
+              </ng-template>
+            </div>
+            <div id="taskInfo" class="collapse" [class.show]="taskInfoAccordion" data-parent="#accordionTaskInfo">
+              <div class="card-body">
+                  <p class="sub-header text-uppercase ml-4 mb-1">how to</p>
+                  <div class="ml-5 mb-2" [class.highlightMention]="highlightMention">
+                    <p class="detail-section" [innerHTML]="task.description | newTab"></p>
+                  </div>
+
+                  <div>
+                    <span *ngIf=" task && task.workflow && task.workflow.description; else taskDetailPayerDesc">
+                      <p class="sub-header text-uppercase ml-4 mb-1">details</p>
+                      <p class="detail-section ml-5 mb-2" *ngIf="task && task.workflow">
+                        <span [innerHTML]="task.workflow.description | newTab"></span></p>
+                    </span>
+                    <ng-template #taskDetailPayerDesc>
+                      <span *ngIf="task && task.balance && task.balance.payer">
+                        <p class="sub-header text-uppercase ml-4 mb-1">details</p>
+                        <p class="detail-section ml-5 mb-2" >{{task.balance.payer.desc}}</p>
+                      </span>
+                    </ng-template>
+                  </div>
+
+                  <p class="sub-header text-uppercase ml-4 mb-0">task creator
+                    <span class="detail-section" *ngIf="task && task.creator.first_name=='System' else creatorName">
+                      <span class="text-capitalize ml-2">{{task.creator.first_name}}</span>
+                      <span class="text-lowercase sub-header"> (the system created this task from the automatic trigger for the <span class="text-capitalize">[{{task.workflow.name}}]</span> workflow)</span>
+                    </span>
+                    <ng-template #creatorName>
+                      <span class="text-capitalize ml-2">{{commonFunctions.getUserName(task.creator.first_name, task.creator.last_name)}}</span> <span class="text-lowercase ml-1"><a href="mailto:{{task.creator.email}}">({{task.creator.email}})</a></span>
+                    </ng-template>
+                  </p>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="accordion mt-3" id="accordionTaskAssociation" *ngIf="task">
+        <div class="card">
+          <div class="card-header card-header-custom acc-cursor {{taskAssociationAccordion == false?'collapsed':''}}" data-toggle="collapse" data-target="#taskAssociation"
+          (click)="!taskAssociationAccordion;toggleAccordionVisibility('association');">
+            <span class="task-association ml-3 text-uppercase"><img src="{{taskAssociationIcon}}" class="bucket-icon">
+              {{taskAssociationLabel}}
+            </span>
+            <span class="ml-1 task-association-link">
+              <a class="text-decoration-none pointer external-link" *ngIf="task.association_label=='Resident'"
+                nbTooltip="Open the Patient detail page in new tab" nbTooltipClass="resident-tooltip"
+                (click)="$event.stopPropagation(); openResidentDetailPage(task.resident.id);">{{taskResidentName}}</a>
+              <a class="text-decoration-none pointer external-link"
+                *ngIf="task.association_label=='Balance' && task.balance && task.balance.payer"
+                nbTooltip="Open the Balance detail popup" nbTooltipClass="resident-tooltip"
+                (click)="$event.stopPropagation(); onBalanceDetail.emit(task.balance.id);">{{task.balance.payer.desc}}
+                ({{task.balance.payer.code}}) <span class="mx-1">&bull;</span>
+                <span [ngClass]="{'paid': task?.balance_deleted_at}">{{task.balance.total | currency}}</span>
+                </a>
+              <a class="text-decoration-none pointer external-link" *ngIf="task.association_label.includes('Bucket')"
+                nbTooltip="Open the Bucket detail popup" nbTooltipClass="resident-tooltip"
+                (click)="$event.stopPropagation(); onBucketDetailModal.emit(task);">{{bucketPeriod}}{{bucketPeriod === 360 ? '+' : '' }} days
+                ({{bucketPeriodDate | date: "MMM ’yy"}}) <span class="mx-1">&bull;</span> {{task.balance.payer.desc}}
+                ({{task.balance.payer.code}}) <span class="mx-1">&bull;</span>
+                <span [ngClass]="{'paid': task?.balance_deleted_at}">{{bucketBalance | currency}}</span>
+                </a>
+              <p class="d-inline pointer external-link detail-section" *ngIf="task.association_label=='Facility'">
+                {{task.facility.name}} ({{task.facility.code}})</p>
+              <p class="d-inline pointer external-link detail-section" *ngIf="task.association_label=='Payer'">
+                {{task.payer.desc}}</p>
+              <p class="d-inline pointer external-link detail-section" *ngIf="task.association_label=='Payer Type'">
+                {{task.payer_type.name}}</p>
+              <p class="d-inline pointer external-link detail-section" *ngIf="task.association_label=='Employee'">
+                {{commonFunctions.getUserName(task.employee.first_name, task.employee.last_name)}}
+                ({{task.employee.staff_id}})</p>
+              <p class="d-inline pointer external-link detail-section" *ngIf="task.association_label=='Company'">
+                {{task.creator.company.name}}</p>
+            </span>
+          </div>
+          <div id="taskAssociation" class="collapse" [class.show]="taskAssociationAccordion"
+            data-parent="#accordionTaskAssociation">
+            <div class="card-body">
+              <p class="sub-header text-uppercase mx-4 mb-1">task associated with</p>
+              <div class="row mx-5" *ngIf="showTaskAssociationCard">
+                <div class="col-6 pl-0">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Name</td>
+                      <td class="pl-3">{{taskResidentName}}</td>
+                    </tr>
+                    <tr>
+                      <td>DOB</td>
+                      <td class="pl-3">{{dobDate}}</td>
+                    </tr>
+                    <tr>
+                      <td>DC</td>
+                      <td class="pl-3">{{dcDate}}</td>
+                    </tr>
+                  </table>
+                </div>
+                <div class="col-6">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Facility</td>
+                      <td class="pl-3">
+                        <b>{{task.resident.facility.name}}</b>
+                        <span class="badge rounded-pill" style="text-decoration-color: #0095FF; background-color: #ebf7ff; color: #0095FF; margin-left: 8px; height: 18px; width: 75px"
+                        [nbPopover]="additionalPopover"
+                        nbPopoverTrigger="hover">
+                          <b>
+                            NPI •  Tax ID
+                          </b>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Contact Person</td>
+                      <td class="pl-3">{{taskContactPerson}}</td>
+                    </tr>
+                    <tr>
+                      <td>Admit</td>
+                      <td class="pl-3">{{admitDate}}</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <div class="row mx-4 mt-3"
+                *ngIf="task.association_label=='Balance' && task.balance && task.balance.payer">
+                <div class="col-8 p-0">
+                  <div class="bd-callout bd-callout-info px-3 py-2">
+                    <table>
+                      <tr>
+                        <td>Balance Amount</td>
+                        <td class="pl-4">
+                          <span [ngClass]="{'paid': task?.balance_deleted_at}">
+                          {{task.balance.total | currency}}</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Payer Name</td>
+                        <td class="pl-4">{{task.balance.payer.desc}} ({{task.balance.payer.code}})</td>
+                      </tr>
+                      <tr>
+                        <td>Payer type</td>
+                        <td class="pl-4" *ngIf="task.balance.payer.type">{{task.balance.payer.type.name}}</td>
+                      </tr>
+                      <tr>
+                        <td>Insurance</td>
+                        <td class="pl-4" *ngIf="task.balance.insurance_co && task.balance.policy_number">
+                          {{task.balance.insurance_co}} (policy:{{task.balance.policy_number}})</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="row mx-4 mt-3"
+                *ngIf="task.association_label.includes('Bucket') && task.balance && task.balance.payer">
+                <div class="col-8 p-0">
+                  <div class="bd-callout bd-callout-info px-3 py-2">
+                    <table class="task-associated-with">
+                      <tr>
+                        <td>Bucket Amount</td>
+                        <td class="pl-4">
+                          <span [ngClass]="{'paid': task?.balance_deleted_at}">{{bucketBalance | currency}} </span>
+                          <span class="mx-1">&bull;</span>
+                          {{bucketPeriod}}{{bucketPeriod === 360 ? '+' : '' }} days
+                          ({{bucketPeriodDate | date: "MMM ’yy"}})
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Payer Name</td>
+                        <td class="pl-4">{{task.balance.payer.desc}} ({{task.balance.payer.code}})</td>
+                      </tr>
+                      <tr>
+                        <td>Payer type</td>
+                        <td class="pl-4" *ngIf="task.balance.payer.type">{{task.balance.payer.type.name}}</td>
+                      </tr>
+                      <tr>
+                        <td>Insurance</td>
+                        <td class="pl-4" *ngIf="task.balance.insurance_co && task.balance.policy_number">
+                          {{task.balance.insurance_co}} (policy:{{task.balance.policy_number}})</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="row mx-5" *ngIf="task.association_label.includes('Facility')">
+                <div class="col-6 pl-0">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Facility</td>
+                      <td class="pl-3">
+                        {{task.facility.name}} ({{task.facility.code}})
+                        <span class="badge rounded-pill" style="text-decoration-color: #0095FF; background-color: #ebf7ff; color: #0095FF; margin-left: 8px; height: 18px; width: 75px"
+                        [nbPopover]="additionalPopover"
+                        nbPopoverTrigger="hover">
+                          <b>
+                            NPI •  Tax ID
+                          </b>
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <div class="row mx-5" *ngIf="task.association_label=='Payer'">
+                <div class="col-6 pl-0">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Payer</td>
+                      <td class="pl-3">{{task.payer.desc}}</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <div class="row mx-5" *ngIf="task.association_label=='Payer Type' || task.association_label=='PayerType'">
+                <div class="col-6 pl-0">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Payer Type</td>
+                      <td class="pl-3">{{task.payer_type.name}}</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <div class="row mx-5" *ngIf="task.association_label=='Employee'">
+                <div class="col-6 pl-0">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Employee</td>
+                      <td class="pl-3">{{commonFunctions.getUserName(task.employee.first_name,
+                        task.employee.last_name)}} ({{task.employee.staff_id}})</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <div class="row mx-5" *ngIf="task.association_label=='Company'">
+                <div class="col-6 pl-0">
+                  <table class="task-associated-with">
+                    <tr>
+                      <td>Company</td>
+                      <td class="pl-3">{{task.creator.company.name}}</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3 mx-0 task-form" *ngIf="task">
+        <div class="col border rounded pt-3">
+          <form [formGroup]="form" (ngSubmit)="editSubmit(form.value)" *ngIf="editable else viewOnly">
+            <div class="form-row">
+              <div class="form-group col-md-2" *ngIf="task.currentStatus">
+                <label for="inputCity">Status of the Task</label>
+                <button nbButton status="primary" [style.background]="task.currentStatus.color"
+                  [nbPopover]="taskStatusRef" nbPopoverPlacement="top" nbPopoverTrigger="hover" type="button"
+                  class="mb-0 task-status d-block">
+                  {{ task.currentStatus.name }}
+                </button>
+                <ng-template #taskStatusRef>
+                  <div class="mt-2 ml-2 mr-2 mb-1">
+                    <div *ngFor="let status of statusList">
+                      <button *ngIf="(status.name !== task.currentStatus.name) && status.enabled" nbButton status="primary"
+                        [style.background]="status.color" (click)="setStatus(status.code)" type="button"
+                        class="mb-1 task-status">
+                        {{ status.name }}
+                      </button>
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="inputState">Assigned To</label>
+                  <ngx-user-search-list
+                    [data]=userList
+                    [selectedItem]="task['owner']"
+                    [message]="'Select User'"
+                    [classStyle]="'edit-task'"
+                    [displayList] = "'bottom'"
+                    (onSelect)="onListSelect($event)"
+                  >
+                  </ngx-user-search-list>
+              </div>
+              <div class="form-group col-md-2">
+                <label for="inputZip">Due Date</label>
+                <div *ngIf="canEditDueDate; else canEditDate" class="mb-0">
+                  <input id="editTaskDue" class="w-100" nbInput [nbDatepicker]="editDueData" formControlName="due_date" (input)="formatDate($event)" maxlength="10">
+                  <nb-datepicker #editDueData [min]="today" [format]="config.dateFormat"
+                    (dateChange)="setDueDate($event)">
+                  </nb-datepicker>
+                </div>
+                <ng-template #canEditDate>
+                  <input nbInput disabled formControlName="due_date">
+                </ng-template>
+              </div>
+              <!-- Repeat In Section -->
+               <div class="form-group col-md-4">
+                <ngx-recur-task *ngIf="showRecurTaskSection"
+                  [form]="form"
+                  [(isRecurringTask)]="isRecurringTask"
+                  (isRecurringChange)="onRecurringChange($event)"
+                  [showSaveBtn]="true"
+                  [taskId]="taskId">
+                </ngx-recur-task>
+              </div>
+              <!-- EO Repeat In Section -->
+            </div>
+          </form>
+          <ng-template #viewOnly>
+            <div class="form-row ml-1" *ngIf="task">
+              <div class="form-group col-md-4" *ngIf="task.currentStatus">
+                <label for="inputCity">Status of the Task</label>
+                <p> <b>{{task.currentStatus.name}}</b></p>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="inputState">Owner</label>
+                <p><b>{{commonFunctions.getUserName(task.owner.first_name, task.owner.last_name, true)}}</b></p>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="inputZip">Due Date</label>
+                <p><b>{{task.due_date}}</b></p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="mt-3 task-action-area" *ngIf="task && (task | keyvalue).length > 0">
+        <div class="row">
+          <div class="log-filters d-flex col-md-6 mb-3" #myElement>
+            <button nbButton status="primary" class="mr-2 pl-2" nbTooltip="Create a note on this Task"
+              (click)="newNote.show = true"><nb-icon icon="plus-outline" class="mr-0 icon-height-1"></nb-icon> NOTE
+            </button>
+            <ngx-attach-file currentType="Task" [disabled]="isAttachingFile || newNote.show"
+              (onAttachFile)="sendNewFile($event)"></ngx-attach-file>
+            <label class="mb-0 ml-4">
+              <nb-form-field>
+                <nb-icon nbPrefix icon="search" pack="eva"></nb-icon>
+                <input #textSearch nbInput fullWidth [formControl]="searchControl"
+                  class="form-control show-input-border search-field-m" placeholder="Search notes ..." type="text">
+                <button *ngIf="searchControl.value && searchControl.value !== ''" nbSuffix nbButton ghost
+                  (click)="toggleShowPassword()" class="p-0">
+                  <nb-icon icon="close" pack="eva"></nb-icon>
+                </button>
+              </nb-form-field>
+            </label>
+          </div>
+          <div class="col-md-6 d-flex mb-3">
+            <nb-select id="nbSelect" placeholder="Activity filter" multiple class="mr-4 move-right"
+              [(selected)]="selectedItem" (selectedChange)="onBucketFilter()" style="min-width: 285px;">
+              <nb-select-label>
+                Select Activity
+              </nb-select-label>
+              <nb-option *ngFor="let note of allNotesTypes" [disabled]="note.isDisabled" [value]="note.isShow ? note.value : null"
+                class="nb-option-detail"
+                [ngClass]="{'topDivider': note.value === 'Task Logs' || note.value === 'Task Attachments'}">
+                <p class="d-flex justify-content-between w-100 mb-0" *ngIf="note.isShow">
+                  <span>
+                    {{note.title}}
+                    <nb-icon [nbPopover]="tooltips[note.value]" nbPopoverTrigger="hint" pack="eva"
+                      icon="question-mark-circle-outline" class="help-icon">
+                    </nb-icon>
+                  </span>
+
+                  <nb-icon [pack]="note.icon.pack" [icon]="note.icon.icon" [ngStyle]="{'color': note.icon.color}">
+                  </nb-icon>
+                </p>
+              </nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <ngx-add-note
+              [showTextEditor]="showTextEditor"
+              [facilityDetails]="facilityDetails"
+              [noteType]="'Task Notes'"
+              [isShow]="newNote.show"
+              notePlaceholder="Add a Note about this Task.
+    Type @ to mention and notify someone."
+              (onCancel)="newNote.show = false"
+              (onSubmit)="sendNewNote($event)"
+              [isMentionShowingOnTaskPage]="'true'"
+              (onCreateTask)="onCreateTask($event)"
+              [loading]="newNote.loading"
+              (noteChanged)="noteChanged.emit($event)"
+              [send]="newNote.send"
+            ></ngx-add-note>
+          </div>
+        </div>
+        <div class="row mx-0">
+          <div class="col-12 notesListContainer">
+            <div *ngIf="logsList && logsList.length > 0; else emptyLogs" class="notesListBlock">
+              <div *ngFor="let log of logsList; let index = index;">
+                <ngx-attach-file-list *ngIf="log['category'] === 'Attach File'" [log]="log" class="mb-1"
+                          [currentUserId]="commonFunctions.currentUser.id"
+                          [uploadType]="log.type ?? fileUploadType"
+                          (onFail)="onTaskFileAttachFail()" (onFinish)="onTaskFileAttachFinish()"
+                          (onReplace)="onTaskFileAttach($event)"
+                          (onCancel)="onTaskFileAttachCancel()" (onDelete)="onTaskFileAttachDelete()"
+                          (logChange)="logsList[index] = $event"></ngx-attach-file-list>
+                <ngx-card-comments (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Task Notes'" isMentionShowingOnTaskPage="true" [log]="log" [task]="task"
+                  (onTaskOpen)="redirectToTask($event)" class="mb-1"
+                  [currentUserId]="commonFunctions.currentUser.id"
+                  [highlightedNoteId]="highlightNoteId"
+                  (editNote)="onEditNote($event)" (createTask)="onCreateTask($event)" (logChange)="logsList[index] = $event" (loadNoteDetail)="loadNoteDetail($event)"></ngx-card-comments>
+                <ngx-card-task [importData]="importData" *ngIf="log['category'] === 'Task Logs'" [log]="log" [statusList]="statusList"
+                  (onTaskOpen)="redirectToTask($event)" class="mb-1"></ngx-card-task>
+                <ngx-bucket-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Bucket Notes'" [log]="log" class="mb-1"
+                  [currentUserId]="commonFunctions.currentUser.id" (editNote)="onEditNote($event)"
+                  (logChange)="logsList[index] = $event"></ngx-bucket-note>
+                <ngx-balance-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Balance Notes'" [log]="log" class="mb-1"
+                  [highlightNoteId]="focusNoteId" [currentUserId]="commonFunctions.currentUser.id"
+                  (editNote)="onEditNote($event)" (logChange)="logsList[index] = $event"></ngx-balance-note>
+                <ngx-cart-resident-note (noteChanged)="noteChanged.emit($event)" [facilityDetails]="facilityDetails" *ngIf="log['category'] === 'Resident Notes'" [log]="log" class="mb-1"
+                  [currentUserId]="commonFunctions.currentUser.id" (editNote)="onEditNote($event)"
+                  (logChange)="logsList[index] = $event"></ngx-cart-resident-note>
+                <ngx-card-note (noteChanged)="noteChanged.emit($event)" *ngIf="log['category'] === 'EMR Notes'" [log]="log" [isActivity]="true" class="mb-1"
+                  [currentUserId]="commonFunctions.currentUser.id" (editNote)="onEditNote($event)"
+                  (logChange)="logsList[index] = $event"></ngx-card-note>
+                <ngx-card-workflow *ngIf="log['category'] === 'Workflow logs'" [log]="log"
+                  class="mb-1"></ngx-card-workflow>
+                <ngx-bucket-log *ngIf="log['category'] === 'Bucket logs'" [log]="log" class="mb-1"></ngx-bucket-log>
+              </div>
+            </div>
+            <ng-template #emptyLogs>
+              <div class="my-4 col-12">
+                <p class="text-center">Looks like there's no activity for this Task.</p>
+                <p class="text-center">(Or select more options in the Activity filter above.)</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #confirmSaveNote let-data let-ref="dialogRef">
+  <ngx-edit-confirm-dialog (onClose)="ref.close()" [newMessage]="editingNote.message"
+    (onSave)="onSaveEditNote($event, ref)"></ngx-edit-confirm-dialog>
+</ng-template>
+
+<ng-template #taskNotePopover>
+  <div class="p-3">
+    <p>See this Task's notes.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #allTaskNotePopover>
+  <div class="p-3">
+    <p>See Notes for all Tasks that belong to the same Workflow as this task.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #taskLogPopover>
+  <div class="p-3">
+    <p> See the logs entered on Tasks associated with this Patient.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #taskAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Task.</p>
+
+    <ul>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #allTaskAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See Attachments for all Tasks that belong to the same Workflow as this Task.</p>
+
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #balanceNotePopover>
+  <div class="p-3">
+    <p>See the notes entered on this Balance</p>
+    <ul>
+      <li>To see notes on <b>another</b> Balance, open that Balance Detail.</li>
+      <li>To see notes on <b>all</b> Balances, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketNotePopover>
+  <div class="p-3">
+    <p>See the notes entered on Buckets that make up this Balance.</p>
+    <ul>
+      <li>To see notes on <b>other</b> Buckets, open that Balance Detail.</li>
+      <li>To see notes all on all Buckets, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #residentNotePopover>
+  <div class="p-3">
+    <p>See the Patient-level notes on this Patient.</p>
+    <ul>
+      <li>To see <b>all</b> note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #emrNotePopover>
+  <div class="p-3">
+    <p>See the notes on this Balance that have been imported from your EMR software.</p>
+    <ul>
+      <li>To see all note types for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Buckets (e.g. changes in color label) that make up this Balance.</p>
+
+    <ul>
+      <li>
+        To see all logs for a Patient, open the Patient page.
+      </li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #workflowLogNotePopover>
+  <div class="p-3">
+    <p>See the activity logs for Workflows (e.g. when it was triggered) associated with this Patient.</p>
+
+    <ul>
+      <li>To see all logs for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #bucketAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Bucket.</p>
+
+    <ul>
+      <li>To see file attachments on other Buckets, open that Bucket Detail.</li>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+<ng-template #balanceAttachmentsNotePopover>
+  <div class="p-3">
+    <p>See the file attachments for this Balance.</p>
+
+    <ul>
+      <li>To see file attachments on other Balances, open that Balance Detail.</li>
+      <li>To see all file attachments for a Patient, open the Patient page.</li>
+    </ul>
+  </div>
+</ng-template>
+
+
+<ng-template #additionalPopover>
+  <div class="npi-popover">
+    <div class="container mt-2 mb-2 p-0">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-3">
+            NPI:
+          </div>
+          <div class="col-9 font-weight-bold copy-container d-flex align-items-start" style="margin-left: -23px;">
+            {{facilityDetails?.npi || 'none entered'}}
+            <nb-icon *ngIf="facilityDetails?.npi" icon="copy-outline"
+                     (click)="copyToClipboard(facilityDetails.npi, 'NPI')"
+                     style="cursor: pointer; margin-left: 5px;" status="primary"
+                     class="copy-icon"
+                     nbTooltip="Copy to clipboard"
+                     nbTooltipPlacement="top"
+            ></nb-icon>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-3">
+            Tax ID:
+          </div>
+          <div class="col-9 font-weight-bold copy-container d-flex align-items-start" style="margin-left: -23px;">
+            {{facilityDetails?.tax_id || 'none entered'}}
+            <nb-icon *ngIf="facilityDetails?.tax_id" icon="copy-outline"
+                     (click)="copyToClipboard(facilityDetails.tax_id, 'Tax ID')"
+                     style="cursor: pointer; margin-left: 5px;" status="primary"
+                     class="copy-icon"
+                     nbTooltip="Copy to clipboard"
+                     nbTooltipPlacement="top"
+            ></nb-icon>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-3">
+            Address:
+          </div>
+          <div class="col-9 font-weight-bold copy-container d-flex align-items-start" style="margin-left: -23px;">
+            {{facilityDetails?.address || 'none entered'}}
+            <nb-icon *ngIf="facilityDetails?.address" icon="copy-outline"
+                     (click)="copyToClipboard(facilityDetails.address, 'Address')"
+                     style="cursor: pointer; margin-left: 5px;" status="primary"
+                     class="copy-icon"
+                     nbTooltip="Copy to clipboard"
+                     nbTooltipPlacement="top"
+            ></nb-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-bottom border-secondary mt-1 mx-auto" style="width: 95%"></div>
+    <div class="container mt-2 p-0">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-1">
+            <img src="./assets/images/question-mark-circle-outline.svg"
+                 style="width: 18px;"
+            />
+          </div>
+          <div class="col-11 p-0 align-items-star" style="margin-left: -5px !important;">
+            <p style="font-size: smaller; color: grey;" class="mb-2">
+              Update the information above for this facility on the
+              <a href="/pages/settings" target="_blank" style="text-decoration: none;">
+                Settings page
+                <nb-icon pack="eva" icon="external-link-outline" size="tiny"> </nb-icon>
+                .
+              </a>
+              Then you'll be able to see and copy it here.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #editTask let-data let-ref="dialogRef">
+  <nb-card>
+    <nb-card-body>
+      <div class="d-flex justify-content-end position-absolute dialogCloseBtn">
+        <button nbButton status="basic" size="small" (click)="onFormClose(ref)">
+          <nb-icon pack="eva" icon="close"></nb-icon>
+        </button>
+      </div>
+      <ngx-edit-task (noteChanged)="taskNoteChanged = $event; checkPageClose = $event"
+      (onNewNote)="onNewEditTaskNote($event)"
+      (onEditCurrentNote)="onNewEditTaskNote($event)"
+      [taskId]="taskEditId" [importData]="importData"></ngx-edit-task>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+<ng-template #changeStatusRef let-ref>
+  <ngx-change-status
+  [workflow]="this.task?.workflow?.name"
+  [status] = "this.changedStatus"
+  [data]="statusChangeData"
+  (cancel)="onChangeStatusCancel()"
+  (confirm)="onChangeStatusConfirm($event)"
+  >
+  </ngx-change-status>
+</ng-template>
